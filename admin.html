@@ -2,12 +2,6 @@
 <html lang="vi">
 
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMSC3TD7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Quản Trị CMS, Thư Mục Uploads & Chống Tấn Công DoS - Cờ Hoa Việt</title>
@@ -114,8 +108,7 @@
                             <code>assets/uploads/</code>:</strong>
                         <span id="uploadFolderStatusText"
                             style="font-size:0.86rem; color:#334155; margin-left:6px;">Đang lưu trong bộ đệm 500MB
-                            (Bấm nút bên phải để gắn kết thư mục <code>assets/uploads</code> trên ổ cứng máy
-                            tính)</span>
+                            (Bấm nút bên phải để gắn kết thư mục <code>assets/uploads</code> trên ổ cứng máy tính)</span>
                     </div>
                     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                         <button type="button" onclick="connectUploadsFolderUI()" class="btn-sm"
@@ -126,10 +119,8 @@
                             style="background:#0284c7; color:#fff; padding:7px 12px;">
                             🔄 Xuất Toàn Bộ Ảnh Ra assets/uploads
                         </button>
-                        <label
-                            style="font-size:12px; display:flex; align-items:center; gap:4px; cursor:pointer; margin:0;">
-                            <input type="checkbox" id="chkAutoDownloadWebp"
-                                onchange="toggleAutoDownloadWebp(this.checked)">
+                        <label style="font-size:12px; display:flex; align-items:center; gap:4px; cursor:pointer; margin:0;">
+                            <input type="checkbox" id="chkAutoDownloadWebp" onchange="toggleAutoDownloadWebp(this.checked)">
                             Tự tải file .webp khi chọn ảnh
                         </label>
                     </div>
@@ -212,7 +203,7 @@
 
                             <!-- CẤU HÌNH ĐÓNG DẤU WATERMARK -->
                             <div class="upload-box" style="background: #fffbeb; border-color: #f59e0b;">
-                                <label class="upload-title" style="color: #b45309;">🛡️ Cấu hình Watermark "hoacaiaodaibieu.vn
+                                <label class="upload-title" style="color: #b45309;">🛡️ Cấu hình Watermark "cohoaviet.vn
                                     0975 121 636" & Chuẩn hóa Khung Ảnh 4:3</label>
                                 <div class="form-row" style="margin-bottom: 0; align-items: center;">
                                     <div>
@@ -325,8 +316,7 @@
             <section id="tab-media" class="tab-panel">
                 <div class="panel-grid">
                     <div class="card">
-                        <h3 id="mediaFormTitle">🖼️ Chỉnh Sửa / Thay Thế Hình Ảnh Trong <code>assets/uploads/</code>
-                        </h3>
+                        <h3 id="mediaFormTitle">🖼️ Chỉnh Sửa / Thay Thế Hình Ảnh Trong <code>assets/uploads/</code></h3>
                         <form id="mediaEditForm" onsubmit="handleUpdateMediaItem(event)">
                             <input type="hidden" id="editMediaPostId">
                             <input type="hidden" id="editMediaType">
@@ -464,8 +454,7 @@
                     <div class="card">
                         <h3>📑 Danh Sách Trang Đích Quảng Cáo (Landing Pages)</h3>
                         <p style="font-size:12px; color:#64748b; margin-bottom:12px;">
-                            Đường dẫn chuẩn khi chạy Google Ads:
-                            <strong><code>hoacaiaodaibieu.vn/{slug}/</code></strong>
+                            Đường dẫn chuẩn khi chạy Google Ads: <strong><code>hoacaiaodaibieu.vn/{slug}/</code></strong>
                         </p>
                         <table class="admin-table">
                             <thead>
@@ -739,7 +728,7 @@
                     document.getElementById('roleSelector').value = ROLES.EDITOR;
                     return;
                 }
-            } catch (e) { }
+            } catch (e) {}
             currentUser.role = role;
             localStorage.setItem('current_role', role);
             applyRolePermissionsUI();
@@ -1096,7 +1085,7 @@
                 ? selectedFromDOM
                 : (currentSelectedTagSlugs.length > 0 ? currentSelectedTagSlugs : TagManager.autoExtractAndEnsureTags(titleVal, catVal, ''));
 
-            const defaultSeoName = `${slugVal}-hoacaiaodaibieu-1.webp`;
+            const defaultSeoName = `${slugVal}-cohoaviet-1.webp`;
             const seoFileName = document.getElementById('postThumbSeoName').value || defaultSeoName;
             const uploadPath = document.getElementById('postThumbUploadPath').value || `assets/uploads/${seoFileName}`;
 
@@ -1215,102 +1204,21 @@
             renderAllTables();
         }
 
-        function toUploadImgPath(srcVal, fallbackSlug, idx, seoNameHint, uploadPathHint) {
-            if (!srcVal || typeof srcVal !== 'string') return srcVal || '';
-            const trimmed = srcVal.trim();
-            if (!trimmed.startsWith('data:image/')) return trimmed;
-            if (uploadPathHint && typeof uploadPathHint === 'string' && uploadPathHint.trim()) {
-                return uploadPathHint.trim();
-            }
-            if (seoNameHint && typeof seoNameHint === 'string' && seoNameHint.trim()) {
-                const cleanName = seoNameHint.trim().replace(/^assets\/uploads\//, '');
-                return `assets/uploads/${cleanName}`;
-            }
-            const baseSlug = (typeof TagManager !== 'undefined' && TagManager.toSlug)
-                ? (fallbackSlug || 'san-pham')
-                : (fallbackSlug || 'san-pham');
-            return `assets/uploads/${baseSlug}-hoacaiaodaibieu-${idx || 1}.webp`;
-        }
-
-        function sanitizeHtmlImagesForExport(htmlStr, fallbackSlug) {
-            if (!htmlStr || typeof htmlStr !== 'string') return htmlStr || '';
-            if (!htmlStr.includes('data:image/')) return htmlStr;
-            let imgSeq = 2;
-            const slugBase = fallbackSlug || 'san-pham';
-            return htmlStr.replace(/<img\b([^>]*)>/gi, (fullMatch, attrs) => {
-                const srcMatch = attrs.match(/\bsrc\s*=\s*(["'])([\s\S]*?)\1/i);
-                if (!srcMatch) return fullMatch;
-                const currentSrc = srcMatch[2].trim();
-                if (!currentSrc.startsWith('data:image/')) return fullMatch;
-
-                const uploadMatch = attrs.match(/\bdata-upload-path\s*=\s*(["'])(.*?)\1/i);
-                const seoMatch = attrs.match(/\bdata-seo-filename\s*=\s*(["'])(.*?)\1/i);
-                const newPath = toUploadImgPath(
-                    currentSrc,
-                    slugBase,
-                    imgSeq++,
-                    seoMatch ? seoMatch[2] : '',
-                    uploadMatch ? uploadMatch[2] : ''
-                );
-                const newAttrs = attrs.replace(
-                    /(\bsrc\s*=\s*)(["'])[\s\S]*?\2/i,
-                    `$1$2${newPath}$2`
-                );
-                return `<img${newAttrs}>`;
-            });
-        }
-
-        function buildLightweightExportData() {
-            const rawPosts = PostManager.getAll();
-            const rawPages = PageManager.getAll();
-
-            const lightPosts = rawPosts.map((p, i) => {
-                const slugBase = p.slug || ((typeof TagManager !== 'undefined' && TagManager.toSlug) ? TagManager.toSlug(p.title || `bai-viet-${i + 1}`) : `bai-viet-${i + 1}`);
-                const cleanThumb = toUploadImgPath(p.thumb, slugBase, 1, p.thumbSeoName, p.thumbUploadPath);
-                const cleanContent = sanitizeHtmlImagesForExport(p.content, slugBase);
-                return {
-                    ...p,
-                    slug: slugBase,
-                    thumb: cleanThumb,
-                    thumbUploadPath: cleanThumb,
-                    content: cleanContent
-                };
-            });
-
-            const lightPages = rawPages.map((pg, i) => {
-                const slugBase = pg.slug || ((typeof TagManager !== 'undefined' && TagManager.toSlug) ? TagManager.toSlug(pg.title || `trang-${i + 1}`) : `trang-${i + 1}`);
-                const cleanThumb = toUploadImgPath(pg.thumb, `${slugBase}-banner`, 1, pg.thumbSeoName, pg.thumbUploadPath);
-                const cleanContent = sanitizeHtmlImagesForExport(pg.content, slugBase);
-                return {
-                    ...pg,
-                    slug: slugBase,
-                    thumb: cleanThumb,
-                    thumbUploadPath: cleanThumb,
-                    content: cleanContent
-                };
-            });
-
-            return {
-                version: "4.1",
+        function exportCMSData() {
+            const backup = {
+                version: "4.0",
                 exportDate: new Date().toISOString(),
-                posts: lightPosts,
+                posts: PostManager.getAll(),
                 tags: TagManager.getAll(),
-                pages: lightPages,
+                pages: PageManager.getAll(),
                 users: AuthSecurity.getUsers(),
                 analytics: JSON.parse(localStorage.getItem('cms_analytics') || '{}')
             };
-        }
-
-        function exportCMSData() {
-            const backup = buildLightweightExportData();
-            const jsonText = JSON.stringify(backup, null, 2);
-            const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backup, null, 2));
             const a = document.createElement('a');
-            a.href = url;
-            a.download = `data.json`;
+            a.href = dataStr;
+            a.download = `cohoaviet_backup_${new Date().toISOString().split('T')[0]}.json`;
             a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         function importCMSData(event) {
@@ -1423,7 +1331,7 @@
             document.getElementById('postTableBody').innerHTML = posts.map(p => {
                 const postLink = SEORouter.getPostLink(p);
                 const prettyPath = SEORouter.getPostPrettyPath(p);
-                const uploadFile = p.thumbUploadPath || `assets/uploads/${p.thumbSeoName || (p.slug + '-hoacaiaodaibieu-1.webp')}`;
+                const uploadFile = p.thumbUploadPath || `assets/uploads/${p.thumbSeoName || (p.slug + '-cohoaviet-1.webp')}`;
                 return `
                 <tr>
                     <td><img src="${p.thumb}" class="table-thumb" alt="${p.thumbAlt || p.title}" data-seo-filename="${p.thumbSeoName || ''}"></td>
