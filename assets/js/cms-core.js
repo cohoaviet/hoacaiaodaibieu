@@ -108,7 +108,8 @@ function renderContentByline(afterEl, record, label) {
     const strong = t => { const e = document.createElement('strong'); e.textContent = t; return e; };
     const timeEl = t => { const e = document.createElement('time'); e.dateTime = t.attr; e.textContent = t.text + ' (GMT+7)'; return e; };
 
-    addLine([strong('Đăng bởi: '), author + ' – ' + brand.name + ' (' + new URL(brand.domain).hostname + ')']);
+    const host = new URL(brand.domain).hostname;
+    addLine([strong('Đăng bởi: '), author === brand.name ? `${brand.name} (${host})` : `${author} – ${brand.name} (${host})`]);
     if (pub) addLine([strong('Giờ đăng bài: '), timeEl(pub)]);
     if (upd && (!pub || upd.attr !== pub.attr)) {
         addLine([strong('Cập nhật lần cuối: '), timeEl(upd), record.updatedBy && record.updatedBy !== author ? ' bởi ' + record.updatedBy : '']);
@@ -3454,6 +3455,10 @@ const SEORouter = {
         if (window.__PRERENDER__) return true;
         if (window.location.protocol === 'file:') return false;
         return /(^|\.)hoacaiaodaibieu\.vn$/i.test(window.location.hostname);
+    },
+    // Link tới trang danh sách blog: URL đẹp /blog/ trên tên miền thật, còn lại dùng blog.html
+    getBlogIndexLink() {
+        return this.usePrettyLinks() ? 'blog/' : 'blog.html';
     },
 
     getPostLink(post) {

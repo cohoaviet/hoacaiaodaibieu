@@ -7,7 +7,7 @@
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -40,8 +40,10 @@
                     <label>Mật khẩu</label>
                     <input type="password" id="loginPass" required placeholder="Nhập mật khẩu...">
                 </div>
-                <div id="loginSetupHint" style="display:none; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:6px; padding:8px 10px; font-size:12.5px; margin-bottom:12px;">
-                    🔑 Chưa có mật khẩu cho tài khoản này: nhập tên đăng nhập và <b>đặt mật khẩu mới (từ 10 ký tự)</b> để tạo tài khoản quản trị đầu tiên.
+                <div id="loginSetupHint"
+                    style="display:none; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:6px; padding:8px 10px; font-size:12.5px; margin-bottom:12px;">
+                    🔑 Chưa có mật khẩu cho tài khoản này: nhập tên đăng nhập và <b>đặt mật khẩu mới (từ 10 ký tự)</b>
+                    để tạo tài khoản quản trị đầu tiên.
                 </div>
                 <div id="loginErrorMsg" style="color:#dc2626; font-size:12.5px; margin-bottom:12px; font-weight:600;">
                 </div>
@@ -60,7 +62,8 @@
                 style="background:#0284c7; color:#fff; padding:7px 12px;">
                 📂 Kết nối thư mục assets/uploads
             </button>
-            <a href="page.html" target="_blank" rel="noopener" class="btn-view-site" style="background:#16a34a;">🎯 Xem Trang Đích
+            <a href="page.html" target="_blank" rel="noopener" class="btn-view-site" style="background:#16a34a;">🎯 Xem
+                Trang Đích
                 Ads</a>
             <a href="ads-tracker.html" class="btn-view-site" style="background:#d97706;">📈 Mở Trang Tối Ưu Google
                 Ads</a>
@@ -145,11 +148,14 @@
                 </div>
             </div>
 
-            <div id="schedulePanel" class="card" style="display:none; border:2px solid #f59e0b; background:#fffbeb; margin-bottom:14px;">
-                <h3 style="margin:0 0 8px; border:none; padding:0;">📅 Lịch đăng sắp tới (<span id="scheduleCount">0</span>)</h3>
+            <div id="schedulePanel" class="card"
+                style="display:none; border:2px solid #f59e0b; background:#fffbeb; margin-bottom:14px;">
+                <h3 style="margin:0 0 8px; border:none; padding:0;">📅 Lịch đăng sắp tới (<span
+                        id="scheduleCount">0</span>)</h3>
                 <div id="scheduleList"></div>
                 <small style="color:#78350f; display:block; margin-top:6px;">
-                    Đến giờ hẹn, bài tự được đăng: GitHub kiểm tra mỗi 15 phút (có thể trễ vài phút), hoặc ngay khi bạn mở admin / bấm “Đẩy lên GitHub” sau giờ hẹn.
+                    Đến giờ hẹn, bài tự được đăng: GitHub kiểm tra mỗi 15 phút (có thể trễ vài phút), hoặc ngay khi bạn
+                    mở admin / bấm “Đẩy lên GitHub” sau giờ hẹn.
                     Bài chưa đến giờ <b>không</b> nằm trong data.json công khai và không có trong sitemap.
                 </small>
             </div>
@@ -509,16 +515,19 @@
                                 </div>
                             </div>
 
-                            <div class="form-group" id="blogPublishAtWrap" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:10px;">
+                            <div class="form-group" id="blogPublishAtWrap"
+                                style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:10px;">
                                 <label>⏰ Giờ tự động đăng (GMT+7)</label>
                                 <input type="datetime-local" id="blogPublishAt">
-                                <small style="color:#78350f;">Đến giờ này bài mới công khai trên web, vào sitemap và có trang tĩnh. Trước đó chỉ admin xem trước được.</small>
+                                <small style="color:#78350f;">Đến giờ này bài mới công khai trên web, vào sitemap và có
+                                    trang tĩnh. Trước đó chỉ admin xem trước được.</small>
                             </div>
 
                             <div class="form-row">
                                 <div class="form-group">
                                     <label>✍️ Người đăng (hiện ở cuối bài &amp; schema tác giả)</label>
-                                    <input type="text" id="blogAuthor" placeholder="Để trống = tên tài khoản đang đăng nhập hoặc 'Cờ Hoa Việt'">
+                                    <input type="text" id="blogAuthor"
+                                        placeholder="Để trống = tên tài khoản đang đăng nhập hoặc 'Cờ Hoa Việt'">
                                 </div>
                                 <div class="form-group">
                                     <label>🕒 Giờ đăng bài (GMT+7)</label>
@@ -659,23 +668,33 @@
                                 </div>
                                 <div onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT'){event.preventDefault();}"
                                     style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
-                                    <details style="background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:6px 10px;">
-                                        <summary style="cursor:pointer; font-weight:700; color:#dc2626;">▶ Chèn Video YouTube</summary>
+                                    <details
+                                        style="background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:6px 10px;">
+                                        <summary style="cursor:pointer; font-weight:700; color:#dc2626;">▶ Chèn Video
+                                            YouTube</summary>
                                         <div style="display:grid; gap:6px; margin-top:8px;">
-                                            <input type="text" id="ytUrl" placeholder="Link YouTube (watch, youtu.be, shorts...) *">
-                                            <input type="text" id="ytTitle" placeholder="Tiêu đề video (dùng cho SEO &amp; trợ năng)">
-                                            <input type="text" id="ytCaption" placeholder="Mô tả ngắn dưới video (tuỳ chọn)">
-                                            <label style="font-size:12px; color:#64748b;">Ngày đăng video (tuỳ chọn, để trống = ngày đăng bài)
+                                            <input type="text" id="ytUrl"
+                                                placeholder="Link YouTube (watch, youtu.be, shorts...) *">
+                                            <input type="text" id="ytTitle"
+                                                placeholder="Tiêu đề video (dùng cho SEO &amp; trợ năng)">
+                                            <input type="text" id="ytCaption"
+                                                placeholder="Mô tả ngắn dưới video (tuỳ chọn)">
+                                            <label style="font-size:12px; color:#64748b;">Ngày đăng video (tuỳ chọn, để
+                                                trống = ngày đăng bài)
                                                 <input type="date" id="ytDate"></label>
                                             <button type="button" class="btn-sm" style="background:#dc2626; color:#fff;"
                                                 onclick="insertBlogYouTubeVideo()">➕ Chèn video vào bài</button>
                                         </div>
                                     </details>
-                                    <details style="background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:6px 10px;">
-                                        <summary style="cursor:pointer; font-weight:700; color:#b45309;">📰 Chèn Trích Dẫn Báo Chí</summary>
+                                    <details
+                                        style="background:#fff; border:1px solid #e2e8f0; border-radius:6px; padding:6px 10px;">
+                                        <summary style="cursor:pointer; font-weight:700; color:#b45309;">📰 Chèn Trích
+                                            Dẫn Báo Chí</summary>
                                         <div style="display:grid; gap:6px; margin-top:8px;">
-                                            <textarea id="pqQuote" rows="3" placeholder="Nội dung trích dẫn (giữ đúng nguyên văn) *"></textarea>
-                                            <input type="text" id="pqSource" placeholder="Tên báo / nguồn (VD: VnExpress) *">
+                                            <textarea id="pqQuote" rows="3"
+                                                placeholder="Nội dung trích dẫn (giữ đúng nguyên văn) *"></textarea>
+                                            <input type="text" id="pqSource"
+                                                placeholder="Tên báo / nguồn (VD: VnExpress) *">
                                             <input type="url" id="pqUrl" placeholder="Link bài báo gốc (https://...)">
                                             <label style="font-size:12px; color:#64748b;">Ngày đăng bài báo (tuỳ chọn)
                                                 <input type="date" id="pqDate"></label>
@@ -2041,8 +2060,8 @@
                     seoFilename: item.seoFilename,
                     uploadPath: item.uploadPath,
                     keyword: item.seoKeyword || '',
-                    width: 1000,
-                    height: 750,
+                    width: item.width || 1000,
+                    height: item.height || 750,
                     includeFigure: true
                 });
                 document.getElementById('pageContent').value += `\n${imgHtml}\n`;
