@@ -1463,6 +1463,7 @@
                 document.getElementById('articleBannerHeading').innerText = currentPage.title;
                 const pageBodyEl = document.getElementById('staticPageContentBody');
                 pageBodyEl.innerHTML = currentPage.content || '';
+                if (typeof arrangeMediaBeforeFaq === 'function') arrangeMediaBeforeFaq(pageBodyEl);
                 SEOGEOHelper.injectPageSeoGeoMetadata({ type: 'page', record: currentPage, bodyElement: pageBodyEl });
                 renderContentByline(pageBodyEl, currentPage, '');
 
