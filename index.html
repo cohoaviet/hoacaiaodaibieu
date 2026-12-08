@@ -21,7 +21,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/uploads/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/uploads/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#b71c1c">
+    <meta name="theme-color" content="#a8474c">
 
     <!-- Open Graph / Zalo & Facebook Share -->
     <meta property="og:type" content="website">
@@ -42,11 +42,11 @@
 
     <style>
         :root {
-            --primary: #b71c1c;
-            --primary-dark: #7f1d1d;
+            --primary: #a8474c;
+            --primary-dark: #6f3236;
             --accent: #f59e0b;
             --secondary: #0f172a;
-            --bg-light: #f8fafc;
+            --bg-light: #f5f2ee;
             --border: #e2e8f0;
             --text: #334155;
         }
@@ -174,7 +174,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #fff1f2;
+            background: #fbf1f1;
             border: 1.5px solid var(--primary);
             padding: 6px 14px;
             border-radius: 30px;
@@ -244,8 +244,8 @@
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--primary);
-            background: #fff1f2;
-            border: 1px solid #fecdd3;
+            background: #fbf1f1;
+            border: 1px solid #ecd0d2;
             padding: 5px 14px;
             border-radius: 20px;
             white-space: nowrap;
@@ -399,7 +399,7 @@
             position: absolute;
             top: 8px;
             left: 8px;
-            background: rgba(183, 28, 28, 0.92);
+            background: rgba(168, 71, 76, 0.92);
             color: #fff;
             font-size: 0.72rem;
             padding: 3px 7px;
@@ -579,7 +579,7 @@
         }
 
         .btn-call {
-            background: #e11d48;
+            background: #c8575f;
             animation: pulse 1.5s infinite;
         }
 
@@ -763,13 +763,6 @@
                 border-radius: 10px;
             }
 
-            #sidebarPagesWidget,
-            #sidebarBlogWidget {
-                display: none !important;
-            }
-
-        }
-
         main {
             order: 2;
         }
@@ -794,11 +787,10 @@
 
         .side-menu {
             display: flex;
-            overflow-x: auto;
+            flex-wrap: wrap;
+            overflow: visible;
             gap: 8px;
             padding-bottom: 2px;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
         }
 
         .side-menu::-webkit-scrollbar {
@@ -806,7 +798,8 @@
         }
 
         .side-menu li {
-            flex-shrink: 0;
+            flex: 0 1 auto;
+            max-width: 100%;
         }
 
         .side-menu li button,
@@ -816,7 +809,9 @@
             border-radius: 20px;
             padding: 7px 14px;
             font-size: 0.84rem;
-            white-space: nowrap;
+            white-space: normal;
+            text-align: left;
+            line-height: 1.35;
         }
 
         .side-menu li button span {
@@ -910,7 +905,10 @@
         }
 
         .card-footer>span:not(.admin-view-badge) {
-            display: none;
+            display: block;
+            text-align: center;
+            font-weight: 700;
+            color: #0068ff;
         }
 
         .card-footer>.admin-view-badge {
@@ -920,11 +918,11 @@
         .btn-detail {
             display: block;
             text-align: center;
-            background: #fff1f2;
+            background: #fbf1f1;
             color: var(--primary);
             padding: 6px 8px;
             border-radius: 6px;
-            border: 1px solid #fecdd3;
+            border: 1px solid #ecd0d2;
             font-size: 0.8rem;
         }
 
@@ -1071,6 +1069,12 @@
             font-size: 2.4rem;
             background: #f1f5f9;
         }
+
+        /* Bảo đảm nút Zalo/Gọi nổi hiển thị đúng trên PC */
+        @media (min-width: 769px) {
+            .floating-contact { display: flex !important; }
+            .mobile-bottom-bar { display: none !important; }
+        }
     </style>
     <meta name="x-prerendered" content="cohoaviet">
 </head>
@@ -1092,14 +1096,14 @@
             <a href="./" class="logo-area">
                 <!-- Logo SVG Hoa Cài Áo Đại Biểu 8 Cánh & Huy Hiệu Tròn -->
                 <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 38L14 60L24 55L29 62L32 42" fill="#991B1B"></path>
-                    <path d="M42 38L50 60L40 55L35 62L32 42" fill="#B71C1C"></path>
-                    <circle cx="32" cy="24" r="20" fill="#B71C1C" stroke="#F59E0B" stroke-width="2.5"
+                    <path d="M22 38L14 60L24 55L29 62L32 42" fill="#8f3b40"></path>
+                    <path d="M42 38L50 60L40 55L35 62L32 42" fill="#a8474c"></path>
+                    <circle cx="32" cy="24" r="20" fill="#a8474c" stroke="#F59E0B" stroke-width="2.5"
                         stroke-dasharray="4 2"></circle>
                     <circle cx="32" cy="24" r="13" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"></circle>
                     <polygon
                         points="32,14 34.9,20.2 41.7,21 36.6,25.6 38,32.3 32,28.9 26,32.3 27.4,25.6 22.3,21 29.1,20.2"
-                        fill="#B71C1C"></polygon>
+                        fill="#a8474c"></polygon>
                 </svg>
                 <div>
                     <span class="logo-title">CỜ HOA VIỆT</span>
