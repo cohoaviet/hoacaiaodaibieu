@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/uploads/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/uploads/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#b71c1c">
+    <meta name="theme-color" content="#a8474c">
 
     <!-- Open Graph / Zalo & Facebook Share -->
     <meta property="og:type" content="website">
@@ -41,11 +41,11 @@
 
     <style>
         :root {
-            --primary: #b71c1c;
-            --primary-dark: #7f1d1d;
+            --primary: #a8474c;
+            --primary-dark: #6f3236;
             --banner-blue: #0088cc;
             --secondary: #0f172a;
-            --bg-light: #f8fafc;
+            --bg-light: #f5f2ee;
             --border: #e2e8f0;
             --text: #334155;
         }
@@ -169,7 +169,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #fff1f2;
+            background: #fbf1f1;
             border: 1.5px solid var(--primary);
             padding: 6px 14px;
             border-radius: 30px;
@@ -208,8 +208,8 @@
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--primary);
-            background: #fff1f2;
-            border: 1px solid #fecdd3;
+            background: #fbf1f1;
+            border: 1px solid #ecd0d2;
             padding: 5px 14px;
             border-radius: 20px;
             white-space: nowrap;
@@ -355,7 +355,7 @@
             width: 100%;
             max-width: 760px;
             height: auto;
-            +aspect-ratio: auto;
+            aspect-ratio: auto;
             object-fit: contain;
             background-color: #f1f5f9;
             border-radius: 8px;
@@ -375,20 +375,6 @@
         .post-content figure.seo-geo-figure img {
             margin: 0 auto;
             border-radius: 8px 8px 0 0;
-        }
-
-        .thumb-geo-caption {
-            max-width: 480px;
-            /* bằng chiều rộng tối đa của ảnh đại diện */
-            box-sizing: border-box;
-            margin: 0;
-        }
-
-        @media (max-width: 768px) {
-            .thumb-geo-caption {
-                max-width: none;
-            }
-        }
         }
 
         .thumb-geo-caption {
@@ -640,7 +626,7 @@
         }
 
         .btn-call {
-            background: #e11d48;
+            background: #c8575f;
             animation: pulse 1.5s infinite;
         }
 
@@ -942,7 +928,7 @@
             width: 100%;
             max-width: 480px;
             height: auto;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: auto;
             object-fit: contain;
             background-color: #f1f5f9;
         }
@@ -995,6 +981,12 @@
         @view-transition {
             navigation: auto;
         }
+
+        /* Bảo đảm nút Zalo/Gọi nổi hiển thị đúng trên PC */
+        @media (min-width: 769px) {
+            .floating-contact { display: flex !important; }
+            .mobile-bottom-bar { display: none !important; }
+        }
     </style>
 </head>
 
@@ -1012,14 +1004,14 @@
         <div class="header-inner">
             <a href="index.html" onclick="location.href='index.html'; return false;" class="logo-area">
                 <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 38L14 60L24 55L29 62L32 42" fill="#991B1B" />
-                    <path d="M42 38L50 60L40 55L35 62L32 42" fill="#B71C1C" />
-                    <circle cx="32" cy="24" r="20" fill="#B71C1C" stroke="#F59E0B" stroke-width="2.5"
+                    <path d="M22 38L14 60L24 55L29 62L32 42" fill="#8f3b40" />
+                    <path d="M42 38L50 60L40 55L35 62L32 42" fill="#a8474c" />
+                    <circle cx="32" cy="24" r="20" fill="#a8474c" stroke="#F59E0B" stroke-width="2.5"
                         stroke-dasharray="4 2" />
                     <circle cx="32" cy="24" r="13" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" />
                     <polygon
                         points="32,14 34.9,20.2 41.7,21 36.6,25.6 38,32.3 32,28.9 26,32.3 27.4,25.6 22.3,21 29.1,20.2"
-                        fill="#B71C1C" />
+                        fill="#a8474c" />
                 </svg>
                 <div>
                     <span class="logo-title">CỜ HOA VIỆT</span>
