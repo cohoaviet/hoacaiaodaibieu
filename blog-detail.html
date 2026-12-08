@@ -1227,6 +1227,7 @@
 
                 const bodyEl = document.getElementById('blog-body');
                 bodyEl.innerHTML = blog.content || '';
+                if (typeof arrangeMediaBeforeFaq === 'function') arrangeMediaBeforeFaq(bodyEl);
                 SEOGEOHelper.injectPageSeoGeoMetadata({ type: 'blog', record: blog, bodyElement: bodyEl });
                 hydrateYouTubeEmbeds(bodyEl);
                 renderContentByline(bodyEl, blog, 'Blog – Hướng dẫn & kiến thức');
