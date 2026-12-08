@@ -1372,6 +1372,7 @@
 
                 const bodyEl = document.getElementById('post-body');
                 bodyEl.innerHTML = post.content;
+                if (typeof arrangeMediaBeforeFaq === 'function') arrangeMediaBeforeFaq(bodyEl);
                 SEOGEOHelper.injectPageSeoGeoMetadata({ type: 'post', record: post, bodyElement: bodyEl });
                 renderContentByline(bodyEl, post, (typeof CATEGORY_NAMES !== 'undefined' && CATEGORY_NAMES[post.category]) || '');
 
