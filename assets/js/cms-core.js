@@ -3592,51 +3592,6 @@ const SEORouter = {
     }
 };
 
-// Chuẩn hóa bố cục nội dung bài khi hiển thị (không sửa dữ liệu đã lưu):
-// 1) Chỉ giữ MỘT mục "Câu hỏi thường gặp" (mục đầu tiên), ẩn các mục FAQ lặp lại phía sau.
-// 2) Đưa toàn bộ hình ảnh sản phẩm lên trên mục FAQ đó.
-// Gọi ngay sau khi gán nội dung bài và TRƯỚC SEOGEOHelper.injectPageSeoGeoMetadata để schema FAQ khớp nội dung hiển thị.
-function arrangeMediaBeforeFaq(bodyEl) {
-    try {
-        if (!bodyEl) return;
-        const faqRe = /^\s*(\d+[.)]\s*)?(câu hỏi thường gặp|faq)\b/i;
-        const topOf = (el) => { while (el && el.parentElement !== bodyEl) el = el.parentElement; return el; };
-        const level = (el) => /^H[1-6]$/.test(el.tagName) ? parseInt(el.tagName[1], 10) : 0;
-
-        // Danh sách tiêu đề FAQ ở cấp trên cùng
-        const faqHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && faqRe.test(el.textContent || ''));
-        if (!faqHeads.length) return;
-
-        const anchor = faqHeads[0];
-        const blocks = [];
-        const hasImg = (el) => el.tagName === 'IMG' || !!el.querySelector('img, picture, video, iframe');
-
-        // 1) Ẩn các mục FAQ lặp (từ tiêu đề FAQ thứ 2 đến trước tiêu đề cùng cấp/cao hơn kế tiếp).
-        //    Tuyệt đối KHÔNG xóa khối có chứa ảnh/video: giữ lại và đưa lên cùng nhóm ảnh phía trên FAQ.
-        faqHeads.slice(1).forEach(h => {
-            const lv = level(h);
-            let n = h.nextElementSibling;
-            while (n && !(level(n) && level(n) <= lv)) {
-                const next = n.nextElementSibling;
-                if (hasImg(n)) blocks.push(n); else n.remove();
-                n = next;
-            }
-            h.remove();
-        });
-
-        // 2) Đưa khối ảnh nằm sau FAQ lên trước FAQ
-        Array.from(bodyEl.children).forEach(child => {
-            if (child === anchor || !(anchor.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-            if (child.querySelector('figure.yt-embed') || child.classList.contains('yt-embed')) return;
-            const isFigure = child.tagName === 'FIGURE' && child.querySelector('img');
-            const onlyImg = ['P', 'DIV'].includes(child.tagName) && child.querySelector('img') &&
-                !(child.textContent || '').replace(/\s+/g, '').length;
-            if ((isFigure || onlyImg) && !blocks.includes(child)) blocks.push(child);
-        });
-        blocks.forEach(b => bodyEl.insertBefore(b, anchor));
-    } catch (e) { }
-}
-
 window.addEventListener('DOMContentLoaded', () => {
     AdShield.inspectTraffic();
     GoogleAdsOptimizer.startEngagementSensor();
