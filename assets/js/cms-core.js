@@ -623,8 +623,7 @@ const SEOGEOHelper = {
         'Huy hiệu tròn in logo theo yêu cầu không?',
         'Huy hiệu tròn có những kích thước nào?',
         'Huy hiệu lá cờ dùng cho sự kiện nào?',
-        'Bảng tên thể tên nhân viên làm bằng chất liệu gì?',
-        'Hoa cài áo hoa hồng 8cm có những màu nào?',
+        'Bảng tên thẻ tên nhân viên làm bằng chất liệu gì?',
         'Huy hiệu hình lá cờ dùng trong sự kiện nào?'
     ],
 
@@ -3591,6 +3590,64 @@ const SEORouter = {
         } catch (e) { }
     }
 };
+
+// Chuẩn hóa bố cục nội dung bài khi hiển thị (không sửa dữ liệu đã lưu):
+// 1) Chỉ giữ MỘT mục "Câu hỏi thường gặp" (mục đầu tiên), ẩn các mục FAQ lặp lại phía sau.
+// 2) Đưa toàn bộ hình ảnh sản phẩm lên trên mục FAQ đó.
+// Gọi ngay sau khi gán nội dung bài và TRƯỚC SEOGEOHelper.injectPageSeoGeoMetadata để schema FAQ khớp nội dung hiển thị.
+function arrangeMediaBeforeFaq(bodyEl) {
+    try {
+        if (!bodyEl) return;
+        const faqRe = /^\s*(\d+[.)]\s*)?(câu hỏi thường gặp|faq)\b/i;
+        const contactRe = /^\s*(\d+[.)]\s*)?liên hệ\b/i;
+        const level = (el) => /^H[1-6]$/.test(el.tagName) ? parseInt(el.tagName[1], 10) : 0;
+        const hasImg = (el) => el.tagName === 'IMG' || !!el.querySelector('img, picture, video, iframe');
+
+        // 1) Loại bỏ các mục FAQ lặp lại (giữ mục đầu tiên) và các mục Liên hệ lặp lại (giữ mục cuối cùng hoặc đầu tiên)
+        const faqHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && faqRe.test(el.textContent || ''));
+        if (!faqHeads.length) return;
+
+        const anchor = faqHeads[0];
+        const blocks = [];
+
+        faqHeads.slice(1).forEach(h => {
+            const lv = level(h);
+            let n = h.nextElementSibling;
+            while (n && !(level(n) && level(n) <= lv)) {
+                const next = n.nextElementSibling;
+                if (hasImg(n)) blocks.push(n); else n.remove();
+                n = next;
+            }
+            h.remove();
+        });
+
+        const contactHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && contactRe.test(el.textContent || ''));
+        if (contactHeads.length > 1) {
+            contactHeads.slice(0, -1).forEach(h => {
+                const lv = level(h);
+                let n = h.nextElementSibling;
+                while (n && !(level(n) && level(n) <= lv)) {
+                    const next = n.nextElementSibling;
+                    if (hasImg(n)) blocks.push(n); else n.remove();
+                    n = next;
+                }
+                h.remove();
+            });
+        }
+
+        // 2) Đưa toàn bộ khối ảnh nằm sau FAQ lên trước FAQ
+        Array.from(bodyEl.children).forEach(child => {
+            if (child === anchor || !(anchor.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+            if (child.querySelector('figure.yt-embed') || child.classList.contains('yt-embed')) return;
+            const isFigure = child.tagName === 'FIGURE' && child.querySelector('img');
+            const isStandaloneImg = child.tagName === 'IMG';
+            const onlyImg = ['P', 'DIV'].includes(child.tagName) && child.querySelector('img') &&
+                !(child.textContent || '').replace(/\s+/g, '').length;
+            if ((isFigure || isStandaloneImg || onlyImg) && !blocks.includes(child)) blocks.push(child);
+        });
+        blocks.forEach(b => bodyEl.insertBefore(b, anchor));
+    } catch (e) { }
+}
 
 window.addEventListener('DOMContentLoaded', () => {
     AdShield.inspectTraffic();
