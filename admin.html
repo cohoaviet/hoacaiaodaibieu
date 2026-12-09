@@ -883,10 +883,10 @@
                                     <div>
                                         <label style="font-size:12px;">Tỷ lệ khung hình</label>
                                         <select id="studioAspectRatio" onchange="renderMediaStudioCanvas()">
-                                            <option value="4:3" selected>4:3 Chuẩn sản phẩm Web</option>
+                                            <option value="original" selected>Giữ nguyên tỷ lệ gốc (Tự động theo chiều cao ảnh)</option>
+                                            <option value="4:3">4:3 Chuẩn sản phẩm Web</option>
                                             <option value="1:1">1:1 Vuông (Mạng xã hội / AI)</option>
                                             <option value="16:9">16:9 Banner ngang</option>
-                                            <option value="original">Giữ nguyên tỷ lệ gốc</option>
                                         </select>
                                     </div>
                                     <div>
@@ -1865,7 +1865,7 @@
             document.getElementById('mediaEditTargetBox').style.display = 'block';
             document.getElementById('editMediaPostTitle').value = `Ảnh trong bài đang soạn — ${document.getElementById('postTitle').value || 'Bài viết mới'}`;
             document.getElementById('studioOutputWidth').value = '1000';
-            document.getElementById('studioAspectRatio').value = '4:3';
+            document.getElementById('studioAspectRatio').value = 'original';
 
             const postTitle = document.getElementById('postTitle').value.trim();
             const postKw = document.getElementById('postSeoKeyword').value.trim();
@@ -2404,7 +2404,7 @@
             document.getElementById('studioBrightness').value = 100;
             document.getElementById('studioContrast').value = 100;
             document.getElementById('studioSaturate').value = 100;
-            document.getElementById('studioAspectRatio').value = '4:3';
+            document.getElementById('studioAspectRatio').value = 'original';
             document.getElementById('studioFitMode').value = 'contain';
             document.getElementById('studioBgMode').value = 'blur';
             renderMediaStudioCanvas(true);
@@ -3435,7 +3435,7 @@
             document.getElementById('mediaEditTargetBox').style.display = 'block';
             document.getElementById('editMediaPostTitle').value = `Ảnh trong bài Blog — ${document.getElementById('blogTitle').value || 'Bài Blog mới'}`;
             document.getElementById('studioOutputWidth').value = '1000';
-            document.getElementById('studioAspectRatio').value = '4:3';
+            document.getElementById('studioAspectRatio').value = 'original';
 
             const blogTitle = document.getElementById('blogTitle').value.trim();
             const blogKw = document.getElementById('blogSeoKeyword').value.trim();
