@@ -1203,7 +1203,7 @@ function sampleEdgeColor(srcCanvas) {
 
 function renderEditedImageCanvas(img, canvas, options = {}) {
     const {
-        aspectRatio = '4:3',
+        aspectRatio = 'original',
         outputWidth = 800,
         rotation = 0,
         flipH = false,
@@ -1363,7 +1363,7 @@ function optimizeAndUploadImage(file, targetWidth = 800, quality = 0.82, waterma
                 const canvas = document.createElement('canvas');
                 const safeQuality = quality;
                 const dims = renderEditedImageCanvas(img, canvas, {
-                    aspectRatio: seoContext.aspectRatio || '4:3',
+                    aspectRatio: seoContext.aspectRatio || 'original',
                     outputWidth: targetWidth,
                     watermarkMode,
                     watermarkOpacity
@@ -3073,7 +3073,7 @@ const GoogleAdsOptimizer = {
                 </label>
                 <div style="display:flex; gap:6px;">
                     <input type="tel" id="smartVisitorPhoneInput" value="${savedPhone}" placeholder="Nhập SĐT của bạn (VD: 098...)" 
-                           style="flex:1; padding:8px 10px; border:1px solid #0068ff; border-radius:6px; font-size:14px;">
+                           style="flex:1; padding:8px 10px; border:1px solid #2c6aa0; border-radius:6px; font-size:14px;">
                     <button type="button" id="smartVisitorPhoneBtn" 
                             style="background:#16a34a; color:#fff; border:none; padding:8px 12px; border-radius:6px; font-weight:700; cursor:pointer; white-space:nowrap;">
                         Gửi SĐT
