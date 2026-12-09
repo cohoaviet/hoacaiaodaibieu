@@ -1677,6 +1677,9 @@
 
         function insertGeoFaqBlock() {
             const contentEl = document.getElementById('postContent');
+            if (/câu hỏi thường gặp|faq/i.test(contentEl.value)) {
+                if (!confirm('Nội dung bài đã có mục Câu hỏi thường gặp (FAQ). Bạn có chắc muốn chèn thêm không?')) return;
+            }
             const title = document.getElementById('postTitle').value.trim() || 'Hoa cài áo đại biểu';
             const faqHtml = `\n<h2>Câu hỏi thường gặp về ${escapeHTML(title)}</h2>
 <h3>${escapeHTML(title)} phù hợp với những sự kiện nào?</h3>
@@ -1828,7 +1831,18 @@
                 height,
                 includeFigure
             });
-            contentArea.value += `\n${imgBlock}\n`;
+            const val = contentArea.value.trim();
+            if (!val) {
+                contentArea.value = imgBlock + '\n';
+            } else {
+                const topBlockMatch = val.match(/^(\s*<figure\b[\s\S]*?<\/figure>\s*)+/i);
+                if (topBlockMatch) {
+                    const pos = topBlockMatch[0].length;
+                    contentArea.value = val.slice(0, pos).trimEnd() + '\n\n' + imgBlock + '\n\n' + val.slice(pos).trimStart();
+                } else {
+                    contentArea.value = imgBlock + '\n\n' + val;
+                }
+            }
 
             logArea.innerHTML += `
                 <div class="opt-badge">
@@ -3357,7 +3371,13 @@
                 height,
                 includeFigure
             });
-            contentArea.value += `\n${imgBlock}\n`;
+            const val = contentArea.value.trim();
+            const faqMatch = val.match(/<h2\b[^>]*>[^<]*(câu hỏi thường gặp|faq)/i);
+            if (faqMatch) {
+                contentArea.value = val.slice(0, faqMatch.index).trimEnd() + '\n\n' + imgBlock + '\n\n' + val.slice(faqMatch.index).trimStart();
+            } else {
+                contentArea.value = val ? `${val}\n\n${imgBlock}\n` : `${imgBlock}\n`;
+            }
 
             logArea.innerHTML += `
                 <div class="opt-badge">
@@ -3474,6 +3494,9 @@
 
         function insertBlogFaqBlock() {
             const contentEl = document.getElementById('blogContent');
+            if (/câu hỏi thường gặp|faq/i.test(contentEl.value)) {
+                if (!confirm('Nội dung Blog đã có mục Câu hỏi thường gặp (FAQ). Bạn có chắc muốn chèn thêm không?')) return;
+            }
             const kw = document.getElementById('blogSeoKeyword').value.trim() || document.getElementById('blogTitle').value.trim() || 'hoa cài áo đại biểu';
             contentEl.value += `\n<h2>Câu hỏi thường gặp (FAQ) về ${escapeHTML(kw)}</h2>
 <h3>${escapeHTML(kw)} nên chọn chất liệu và màu sắc nào cho trang trọng?</h3>
