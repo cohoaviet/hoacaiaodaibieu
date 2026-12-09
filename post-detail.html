@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/uploads/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/uploads/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#a8474c">
+    <meta name="theme-color" content="#8f4247">
 
     <!-- Open Graph / Zalo & Facebook Share -->
     <meta property="og:type" content="website">
@@ -41,13 +41,14 @@
 
     <style>
         :root {
-            --primary: #a8474c;
-            --primary-dark: #6f3236;
-            --banner-blue: #0088cc;
-            --secondary: #0f172a;
-            --bg-light: #f5f2ee;
-            --border: #e2e8f0;
-            --text: #334155;
+            --primary: #8f4247;
+            --primary-dark: #5e2e32;
+            --banner-blue: #3b556b;
+            --secondary: #243242;
+            --surface: #fcfbf9;
+            --bg-light: #f2efe9;
+            --border: #e2ddd5;
+            --text: #374151;
         }
 
         * {
@@ -108,19 +109,19 @@
         }
 
         .top-contact-inner a {
-            color: #fde047;
+            color: #e9cfa0;
             text-decoration: none;
             font-weight: 700;
         }
 
         .site-header {
-            background: #fff;
+            background: var(--surface);
             border-bottom: 3px solid var(--primary);
             padding: 12px 16px;
             position: sticky;
             top: 0;
             z-index: 900;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
         .header-inner {
@@ -169,7 +170,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #fbf1f1;
+            background: #f6f0ee;
             border: 1.5px solid var(--primary);
             padding: 6px 14px;
             border-radius: 30px;
@@ -184,7 +185,7 @@
 
         /* THANH MENU TRANG TĨNH / BÁO GIÁ CHẠY QUẢNG CÁO ADS */
         .top-pages-bar {
-            background: #fff;
+            background: var(--surface);
             border-bottom: 1px solid var(--border);
             padding: 8px 16px;
         }
@@ -208,8 +209,8 @@
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--primary);
-            background: #fbf1f1;
-            border: 1px solid #ecd0d2;
+            background: #f6f0ee;
+            border: 1px solid #e4d4d5;
             padding: 5px 14px;
             border-radius: 20px;
             white-space: nowrap;
@@ -243,7 +244,7 @@
         }
 
         .widget-box {
-            background: #fff;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 16px;
@@ -283,7 +284,7 @@
            BỐ CỤC CHI TIẾT SẢN PHẨM THEO ĐÚNG MẪU HÌNH ĐÍNH KÈM
            ============================================================== */
         .main-article {
-            background: #fff;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 8px;
             overflow: hidden;
@@ -291,7 +292,7 @@
 
         .product-top-banner {
             background: var(--banner-blue);
-            color: #ffffff;
+            color: #f8fafc;
             padding: 12px 20px;
             font-size: 1.25rem;
             font-weight: 800;
@@ -310,23 +311,23 @@
         }
 
         .post-thumbnail {
-            width: 100%;
-            max-width: 480px;
+            width: auto;
+            max-width: min(100%, 480px);
             height: auto !important;
             aspect-ratio: auto !important;
             border-radius: 8px;
             cursor: zoom-in;
             display: block;
             border: 1px solid var(--border);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         }
 
         .product-basic-info {
             font-size: 1.02rem;
-            color: #111827;
+            color: #2d3748;
             line-height: 1.7;
             margin-bottom: 20px;
-            background: #f8fafc;
+            background: #f4f1ec;
             padding: 16px 18px;
             border-radius: 8px;
             border: 1px solid var(--border);
@@ -393,8 +394,8 @@
         }
 
         .post-content img {
-            width: 100%;
-            max-width: 760px;
+            width: auto;
+            max-width: min(100%, 760px);
             height: auto !important;
             aspect-ratio: auto !important;
             border-radius: 8px;
@@ -407,13 +408,14 @@
         .post-content figure.seo-geo-figure,
         .product-top-gallery-wrap figure.seo-geo-figure {
             margin: 16px auto;
-            max-width: 760px;
-            width: 100%;
+            width: fit-content;
+            max-width: min(100%, 760px);
             text-align: center;
         }
 
         .post-content figure.seo-geo-figure img {
-            width: 100%;
+            width: auto;
+            max-width: 100%;
             height: auto !important;
             margin: 0 auto;
             border-radius: 8px 8px 0 0;
@@ -435,8 +437,8 @@
         .seo-geo-figure figcaption,
         .thumb-geo-caption {
             font-size: 0.88rem;
-            color: #475569;
-            background: #f8fafc;
+            color: #4b5563;
+            background: #f4f1ec;
             border: 1px solid var(--border);
             border-top: none;
             border-radius: 0 0 8px 8px;
@@ -477,7 +479,7 @@
         }
 
         .related-box {
-            background: #fff;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 20px;
@@ -503,7 +505,7 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             overflow: hidden;
-            background: #fff;
+            background: var(--surface);
             display: flex;
             flex-direction: column;
             transition: transform 0.2s;
@@ -639,53 +641,42 @@
 
         .floating-contact {
             position: fixed;
-            bottom: 24px;
-            right: 20px;
+            bottom: 22px;
+            right: 18px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            z-index: 1000;
+            z-index: 1200;
         }
 
         .float-btn {
-            width: 52px;
-            height: 52px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #fff;
             text-decoration: none;
-            font-weight: bold;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .float-btn:hover {
+            transform: translateY(-2px);
         }
 
         .btn-zalo {
-            background: #0068ff;
+            background: #2c6aa0;
         }
 
         .btn-call {
-            background: #c8575f;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                opacity: 1;
-            }
-
-            70% {
-                transform: scale(1.08);
-                opacity: 0.9;
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
+            background: #9e474c;
         }
 
         .zalo-popup {
@@ -694,9 +685,9 @@
             right: 20px;
             width: 310px;
             max-width: calc(100vw - 32px);
-            background: #fff;
+            background: var(--surface);
             border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
             border: 1px solid var(--border);
             display: none;
             overflow: hidden;
@@ -708,7 +699,7 @@
         }
 
         .zalo-header {
-            background: #0068ff;
+            background: #2c6aa0;
             color: #fff;
             padding: 12px 16px;
             display: flex;
@@ -724,7 +715,7 @@
         .zalo-action {
             display: block;
             text-align: center;
-            background: #0068ff;
+            background: #2c6aa0;
             color: #fff;
             padding: 11px;
             border-radius: 6px;
@@ -769,7 +760,7 @@
         }
 
         .m-btn-zalo {
-            background: #0068ff;
+            background: #2c6aa0;
             color: #fff;
         }
 
@@ -857,7 +848,7 @@
             }
 
             .post-thumbnail {
-                width: 100%;
+                width: auto;
                 max-width: 100%;
                 height: auto !important;
                 border-radius: 8px;
@@ -903,11 +894,13 @@
 
             .post-content figure.seo-geo-figure {
                 margin: 12px auto;
+                max-width: 100%;
             }
 
             .post-content img {
                 margin: 12px auto;
                 border-radius: 8px;
+                max-width: 100%;
             }
 
             .seo-geo-figure figcaption {
@@ -978,19 +971,31 @@
 
             .floating-contact {
                 display: flex !important;
-                bottom: 18px;
+                bottom: 16px;
                 right: 12px;
+                gap: 10px;
+            }
+
+            .floating-contact .float-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 0.85rem;
+            }
+
+            .floating-contact .btn-call svg {
+                width: 22px;
+                height: 22px;
             }
 
             .zalo-popup {
-                bottom: 145px;
+                bottom: 126px;
                 right: 12px;
                 left: 12px;
                 width: auto;
             }
         }
 
-        /* === TỐI ƯU CHỐNG GIẬT BỐ CỤC (CLS -> 0) === */
+        /* === TỐI ƯU CHỐNG GIẬT BỐ CỤC === */
         .top-pages-bar {
             min-height: 48px;
         }
@@ -999,7 +1004,6 @@
             min-height: 200px;
         }
 
-        /* Chống giật ngang khi chuyển tab & làm mượt hiệu ứng chuyển trang */
         html {
             scrollbar-gutter: stable;
         }
@@ -1008,7 +1012,6 @@
             navigation: auto;
         }
 
-        /* Bảo đảm nút Zalo/Gọi nổi hiển thị đúng trên PC */
         @media (min-width: 769px) {
             .floating-contact {
                 display: flex !important;
@@ -1016,119 +1019,6 @@
 
             .mobile-bottom-bar {
                 display: none !important;
-            }
-        }
-
-        /* ===== NÚT NỔI GỌI ĐIỆN & ZALO: to, nổi bật, tỏa sóng + rung nhẹ ===== */
-        .floating-contact {
-            gap: 18px;
-            bottom: 26px;
-            right: 18px;
-            z-index: 1200;
-        }
-
-        .floating-contact .float-btn {
-            width: 62px;
-            height: 62px;
-            position: relative;
-            isolation: isolate;
-            font-size: 1.05rem;
-            font-weight: 800;
-            letter-spacing: .2px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
-            animation: cs-shake 3.2s ease-in-out infinite;
-            transform-origin: 50% 60%;
-        }
-
-        .floating-contact .btn-zalo {
-            background: #0068ff;
-        }
-
-        .floating-contact .btn-call {
-            background: #e53935;
-            animation-delay: .5s;
-        }
-
-        .floating-contact .float-btn::before,
-        .floating-contact .float-btn::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: inherit;
-            opacity: .45;
-            z-index: -1;
-            animation: cs-ring 2s ease-out infinite;
-        }
-
-        .floating-contact .float-btn::after {
-            animation-delay: 1s;
-        }
-
-        @keyframes cs-ring {
-            0% {
-                transform: scale(1);
-                opacity: .5;
-            }
-
-            100% {
-                transform: scale(1.75);
-                opacity: 0;
-            }
-        }
-
-        @keyframes cs-shake {
-
-            0%,
-            62%,
-            100% {
-                transform: rotate(0);
-            }
-
-            66% {
-                transform: rotate(-14deg);
-            }
-
-            70% {
-                transform: rotate(14deg);
-            }
-
-            74% {
-                transform: rotate(-10deg);
-            }
-
-            78% {
-                transform: rotate(10deg);
-            }
-
-            82% {
-                transform: rotate(-5deg);
-            }
-
-            86% {
-                transform: rotate(5deg);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .floating-contact {
-                bottom: 20px;
-                right: 14px;
-                gap: 16px;
-            }
-
-            .floating-contact .float-btn {
-                width: 56px;
-                height: 56px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .floating-contact .float-btn,
-            .floating-contact .float-btn::before,
-            .floating-contact .float-btn::after {
-                animation: none !important;
             }
         }
 
@@ -1250,7 +1140,7 @@
 
                     <!-- 2. Ảnh sản phẩm ở góc trái trên + Đường kẻ ngang phân cách -->
                     <div class="product-top-gallery-wrap">
-                        <img src="" alt="" width="800" height="600" decoding="async" class="post-thumbnail"
+                        <img src="" alt="" decoding="async" class="post-thumbnail"
                             id="post-thumb" itemprop="image" fetchpriority="high">
                     </div>
 
@@ -1294,11 +1184,11 @@
                 <p><strong>Chuyên sản xuất & cung cấp:</strong> Hoa cài áo đại biểu, Nơ cài áo sự kiện, Huy hiệu tròn
                     cài áo in logo, Bảng tên nhân viên & Phụ kiện đại hội.</p>
                 <p>📞 Hotline / Zalo Cơ sở 1 TP.Hà Nội: <a href="tel:0975121636"
-                        style="color:#fde047; font-weight:800; font-size:0.95rem;">Ms.Thuỷ 0975 121 636</a></p>
+                        style="color:#e9cfa0; font-weight:800; font-size:0.95rem;">Ms.Thuỷ 0975 121 636</a></p>
                 <p>📞 Hotline / Zalo Cơ sở 2 TP.HCM : <a href="tel:0906111852"
-                        style="color:#fde047; font-weight:800; font-size:0.95rem;">Ms.Ngọc 0906 111 852</a></p>
+                        style="color:#e9cfa0; font-weight:800; font-size:0.95rem;">Ms.Ngọc 0906 111 852</a></p>
                 <p>📞 Hotline / Zalo Cơ sở 1 TP.Hà Nội: <a href="tel:0377548632"
-                        style="color:#fde047; font-weight:800; font-size:0.95rem;">Mr.Tiện 0377 548 632</a></p>
+                        style="color:#e9cfa0; font-weight:800; font-size:0.95rem;">Mr.Tiện 0377 548 632</a></p>
             </div>
             <div class="footer-col">
                 <h3>DANH MỤC SẢN PHẨM</h3>
@@ -1431,7 +1321,7 @@
                 return `
                 <article class="related-card">
                     <a href="${itemUrl}" class="related-thumb-wrap" title="hoacaiaodaibieu.vn${prettyPath}">
-                        <img src="${item.thumb}" alt="${item.thumbAlt || item.title}" data-seo-filename="${seoFile}" data-upload-path="${uploadPath}" class="related-thumb" width="800" height="600" decoding="async" loading="lazy">
+                        <img src="${item.thumb}" alt="${item.thumbAlt || item.title}" data-seo-filename="${seoFile}" data-upload-path="${uploadPath}" class="related-thumb" decoding="async" loading="lazy">
                     </a>
                     <div class="related-body">
                         <h3 style="font-size:0.92rem;">
