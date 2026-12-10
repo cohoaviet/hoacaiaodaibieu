@@ -3697,6 +3697,29 @@ html body .thumb-geo-caption {
 }
 syncImageCaptionWidths();
 
+// Rung nhẹ cho nút Gọi điện & Zalo nổi (PC và điện thoại)
+(function () {
+    if (document.getElementById('floatShakeStyle')) return;
+    const st = document.createElement('style');
+    st.id = 'floatShakeStyle';
+    st.textContent = `
+@keyframes chvShake {
+    0%, 55%, 100% { transform: rotate(0) scale(1); }
+    60%, 72%, 84% { transform: rotate(-12deg) scale(1.08); }
+    66%, 78%, 90% { transform: rotate(12deg) scale(1.08); }
+}
+html body .floating-contact .float-btn {
+    animation: chvShake 2s ease-in-out infinite !important;
+}
+html body .floating-contact .float-btn.btn-call {
+    animation-delay: 0.3s !important;
+}
+html body .floating-contact .float-btn:hover {
+    animation-play-state: paused !important;
+}`;
+    (document.head || document.documentElement).appendChild(st);
+})();
+
 window.addEventListener('DOMContentLoaded', () => {
     AdShield.inspectTraffic();
     GoogleAdsOptimizer.startEngagementSensor();
