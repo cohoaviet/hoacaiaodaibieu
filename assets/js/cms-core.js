@@ -687,8 +687,8 @@ const SEOGEOHelper = {
         uploadPath = '',
         keyword = '',
         geoContext = '',
-        width = 1000,
-        height = 750,
+        width = 0,
+        height = 0,
         includeFigure = true
     }) {
         const safeAlt = escapeHTML(alt || 'Hoa cài áo đại biểu Cờ Hoa Việt');
@@ -698,8 +698,8 @@ const SEOGEOHelper = {
         const safePath = escapeHTML(uploadPath || (seoFilename ? `assets/uploads/${seoFilename}` : ''));
         const safeKw = escapeHTML(keyword || '');
         const safeGeo = escapeHTML(geoContext || '');
-        const wAttr = width ? ` width="${parseInt(width, 10) || 1000}"` : '';
-        const hAttr = height ? ` height="${parseInt(height, 10) || 750}"` : '';
+        const wAttr = parseInt(width, 10) > 0 ? ` width="${parseInt(width, 10)}"` : '';
+        const hAttr = parseInt(height, 10) > 0 ? ` height="${parseInt(height, 10)}"` : '';
         const kwAttr = safeKw ? ` data-seo-keyword="${safeKw}"` : '';
         const geoAttr = safeGeo ? ` data-geo-context="${safeGeo}"` : '';
 
@@ -3647,6 +3647,42 @@ function arrangeMediaBeforeFaq(bodyEl) {
         });
         blocks.forEach(b => bodyEl.insertBefore(b, anchor));
     } catch (e) { }
+}
+
+// Khung ảnh cao theo ảnh, chú thích (caption) rộng bằng ảnh - xử lý bằng CSS, không đo bằng JS
+function syncImageCaptionWidths() {
+    if (!document.getElementById('imageFitStyle')) {
+        const st = document.createElement('style');
+        st.id = 'imageFitStyle';
+        st.textContent = `
+figure.seo-geo-figure, .thumb-geo-box, .blog-thumb-wrap {
+    width: fit-content !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+}
+figure.seo-geo-figure, .blog-thumb-wrap {
+    max-width: min(100%, 760px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+figure.seo-geo-figure img, .post-content img:not(.yt-thumb), .landing-body img:not(.yt-thumb), .post-thumbnail {
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+figure.seo-geo-figure figcaption, .thumb-geo-caption {
+    box-sizing: border-box !important;
+    width: 0 !important;
+    min-width: 100% !important;
+    max-width: none !important;
+}`;
+        document.head.appendChild(st);
+    }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
