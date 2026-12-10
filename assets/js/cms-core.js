@@ -3649,41 +3649,53 @@ function arrangeMediaBeforeFaq(bodyEl) {
     } catch (e) { }
 }
 
-// Khung ảnh cao theo ảnh, chú thích (caption) rộng bằng ảnh - xử lý bằng CSS, không đo bằng JS
+// Khung ảnh cao theo ảnh, chú thích rộng bằng ảnh. Tự chạy trên mọi trang có nạp cms-core.js (kể cả trang tĩnh đã xuất sẵn)
 function syncImageCaptionWidths() {
-    if (!document.getElementById('imageFitStyle')) {
-        const st = document.createElement('style');
-        st.id = 'imageFitStyle';
-        st.textContent = `
-figure.seo-geo-figure, .thumb-geo-box, .blog-thumb-wrap {
+    if (document.getElementById('imageFitStyle')) return;
+    const st = document.createElement('style');
+    st.id = 'imageFitStyle';
+    st.textContent = `
+html body figure:not(.yt-embed),
+html body .thumb-geo-box,
+html body .blog-thumb-wrap,
+html body :has(> .thumb-geo-caption) {
+    display: block !important;
     width: fit-content !important;
+    max-width: min(100%, 760px) !important;
     height: auto !important;
     min-height: 0 !important;
     aspect-ratio: auto !important;
-}
-figure.seo-geo-figure, .blog-thumb-wrap {
-    max-width: min(100%, 760px) !important;
     margin-left: auto !important;
     margin-right: auto !important;
     padding: 0 !important;
     background: transparent !important;
     border: 0 !important;
 }
-figure.seo-geo-figure img, .post-content img:not(.yt-thumb), .landing-body img:not(.yt-thumb), .post-thumbnail {
-    max-width: 100% !important;
+html body figure:not(.yt-embed) img,
+html body .post-content img:not(.yt-thumb),
+html body .landing-body img:not(.yt-thumb),
+html body .article-content img:not(.yt-thumb),
+html body img.post-thumbnail,
+html body #post-thumb,
+html body #blog-thumb {
+    width: auto !important;
+    max-width: min(100%, 760px) !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
+    aspect-ratio: auto !important;
+    background: transparent !important;
 }
-figure.seo-geo-figure figcaption, .thumb-geo-caption {
+html body figure:not(.yt-embed) figcaption,
+html body .thumb-geo-caption {
     box-sizing: border-box !important;
     width: 0 !important;
     min-width: 100% !important;
     max-width: none !important;
 }`;
-        document.head.appendChild(st);
-    }
+    (document.head || document.documentElement).appendChild(st);
 }
+syncImageCaptionWidths();
 
 window.addEventListener('DOMContentLoaded', () => {
     AdShield.inspectTraffic();
