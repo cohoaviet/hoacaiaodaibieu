@@ -2578,6 +2578,23 @@ const AuthSecurity = {
         return '';
     },
 
+    // Trình duyệt mới: chỉ cho tạo tài khoản khi có token GitHub có quyền ghi vào đúng repo website
+    SETUP_REPO: 'cohoaviet/hoacaiaodaibieu',
+    async verifySetupToken(token) {
+        const t = String(token || '').trim();
+        if (!t) return 'Trình duyệt mới: hãy dán token GitHub để xác minh bạn là chủ website.';
+        try {
+            const res = await fetch('https://api.github.com/repos/' + this.SETUP_REPO, {
+                headers: { 'Authorization': 'Bearer ' + t, 'Accept': 'application/vnd.github+json' },
+                cache: 'no-store'
+            });
+            if (res.status === 401) return 'Token sai hoặc đã hết hạn.';
+            if (!res.ok) return 'GitHub không xác minh được token (mã ' + res.status + ').';
+            const repo = await res.json();
+            return repo.permissions && repo.permissions.push === true ? '' : 'Token này không có quyền ghi vào repo của website.';
+        } catch (e) { return 'Không kết nối được GitHub, hãy kiểm tra mạng rồi thử lại.'; }
+    },
+
     needsSetup(username) {
         const users = this.getUsers();
         if (users.length === 0) return true;
@@ -2724,7 +2741,7 @@ const AuthSecurity = {
         currentUser = { username: acc.username, fullName: acc.fullName, role: acc.role };
     },
 
-    async login(username, password) {
+    async login(username, password, setupToken) {
         const lockStatus = this.checkLockout();
         if (lockStatus.locked) return { success: false, message: lockStatus.message };
 
@@ -2741,6 +2758,8 @@ const AuthSecurity = {
         if (userKey && (users.length === 0 || (acc && !acc.passHash))) {
             const weak = this.validatePasswordStrength(pw, userKey);
             if (weak) return { success: false, message: 'Thiết lập mật khẩu lần đầu: ' + weak };
+            const tokenError = await this.verifySetupToken(setupToken);
+            if (tokenError) return { success: false, message: tokenError };
             const passHash = await this.hashPassword(pw);
             if (acc) {
                 acc.passHash = passHash;
