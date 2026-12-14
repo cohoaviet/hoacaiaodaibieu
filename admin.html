@@ -43,7 +43,11 @@
                 <div id="loginSetupHint"
                     style="display:none; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:6px; padding:8px 10px; font-size:12.5px; margin-bottom:12px;">
                     🔑 Chưa có mật khẩu cho tài khoản này: nhập tên đăng nhập và <b>đặt mật khẩu mới (từ 10 ký tự)</b>
-                    để tạo tài khoản quản trị đầu tiên.
+                    cho trình duyệt này. Cần dán token GitHub để xác minh bạn là chủ website.
+                    <input id="loginSetupToken" type="password" autocomplete="off" placeholder="github_pat_..."
+                        style="width:100%; margin:8px 0 6px;">
+                    <label style="display:block;"><input id="loginSetupRemember" type="checkbox"> Ghi nhớ token trên máy
+                        này (chỉ bật trên máy cá nhân)</label>
                 </div>
                 <div id="loginErrorMsg" style="color:#dc2626; font-size:12.5px; margin-bottom:12px; font-weight:600;">
                 </div>
@@ -1535,8 +1539,15 @@
             e.preventDefault();
             const u = document.getElementById('loginUser').value;
             const p = document.getElementById('loginPass').value;
-            const res = await AuthSecurity.login(u, p);
+            const token = document.getElementById('loginSetupToken').value.trim();
+            const res = await AuthSecurity.login(u, p, token);
             if (res.success) {
+                if (res.firstSetup) {      // lưu token vừa xác minh để đẩy bài luôn, không phải nhập lại
+                    const remember = document.getElementById('loginSetupRemember').checked;
+                    GitHubPublisher.saveCfg(Object.assign(GitHubPublisher.getCfg(), { remember, autoPush: GitHubPublisher.getCfg().auto }));
+                    GitHubPublisher.setToken(token, remember);
+                    document.getElementById('loginSetupToken').value = '';
+                }
                 document.getElementById('loginOverlay').style.display = 'none';
                 document.getElementById('currentUsernameLabel').innerText = currentUser.username;
                 document.getElementById('cpUsername').value = currentUser.username;
