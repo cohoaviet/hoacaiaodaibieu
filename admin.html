@@ -1543,7 +1543,7 @@
                 applyRolePermissionsUI();
                 renderAllTables();
                 applyAdminDeepLink();
-                if (typeof GitHubPublisher !== 'undefined') GitHubPublisher.render();
+                if (typeof GitHubPublisher !== 'undefined') { GitHubPublisher.render(); GitHubPublisher.resume(); }
             } else {
                 document.getElementById('loginErrorMsg').innerText = res.message;
             }
@@ -4452,7 +4452,11 @@
                 }
             },
 
+            // Đã có token GitHub -> data.json + sitemap.xml được cập nhật qua GitHub, không cần thư mục trên máy
+            usesGitHub() { return typeof GitHubPublisher !== 'undefined' && !!GitHubPublisher.getToken(); },
+
             schedule() {
+                if (this.usesGitHub()) return;
                 if (!this.userActive) return;          // bỏ qua các lần ghi do tự đồng bộ lúc mở trang
                 this.pending = true;
                 this.render();
@@ -4604,6 +4608,13 @@
                     el.style.cssText = 'position:fixed; left:10px; bottom:10px; z-index:9999; max-width:92vw; background:#0f172a; color:#fff; font-size:12.5px; line-height:1.4; padding:8px 10px; border-radius:10px; box-shadow:0 4px 16px rgba(0,0,0,.3); display:flex; gap:8px; align-items:center; flex-wrap:wrap;';
                     document.body.appendChild(el);
                 }
+                if (this.usesGitHub()) {
+                    clearTimeout(this.timer);
+                    this.pending = false;
+                    el.style.display = 'none';
+                    return;
+                }
+                el.style.display = 'flex';
                 let msg, btn;
                 const hh = d => d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
                 if (!this.canWrite) { msg = '⚠️ Trình duyệt không ghi được file tự động (dùng Chrome/Edge máy tính).'; btn = '⬇ Tải data.json + sitemap.xml'; }
@@ -4670,7 +4681,7 @@
                 try { c = JSON.parse(localStorage.getItem(this.CFG_KEY) || '{}'); } catch (e) { }
                 return {
                     owner: c.owner || 'cohoaviet', repo: c.repo || 'hoacaiaodaibieu', branch: c.branch || 'main',
-                    auto: !!c.auto, remember: !!c.remember, apiBase: (c.apiBase || 'https://api.github.com').replace(/\/+$/, '')
+                    auto: c.autoPush !== false, remember: !!c.remember, apiBase: (c.apiBase || 'https://api.github.com').replace(/\/+$/, '')
                 };
             },
             saveCfg(c) { localStorage.setItem(this.CFG_KEY, JSON.stringify(c)); },
@@ -4692,6 +4703,13 @@
                     this.autoTimer = setTimeout(() => this.push({ auto: true }), 20000);
                 }
                 this.render();
+            },
+
+            // Còn thay đổi chưa đẩy từ lần trước -> tự đẩy sau 20 giây
+            resume() {
+                if (!this.isDirty() || !this.getCfg().auto || !this.getToken() || !this.isAdmin()) return;
+                clearTimeout(this.autoTimer);
+                this.autoTimer = setTimeout(() => this.push({ auto: true }), 20000);
             },
 
             // ---------- gọi API ----------
@@ -4887,6 +4905,7 @@
 
             // ---------- giao diện ----------
             render() {
+                SitePublisher.render();                       // ẩn/hiện thanh thư mục theo trạng thái GitHub
                 let el = document.getElementById('githubPublishPill');
                 if (!this.isAdmin()) { if (el) el.style.display = 'none'; return; }
                 if (!el) {
@@ -4896,6 +4915,7 @@
                     document.body.appendChild(el);
                 }
                 el.style.display = 'flex';
+                el.style.bottom = this.getToken() ? '10px' : '62px';
                 const hh = d => d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
                 const hasToken = !!this.getToken();
                 let msg, btn = '', gear = hasToken;
@@ -4906,7 +4926,7 @@
                 else if (this.lastOk) {
                     msg = '✅ ' + escapeHTML(this.lastNote || 'Đã đẩy lên GitHub') + ' (' + hh(this.lastOk) + ')' + (this.lastCommitUrl ? ' <a href="' + escapeHTML(this.lastCommitUrl) + '" target="_blank" rel="noopener" style="color:#7dd3fc;">xem commit</a>' : '');
                     btn = 'Đẩy lại';
-                } else { msg = '☁️ Đã kết nối GitHub. Không có thay đổi chưa đẩy.'; btn = 'Kiểm tra &amp; đẩy'; }
+                } else { msg = '☁️ Đã kết nối GitHub — data.json &amp; sitemap.xml được cập nhật qua GitHub.'; btn = 'Kiểm tra &amp; đẩy'; }
                 el.innerHTML = '<span>' + msg + '</span>'
                     + (btn ? '<button type="button" data-act="push" style="background:#16a34a;color:#fff;border:0;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;">' + btn + '</button>' : '')
                     + (gear ? '<button type="button" data-act="cfg" title="Cài đặt GitHub" style="background:#334155;color:#fff;border:0;border-radius:6px;padding:4px 9px;cursor:pointer;">⚙️</button>' : '');
@@ -4954,7 +4974,7 @@
                 const save = () => {
                     const c = Object.assign(this.getCfg(), {
                         owner: $('ghOwner').value.trim(), repo: $('ghRepo').value.trim(), branch: $('ghBranch').value.trim() || 'main',
-                        remember: $('ghRemember').checked, auto: $('ghAuto').checked
+                        remember: $('ghRemember').checked, autoPush: $('ghAuto').checked
                     });
                     this.saveCfg(c);
                     const t = $('ghToken').value.trim();
@@ -4972,7 +4992,7 @@
                 $('ghClose').onclick = () => { save(); m.remove(); this.render(); };
             }
         };
-        window.addEventListener('DOMContentLoaded', () => GitHubPublisher.render());
+        window.addEventListener('DOMContentLoaded', () => { GitHubPublisher.render(); GitHubPublisher.resume(); });
     </script>
 </body>
 
