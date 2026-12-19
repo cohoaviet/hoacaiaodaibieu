@@ -1670,7 +1670,7 @@
         function insertSeoGeoPostTemplate() {
             const contentEl = document.getElementById('postContent');
             if (contentEl.value.trim().length > 40) {
-                if (!confirm('Ô nội dung đã có dữ liệu. Bạn muốn CHÈN THÊM khung bài viết chuẩn SEO + GEO vào cuối nội dung hiện tại?')) {
+                if (!confirm('Ô nội dung đã có dữ liệu. Bấm OK để THAY THẾ phần khung chữ bằng mẫu SEO + GEO mới (giữ lại ảnh), hoặc Hủy để giữ nguyên.')) {
                     return;
                 }
             }
@@ -1682,14 +1682,16 @@
                 styleSpec: document.getElementById('postStyleSpec').value,
                 presetId: document.getElementById('postSeoPreset').value
             });
-            contentEl.value = contentEl.value.trim() ? `${contentEl.value.trim()}\n\n${tpl}` : tpl;
+            const imgs = (contentEl.value.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi) || []).join('\n\n');
+            contentEl.value = imgs ? `${imgs}\n\n${tpl}` : tpl;
             updatePostSeoGeoChecklist();
         }
 
         function insertGeoFaqBlock() {
             const contentEl = document.getElementById('postContent');
             if (/câu hỏi thường gặp|faq/i.test(contentEl.value)) {
-                if (!confirm('Nội dung bài đã có mục Câu hỏi thường gặp (FAQ). Bạn có chắc muốn chèn thêm không?')) return;
+                alert('Bài viết đã có mục Câu hỏi thường gặp (FAQ). Hãy sửa trực tiếp trong mục đó để tránh trùng lặp nội dung SEO/GEO!');
+                return;
             }
             const title = document.getElementById('postTitle').value.trim() || 'Hoa cài áo đại biểu';
             const faqHtml = `\n<h2>Câu hỏi thường gặp về ${escapeHTML(title)}</h2>
@@ -3001,12 +3003,12 @@
                 slug: slugVal,
                 promoBadge: document.getElementById('pagePromoBadge').value.trim() || '⭐ XƯỞNG SẢN XUẤT TRỰC TIẾP - GIÁ GỐC TẬN XƯỞNG',
                 metaDesc: document.getElementById('pageMetaDesc').value.trim(),
-                thumb: document.getElementById('pageThumbData').value || 'https://via.placeholder.com/800x600/b71c1c/ffffff.webp?text=Bang+Bao+Gia+Co+Hoa+Viet',
+                thumb: document.getElementById('pageThumbData').value || 'assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet-1.webp',
                 thumbSeoName: seoFile,
                 thumbUploadPath: document.getElementById('pageThumbUploadPath').value.trim() || `assets/uploads/${seoFile}`,
                 thumbAlt: document.getElementById('pageThumbAlt').value.trim() || `${titleVal} - Cờ Hoa Việt`,
                 thumbCaption: document.getElementById('pageThumbCaption').value.trim(),
-                content: document.getElementById('pageContent').value
+                content: SEOGEOHelper.deduplicateContentHtml(document.getElementById('pageContent').value)
             };
 
             if (await PageManager.savePage(pageObj)) {
@@ -3163,13 +3165,13 @@
                 material: document.getElementById('postMaterial').value.trim() || 'Ruy băng lụa cao cấp / Da / Mica / Hợp kim nhôm',
                 styleSpec: document.getElementById('postStyleSpec').value.trim() || 'Màu sắc đa dạng / Hoa cài áo đại biểu',
                 metaDesc: document.getElementById('postMetaDesc').value.trim(),
-                thumb: document.getElementById('postThumbData').value || 'https://via.placeholder.com/800x600/b71c1c/ffffff.webp?text=Co+Hoa+Viet+4:3',
+                thumb: document.getElementById('postThumbData').value || 'assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp',
                 thumbSeoName: seoFileName,
                 thumbUploadPath: uploadPath,
                 thumbAlt: document.getElementById('postThumbAlt').value.trim() || `${titleVal} - Cờ Hoa Việt`,
                 thumbCaption: document.getElementById('postThumbCaption').value.trim(),
                 thumbSeoKeyword: document.getElementById('postSeoKeyword').value.trim(),
-                content: document.getElementById('postContent').value,
+                content: SEOGEOHelper.deduplicateContentHtml(document.getElementById('postContent').value),
                 tags: finalTags
             });
 
@@ -3483,7 +3485,7 @@
         function insertSeoGeoBlogTemplate() {
             const contentEl = document.getElementById('blogContent');
             if (contentEl.value.trim().length > 40) {
-                if (!confirm('Ô nội dung Blog đã có dữ liệu. Bạn muốn CHÈN THÊM khung bài Blog chuẩn SEO + GEO vào cuối nội dung?')) return;
+                if (!confirm('Ô nội dung Blog đã có dữ liệu. Bấm OK để THAY THẾ phần khung chữ bằng mẫu Blog SEO + GEO mới (giữ lại ảnh), hoặc Hủy để giữ nguyên.')) return;
             }
             const selectedSlugs = Array.from(document.getElementById('blogRelatedProductsSelect').selectedOptions).map(o => o.value);
             const allPosts = PostManager.getAll();
@@ -3499,14 +3501,16 @@
                 topic: document.getElementById('blogTopic').value,
                 relatedPosts
             });
-            contentEl.value = contentEl.value.trim() ? `${contentEl.value.trim()}\n\n${tpl}` : tpl;
+            const imgs = (contentEl.value.match(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi) || []).join('\n\n');
+            contentEl.value = imgs ? `${imgs}\n\n${tpl}` : tpl;
             updateBlogSeoGeoChecklist();
         }
 
         function insertBlogFaqBlock() {
             const contentEl = document.getElementById('blogContent');
             if (/câu hỏi thường gặp|faq/i.test(contentEl.value)) {
-                if (!confirm('Nội dung Blog đã có mục Câu hỏi thường gặp (FAQ). Bạn có chắc muốn chèn thêm không?')) return;
+                alert('Bài Blog đã có mục Câu hỏi thường gặp (FAQ). Hãy chỉnh sửa trực tiếp trong mục đó để tránh trùng lặp nội dung SEO/GEO!');
+                return;
             }
             const kw = document.getElementById('blogSeoKeyword').value.trim() || document.getElementById('blogTitle').value.trim() || 'hoa cài áo đại biểu';
             contentEl.value += `\n<h2>Câu hỏi thường gặp (FAQ) về ${escapeHTML(kw)}</h2>
@@ -3579,7 +3583,7 @@
                 metaDesc: document.getElementById('blogMetaDesc').value,
                 geoQuestion: document.getElementById('blogGeoQuestion').value,
                 directAnswer: document.getElementById('blogDirectAnswer').value,
-                content: document.getElementById('blogContent').value,
+                content: SEOGEOHelper.deduplicateContentHtml(document.getElementById('blogContent').value),
                 thumbAlt: document.getElementById('blogThumbAlt').value,
                 thumbCaption: document.getElementById('blogThumbCaption').value,
                 keyword: document.getElementById('blogSeoKeyword').value,
@@ -3651,7 +3655,7 @@
                 thumbSeoKeyword: document.getElementById('blogSeoKeyword').value.trim(),
                 thumbGeoContext: document.getElementById('blogGeoQuestion').value.trim(),
                 relatedProductSlugs: relatedSlugs,
-                content: document.getElementById('blogContent').value,
+                content: SEOGEOHelper.deduplicateContentHtml(document.getElementById('blogContent').value),
                 tags: finalTags,
                 author: document.getElementById('blogAuthor').value.trim(),
                 ...((publishedIso && pub.status !== 'scheduled') ? { createdAt: publishedIso } : {})

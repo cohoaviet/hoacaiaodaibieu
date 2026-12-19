@@ -11,1208 +11,38 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Cờ Hoa Việt | Sản Xuất Hoa Cài Áo Đại Biểu &amp; Huy Hiệu Tròn In Logo</title>
+    <title>Hoa Cài Áo Đại Biểu &amp; Huy Hiệu Tròn | Cờ Hoa Việt</title>
     <meta name="description"
-        content="Chuyên sản xuất hoa cài áo đại biểu, hoa cài áo sự kiện, huy hiệu tròn in logo sắc nét. Truyền tải giá trị - Nâng tầm doanh nghiệp. Hotline: 0975 121 636.">
+        content="Xưởng sản xuất hoa cài áo đại biểu, hoa sự kiện, huy hiệu tròn in logo và bảng tên nhân viên giá sỉ. Thiết kế miễn phí, giao toàn quốc: 0975 121 636.">
     <link rel="canonical" href="https://hoacaiaodaibieu.vn/">
-    <!-- Logo hiển thị trình duyệt, Google & Màn hình chính điện thoại (Favicon) -->
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/uploads/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/uploads/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/uploads/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#a8474c">
+    <meta name="theme-color" content="#8f4247">
 
-    <!-- Open Graph / Zalo & Facebook Share -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cờ Hoa Việt">
     <meta property="og:title" id="og-title"
-        content="Cờ Hoa Việt | Sản Xuất Hoa Cài Áo Đại Biểu &amp; Huy Hiệu Tròn In Logo">
+        content="Hoa Cài Áo Đại Biểu &amp; Huy Hiệu Tròn | Cờ Hoa Việt">
     <meta property="og:description" id="og-desc"
         content="Xưởng sản xuất trực tiếp hoa cài áo đại biểu, hoa sự kiện, huy hiệu tròn in logo, bảng tên nhân viên. Hotline/Zalo: 0975 121 636.">
     <meta property="og:url" id="og-url" content="https://hoacaiaodaibieu.vn/">
     <meta property="og:image" id="og-image"
-        content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-hoacaiaodaibieu-1.webp">
+        content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp">
 
-
-    <!-- Preload dữ liệu & ảnh LCP để tăng tốc độ hiển thị đầu tiên -->
+    <link rel="preload" href="assets/css/site.css" as="style">
     <link rel="preload" href="assets/data.json" as="fetch" crossorigin="">
-    <link rel="preload" href="assets/uploads/huy-hieu-la-co-chu-nhat-hoacaiaodaibieu-1.jpg" as="image"
+    <link rel="preload" href="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp" as="image"
         fetchpriority="high">
-
-    <style>
-        :root {
-            --primary: #8f4247;
-            --primary-dark: #5e2e32;
-            --accent: #d4a853;
-            --secondary: #243242;
-            --surface: #fcfbf9;
-            --bg-light: #f2efe9;
-            --border: #e2ddd5;
-            --text: #374151;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-
-        html,
-        body {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        .container>*,
-        main,
-        .left-sidebar,
-        .widget-box,
-        .product-grid>*,
-        .product-card,
-        .main-article,
-        .landing-article,
-        .related-card,
-        .showcase-card,
-        .footer-inner>* {
-            min-width: 0;
-            max-width: 100%;
-        }
-
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            color: var(--text);
-            background: var(--bg-light);
-            line-height: 1.55;
-            padding-bottom: 70px;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* THANH TOPBAR SỐ ĐIỆN THOẠI LIÊN LẠC */
-        .top-contact-bar {
-            background: var(--primary-dark);
-            color: #fff;
-            font-size: 0.82rem;
-            padding: 6px 16px;
-        }
-
-        .top-contact-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .top-contact-inner a {
-            color: #e9cfa0;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        /* HEADER CÓ LOGO WEBSITE & SỐ ĐIỆN THOẠI NỔI BẬT */
-        .site-header {
-            background: var(--surface);
-            border-bottom: 3px solid var(--primary);
-            padding: 12px 16px;
-            position: sticky;
-            top: 0;
-            z-index: 900;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        .header-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-svg {
-            width: 46px;
-            height: 46px;
-            flex-shrink: 0;
-        }
-
-        .logo-title {
-            font-size: clamp(1.2rem, 3vw, 1.5rem);
-            font-weight: 900;
-            color: var(--primary);
-            display: block;
-            line-height: 1.15;
-            letter-spacing: -0.3px;
-        }
-
-        .logo-slogan {
-            font-size: 0.78rem;
-            color: #64748b;
-            display: block;
-            font-weight: 500;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .hotline-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #f6f0ee;
-            border: 1.5px solid var(--primary);
-            padding: 6px 14px;
-            border-radius: 30px;
-            text-decoration: none;
-        }
-
-        .hotline-icon {
-            background: var(--primary);
-            color: #fff;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
-        }
-
-        .hotline-text small {
-            display: block;
-            font-size: 0.68rem;
-            color: #64748b;
-            line-height: 1;
-        }
-
-        .hotline-text strong {
-            font-size: 0.98rem;
-            color: var(--primary);
-            font-weight: 800;
-        }
-
-        .btn-admin-link {
-            background: #f1f5f9;
-            color: var(--secondary);
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            border: 1px solid var(--border);
-            white-space: nowrap;
-        }
-
-        /* THANH MENU TRANG TĨNH / BÁO GIÁ CHẠY QUẢNG CÁO ADS */
-        .top-pages-bar {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 8px 16px;
-        }
-
-        .top-pages-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            align-items: center;
-        }
-
-        .top-pages-inner::-webkit-scrollbar {
-            display: none;
-        }
-
-        .top-page-pill {
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: #f6f0ee;
-            border: 1px solid #e4d4d5;
-            padding: 5px 14px;
-            border-radius: 20px;
-            white-space: nowrap;
-            transition: 0.2s;
-        }
-
-        .top-page-pill:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        /* BỐ CỤC CHÍNH */
-        .container {
-            max-width: 1200px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 16px;
-            display: grid;
-            grid-template-columns: 270px 1fr;
-            gap: 24px;
-            align-items: start;
-            flex: 1;
-        }
-
-        /* SIDEBAR TRÁI */
-        .left-sidebar {
-            position: sticky;
-            top: 82px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .widget-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 15px;
-        }
-
-        .widget-title {
-            font-size: 1rem;
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 8px;
-            margin-bottom: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .side-menu {
-            list-style: none;
-        }
-
-        .side-menu li button,
-        .side-menu li a {
-            width: 100%;
-            text-align: left;
-            background: none;
-            border: none;
-            border-bottom: 1px dashed var(--border);
-            padding: 10px 4px;
-            font-size: 0.94rem;
-            color: var(--secondary);
-            cursor: pointer;
-            font-weight: 500;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .side-menu li button:hover,
-        .side-menu li button.active,
-        .side-menu li a:hover {
-            color: var(--primary);
-            font-weight: 700;
-            padding-left: 6px;
-            transition: 0.2s;
-        }
-
-        .filter-bar {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px 16px;
-            margin-bottom: 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .search-input {
-            flex: 1;
-            min-width: 220px;
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 16px;
-            background: #fff;
-        }
-
-        /* LƯỚI SẢN PHẨM */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .product-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07);
-        }
-
-        .card-thumb-wrap {
-            position: relative;
-            width: 100%;
-            height: auto;
-            aspect-ratio: auto;
-            overflow: hidden;
-            background: transparent;
-            display: block;
-        }
-
-        .card-thumb {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.3s;
-        }
-
-        .product-card:hover .card-thumb {
-            transform: scale(1.04);
-        }
-
-        .cat-badge {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            background: rgba(168, 71, 76, 0.92);
-            color: #fff;
-            font-size: 0.72rem;
-            padding: 3px 7px;
-            border-radius: 4px;
-            font-weight: 600;
-            z-index: 2;
-        }
-
-        .card-body {
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .card-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--secondary);
-            text-decoration: none;
-            margin-bottom: 6px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            line-height: 1.4;
-            min-height: 2.8em;
-        }
-
-        .card-title:hover {
-            color: var(--primary);
-        }
-
-        .card-desc {
-            font-size: 0.85rem;
-            color: #64748b;
-            margin-bottom: 10px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            flex: 1;
-        }
-
-        .card-footer {
-            border-top: 1px solid #f1f5f9;
-            padding-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.78rem;
-            color: #64748b;
-        }
-
-        .btn-detail {
-            color: var(--primary);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .admin-view-badge {
-            background: #fef3c7;
-            color: #92400e;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.74rem;
-        }
-
-        .tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .tag-chip {
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid var(--border);
-            padding: 5px 10px;
-            border-radius: 16px;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-
-        .tag-chip:hover,
-        .tag-chip.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        /* CHÂN TRANG (FOOTER) CHUẨN SEO DOANH NGHIỆP */
-        .site-footer {
-            background: var(--secondary);
-            color: #cbd5e1;
-            margin-top: 40px;
-            padding: 40px 16px 24px;
-            border-top: 4px solid var(--primary);
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr;
-            gap: 28px;
-        }
-
-        .footer-col h3 {
-            color: #fff;
-            font-size: 1.05rem;
-            margin-bottom: 14px;
-            border-left: 3px solid var(--primary);
-            padding-left: 10px;
-            text-transform: uppercase;
-        }
-
-        .footer-col p,
-        .footer-col li {
-            font-size: 0.88rem;
-            margin-bottom: 8px;
-            line-height: 1.6;
-        }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col a {
-            color: #cbd5e1;
-            text-decoration: none;
-        }
-
-        .footer-col a:hover {
-            color: #e9cfa0;
-        }
-
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 24px auto 0;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-            font-size: 0.82rem;
-            color: #94a3b8;
-        }
-
-        /* NÚT NỔI & ZALO POPUP */
-        .floating-contact {
-            position: fixed;
-            bottom: 22px;
-            right: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 1200;
-        }
-
-        .float-btn {
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 800;
-            letter-spacing: 0.2px;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-            transition: transform 0.2s, opacity 0.2s;
-        }
-
-        .float-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-zalo {
-            background: #2c6aa0;
-        }
-
-        .btn-call {
-            background: #9e474c;
-        }
-
-        .zalo-popup {
-            position: fixed;
-            bottom: 88px;
-            right: 20px;
-            width: 310px;
-            max-width: calc(100vw - 32px);
-            background: var(--surface);
-            border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-            border: 1px solid var(--border);
-            display: none;
-            overflow: hidden;
-            z-index: 1002;
-        }
-
-        .zalo-popup.show {
-            display: block;
-        }
-
-        .zalo-header {
-            background: #2c6aa0;
-            color: #fff;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .zalo-body {
-            padding: 16px;
-            font-size: 0.9rem;
-        }
-
-        .zalo-action {
-            display: block;
-            text-align: center;
-            background: #2c6aa0;
-            color: #fff;
-            padding: 11px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin-top: 12px;
-            font-weight: 700;
-        }
-
-        .mobile-bottom-bar {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #fff;
-            border-top: 1px solid var(--border);
-            padding: 8px 12px;
-            gap: 10px;
-            z-index: 1001;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
-        }
-
-        .m-btn {
-            flex: 1;
-            padding: 11px 8px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-align: center;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .m-btn-call {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        .m-btn-zalo {
-            background: #2c6aa0;
-            color: #fff;
-        }
-
-        @media (max-width: 1024px) {
-            .container {
-                grid-template-columns: 230px 1fr;
-                gap: 16px;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 14px;
-            }
-
-            .footer-inner {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding-bottom: 82px;
-            }
-
-            .top-contact-bar {
-                display: none;
-            }
-
-            .site-header {
-                padding: 10px 12px;
-            }
-
-            .logo-svg {
-                width: 38px;
-                height: 38px;
-            }
-
-            .logo-title {
-                font-size: 1.12rem;
-            }
-
-            .logo-slogan {
-                font-size: 0.72rem;
-            }
-
-            .hotline-box {
-                display: none;
-            }
-
-            .btn-admin-link {
-                padding: 6px 10px;
-                font-size: 0.78rem;
-            }
-
-            .top-pages-bar {
-                padding: 8px 12px;
-            }
-
-            .top-page-pill {
-                font-size: 0.8rem;
-                padding: 6px 12px;
-            }
-
-            .container {
-                grid-template-columns: 1fr;
-                margin: 10px auto;
-                padding: 0 12px;
-                gap: 14px;
-            }
-
-            /* Đưa Danh mục lên trên, Sản phẩm ở giữa, Tag và Liên hệ xuống dưới sản phẩm */
-            .left-sidebar {
-                display: contents;
-            }
-
-            .widget-box.nav-widget {
-                order: 1;
-                padding: 10px 12px;
-                border-radius: 10px;
-            }
-
-            main {
-                order: 2;
-            }
-
-            .tag-widget {
-                order: 3;
-                padding: 12px;
-                border-radius: 10px;
-            }
-
-            .contact-widget {
-                order: 4;
-                padding: 14px;
-                border-radius: 10px;
-            }
-
-            .widget-box.nav-widget .widget-title {
-                font-size: 0.82rem;
-                margin-bottom: 8px;
-                padding-bottom: 4px;
-            }
-
-            .side-menu {
-                display: flex;
-                flex-wrap: wrap;
-                overflow: visible;
-                gap: 8px;
-                padding-bottom: 2px;
-            }
-
-            .side-menu::-webkit-scrollbar {
-                display: none;
-            }
-
-            .side-menu li {
-                flex: 0 1 auto;
-                max-width: 100%;
-            }
-
-            .side-menu li button,
-            .side-menu li a {
-                border: 1px solid var(--border);
-                background: #f8fafc;
-                border-radius: 20px;
-                padding: 7px 14px;
-                font-size: 0.84rem;
-                white-space: normal;
-                text-align: left;
-                line-height: 1.35;
-            }
-
-            .side-menu li button span {
-                display: none;
-            }
-
-            .side-menu li button.active {
-                background: var(--primary);
-                color: #fff;
-                border-color: var(--primary);
-                padding-left: 14px;
-            }
-
-            .tag-cloud {
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                padding-bottom: 4px;
-                scrollbar-width: none;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            .tag-cloud::-webkit-scrollbar {
-                display: none;
-            }
-
-            .tag-chip {
-                flex-shrink: 0;
-                padding: 6px 12px;
-            }
-
-            .filter-bar {
-                padding: 12px;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 10px;
-                margin-bottom: 14px;
-                border-radius: 10px;
-            }
-
-            #currentHeading {
-                font-size: 1.05rem !important;
-            }
-
-            .search-input {
-                width: 100%;
-                min-width: unset;
-                padding: 10px 12px;
-                font-size: 15px;
-                border-radius: 8px;
-                background: #f8fafc;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-
-            .product-card {
-                border-radius: 10px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-            }
-
-            .cat-badge {
-                font-size: 0.65rem;
-                padding: 2px 6px;
-                top: 6px;
-                left: 6px;
-            }
-
-            .card-body {
-                padding: 10px;
-            }
-
-            .card-title {
-                font-size: 0.86rem;
-                line-height: 1.35;
-                min-height: 2.7em;
-                margin-bottom: 6px;
-            }
-
-            .card-desc {
-                display: none;
-            }
-
-            .card-footer {
-                padding-top: 8px;
-                font-size: 0.76rem;
-                flex-direction: column;
-                align-items: stretch;
-                gap: 6px;
-            }
-
-            .card-footer>span:not(.admin-view-badge) {
-                display: block;
-                text-align: center;
-                font-weight: 700;
-                color: #2c6aa0;
-            }
-
-            .card-footer>.admin-view-badge {
-                text-align: center;
-            }
-
-            .btn-detail {
-                display: block;
-                text-align: center;
-                background: #fbf1f1;
-                color: var(--primary);
-                padding: 6px 8px;
-                border-radius: 6px;
-                border: 1px solid #ecd0d2;
-                font-size: 0.8rem;
-            }
-
-            .site-footer {
-                padding: 28px 14px 20px;
-                margin-top: 24px;
-            }
-
-            .footer-inner {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .floating-contact {
-                display: none;
-            }
-
-            .mobile-bottom-bar {
-                display: flex;
-                padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-            }
-
-            .m-btn {
-                padding: 12px 10px;
-                font-size: 0.88rem;
-                border-radius: 10px;
-            }
-
-            .zalo-popup {
-                bottom: 74px;
-                right: 12px;
-                left: 12px;
-                width: auto;
-            }
-        }
-
-        /* === TỐI ƯU CHỐNG GIẬT BỐ CỤC (CLS -> 0) === */
-        .top-pages-bar {
-            min-height: 48px;
-        }
-
-        #productGrid {
-            min-height: 760px;
-        }
-
-        .card-thumb {
-            width: 100%;
-            height: auto;
-            aspect-ratio: auto;
-        }
-
-        /* === HIỂN THỊ NÚT TRÒN GỌI ĐIỆN & ZALO TRÊN MOBILE ĐỒNG NHẤT === */
-        @media (max-width: 768px) {
-            body {
-                padding-bottom: 84px !important;
-            }
-
-            .mobile-bottom-bar {
-                display: none !important;
-            }
-
-            .floating-contact {
-                display: flex !important;
-                bottom: 16px;
-                right: 12px;
-                gap: 10px;
-            }
-
-            .floating-contact .float-btn {
-                width: 48px;
-                height: 48px;
-                font-size: 0.85rem;
-            }
-
-            .floating-contact .btn-call svg {
-                width: 22px;
-                height: 22px;
-            }
-
-            .zalo-popup {
-                bottom: 126px;
-                right: 12px;
-                left: 12px;
-                width: auto;
-            }
-
-            #productGrid {
-                min-height: 0;
-            }
-        }
-
-        /* Chống giật ngang khi chuyển tab & làm mượt hiệu ứng chuyển trang */
-        html {
-            scrollbar-gutter: stable;
-        }
-
-        @view-transition {
-            navigation: auto;
-        }
-
-        /* === LIÊN KẾT BLOG TRÊN TRANG CHỦ === */
-        .top-page-pill.blog-pill {
-            background: #eff4f8;
-            border-color: #b7cadb;
-            color: #2c5273;
-        }
-
-        .top-page-pill.blog-pill:hover {
-            background: #2c5273;
-            color: #fff;
-            border-color: #2c5273;
-        }
-
-        .blog-section {
-            margin-top: 28px;
-        }
-
-        .blog-section-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .blog-section-head h2 {
-            font-size: 1.15rem;
-            color: var(--secondary);
-        }
-
-        .blog-more-link {
-            color: var(--primary);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .blog-more-link:hover {
-            text-decoration: underline;
-        }
-
-        .blog-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 16px;
-        }
-
-        .blog-thumb-empty {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.4rem;
-            background: #f1f5f9;
-        }
-
-        /* Bảo đảm nút Zalo/Gọi nổi hiển thị đúng trên PC */
-        @media (min-width: 769px) {
-            .floating-contact {
-                display: flex !important;
-            }
-
-            .mobile-bottom-bar {
-                display: none !important;
-            }
-        }
-
-        /* ===== MOBILE: danh mục thành menu trượt bên trái ===== */
-        .cat-fab,
-        .cat-overlay,
-        .cat-drawer-head {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .left-sidebar {
-                display: flex !important;
-                flex-direction: column;
-                gap: 12px;
-                position: fixed !important;
-                top: 0;
-                left: 0;
-                bottom: 0;
-                width: min(86vw, 340px);
-                padding: 0 14px 24px;
-                margin: 0;
-                background: #fff;
-                z-index: 1300;
-                overflow-y: auto;
-                -webkit-overflow-scrolling: touch;
-                transform: translateX(-105%);
-                transition: transform .3s ease;
-                box-shadow: 6px 0 24px rgba(0, 0, 0, .25);
-                visibility: hidden;
-            }
-
-            body.cat-open .left-sidebar {
-                transform: none;
-                visibility: visible;
-            }
-
-            body.cat-open {
-                overflow: hidden;
-            }
-
-            .cat-drawer-head {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                position: sticky;
-                top: 0;
-                z-index: 2;
-                background: #fff;
-                padding: 14px 0 10px;
-                margin-bottom: 2px;
-                border-bottom: 2px solid var(--primary);
-                font-weight: 800;
-                color: var(--primary);
-                font-size: 1.05rem;
-                text-transform: uppercase;
-            }
-
-            .cat-close {
-                border: none;
-                background: #f1f5f9;
-                width: 36px;
-                height: 36px;
-                border-radius: 50%;
-                font-size: 1.1rem;
-                cursor: pointer;
-            }
-
-            .cat-overlay {
-                display: block;
-                position: fixed;
-                inset: 0;
-                background: rgba(15, 23, 42, .5);
-                z-index: 1250;
-                opacity: 0;
-                pointer-events: none;
-                transition: opacity .3s;
-            }
-
-            body.cat-open .cat-overlay {
-                opacity: 1;
-                pointer-events: auto;
-            }
-
-            .left-sidebar .widget-box {
-                box-shadow: none;
-                border: 1px solid var(--border);
-            }
-
-            .left-sidebar .side-menu {
-                flex-direction: column;
-                flex-wrap: nowrap;
-                gap: 6px;
-            }
-
-            .left-sidebar .side-menu li {
-                width: 100%;
-                max-width: 100%;
-            }
-
-            .left-sidebar .side-menu li button,
-            .left-sidebar .side-menu li a {
-                width: 100%;
-                border-radius: 10px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-
-            .cat-fab {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                position: fixed;
-                left: 12px;
-                bottom: 16px;
-                z-index: 1200;
-                height: 48px;
-                padding: 0 18px;
-                border: none;
-                border-radius: 24px;
-                background: var(--primary);
-                color: #fff;
-                font-weight: 800;
-                font-size: .92rem;
-                box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
-                cursor: pointer;
-            }
-        }
-    </style>
-    <meta name="x-prerendered" content="cohoaviet">
+    <link rel="stylesheet" href="assets/css/site.css">
+<script id="seoGeoJsonLd" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","LocalBusiness"],"@id":"https://hoacaiaodaibieu.vn/#organization","name":"Cờ Hoa Việt","url":"https://hoacaiaodaibieu.vn","logo":"https://hoacaiaodaibieu.vn/assets/uploads/icon-512.png","email":"hoacaiaodaibieu@gmail.com","taxID":"0107346603","telephone":"+84975121636","address":[{"@type":"PostalAddress","streetAddress":"16E, 145 Quan Nhân, Thanh Xuân","addressLocality":"Hà Nội","addressCountry":"VN"},{"@type":"PostalAddress","streetAddress":"33/59 Lâm Thị Hố, Trung Mỹ Tây","addressLocality":"TP. Hồ Chí Minh","addressCountry":"VN"}],"contactPoint":[{"@type":"ContactPoint","telephone":"+84975121636","contactType":"sales","areaServed":"VN","availableLanguage":"Vietnamese"},{"@type":"ContactPoint","telephone":"+84906111852","contactType":"sales","areaServed":"VN","availableLanguage":"Vietnamese"}]},{"@type":"WebSite","@id":"https://hoacaiaodaibieu.vn/#website","url":"https://hoacaiaodaibieu.vn/","name":"Cờ Hoa Việt – Hoa Cài Áo Đại Biểu \u0026 Huy Hiệu Tròn","publisher":{"@id":"https://hoacaiaodaibieu.vn/#organization"}},{"@type":"ItemList","name":"Sản phẩm nổi bật tại xưởng Cờ Hoa Việt","itemListElement":[{"@type":"ListItem","position":1,"url":"https://hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-mau-dep-san-xuat-theo-yeu-cau/","name":"Hoa Cài Áo Đại Biểu – Mẫu Đẹp Sản Xuất Theo Yêu Cầu"},{"@type":"ListItem","position":2,"url":"https://hoacaiaodaibieu.vn/sanpham/huy-hieu-hinh-la-co/","name":"Huy Hiệu Hình Lá Cờ"},{"@type":"ListItem","position":3,"url":"https://hoacaiaodaibieu.vn/sanpham/bang-ten-the-ten-nhan-vien/","name":"Bảng Tên Thẻ Tên Nhân Viên"},{"@type":"ListItem","position":4,"url":"https://hoacaiaodaibieu.vn/sanpham/huy-hieu-tron-in-logo/","name":"Huy Hiệu Tròn In Logo"},{"@type":"ListItem","position":5,"url":"https://hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/","name":"Hoa Cài Áo Đại Biểu Hoa Hồng 8cm"},{"@type":"ListItem","position":6,"url":"https://hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-8-canh/","name":"Hoa Cài Áo Đại Biểu Nơ 8 Cánh"},{"@type":"ListItem","position":7,"url":"https://hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/","name":"Hoa Cài Áo Đại Biểu Nơ Xếp Ly"},{"@type":"ListItem","position":8,"url":"https://hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/","name":"Hoa Cài Áo Đại Biểu Hoa Hồng Đỏ"}]}]}</script>
+<style id="contentBylineStyle">.content-byline{margin:28px 0 8px;padding:14px 16px;border-top:2px solid #e2e8f0;background:#f8fafc;border-radius:0 0 8px 8px;font-size:.9rem;line-height:1.65;color:#334155}.content-byline p{margin:0 0 4px}.content-byline strong{color:#0f172a}.content-byline time{font-weight:600}</style>
+<meta name="x-prerendered" content="cohoaviet">
 </head>
 
 <body>
-
-    <!-- THANH TOPBAR LIÊN HỆ NHANH -->
     <div class="top-contact-bar">
         <div class="top-contact-inner">
             <span>🎗️ Xưởng Sản Xuất Hoa Cài Áo Đại Biểu, Huy Hiệu Tròn In Logo &amp; Bảng Tên - Thẻ Tên</span>
@@ -1221,12 +51,10 @@
         </div>
     </div>
 
-    <!-- HEADER CÓ LOGO BIỂU TƯỢNG HOA ĐẠI BIỂU & SỐ ĐIỆN THOẠI -->
     <header class="site-header">
         <div class="header-inner">
             <a href="./" class="logo-area">
-                <!-- Logo SVG Hoa Cài Áo Đại Biểu 8 Cánh & Huy Hiệu Tròn -->
-                <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M22 38L14 60L24 55L29 62L32 42" fill="#8f3b40"></path>
                     <path d="M42 38L50 60L40 55L35 62L32 42" fill="#a8474c"></path>
                     <circle cx="32" cy="24" r="20" fill="#a8474c" stroke="#F59E0B" stroke-width="2.5"
@@ -1251,156 +79,80 @@
                     </div>
                 </a>
                 <a href="admin.html" class="btn-admin-link" id="adminHeaderBtn">⚙️ CMS</a>
+                <button type="button" class="mobile-menu-btn" aria-label="Mở menu danh mục" onclick="openCats()">☰ Menu</button>
             </div>
         </div>
     </header>
 
-    <!-- THANH ĐIỀU HƯỚNG NHANH CÁC TRANG ĐÍCH QUẢNG CÁO / BẢNG BÁO GIÁ -->
-    <div class="top-pages-bar" id="topStaticPagesBar" style="display: block;">
-        <div class="top-pages-inner" id="topStaticPagesList"><a href="huy-hieu-tron/" class="top-page-pill"
-                title="hoacaiaodaibieu.vn/huy-hieu-tron/">🔥 HUY HIỆU TRÒN</a><a href="bang-ten-the-ten/"
-                class="top-page-pill" title="hoacaiaodaibieu.vn/bang-ten-the-ten/">🔥 BẢNG TÊN - THẺ TÊN</a><a
-                href="hoa-cai-ao-su-kien/" class="top-page-pill" title="hoacaiaodaibieu.vn/hoa-cai-ao-su-kien/">🔥 HOA
-                CÀI ÁO SỰ KIỆN</a><a href="hoa-cai-ao-dai-bieu/" class="top-page-pill"
-                title="hoacaiaodaibieu.vn/hoa-cai-ao-dai-bieu/">🔥 HOA CÀI ÁO ĐẠI BIỂU</a></div>
+    <div class="top-pages-bar" id="topStaticPagesBar">
+        <div class="top-pages-inner" id="topStaticPagesList"><a href="./" class="top-page-pill active">🏠 Trang Chủ</a><a href="blog/" class="top-page-pill blog-pill" title="Blog kiến thức hoa cài áo đại biểu">📰 BLOG</a><a href="huy-hieu-tron/" class="top-page-pill" title="hoacaiaodaibieu.vn/huy-hieu-tron/">🔥 HUY HIỆU TRÒN</a><a href="bang-ten-the-ten/" class="top-page-pill" title="hoacaiaodaibieu.vn/bang-ten-the-ten/">🔥 BẢNG TÊN THẺ TÊN</a><a href="hoa-cai-ao-su-kien/" class="top-page-pill" title="hoacaiaodaibieu.vn/hoa-cai-ao-su-kien/">🔥 HOA CÀI ÁO SỰ KIỆN</a><a href="hoa-cai-ao-dai-bieu/" class="top-page-pill" title="hoacaiaodaibieu.vn/hoa-cai-ao-dai-bieu/">🔥 HOA CÀI ÁO ĐẠI BIỂU</a></div>
     </div>
 
     <div class="container">
         <aside class="left-sidebar">
-            <div class="cat-drawer-head"><span>📂 Danh mục</span><button type="button" class="cat-close"
-                    aria-label="Đóng danh mục" onclick="closeCats()">✕</button></div>
+            <div class="cat-drawer-head">
+                <span>📂 Danh mục sản phẩm</span>
+                <button type="button" class="cat-close" aria-label="Đóng danh mục" onclick="closeCats()">✕</button>
+            </div>
             <nav class="widget-box nav-widget" aria-label="Danh mục sản phẩm">
                 <h2 class="widget-title">Danh Mục Sản Phẩm</h2>
                 <ul class="side-menu" id="categoryMenu">
-                    <li><button class="active" onclick="filterByCategory('all', this)">Tất cả sản phẩm
-                            <span>➔</span></button></li>
-                    <li><button onclick="filterByCategory('hoa-cai-ao', this)">Hoa Cài Áo Đại Biểu
-                            <span>➔</span></button></li>
-                    <li><button onclick="filterByCategory('hoa-cai-ao-su-kien', this)">Hoa Cài Áo Sự Kiện
-                            <span>➔</span></button>
-                    </li>
-                    <li><button onclick="filterByCategory('huy-hieu-tron', this)">Huy Hiệu Tròn In Logo
-                            <span>➔</span></button></li>
-                    <li><button onclick="filterByCategory('bang-ten', this)">Bảng Tên Nhân Viên <span>➔</span></button>
-                    </li>
+                    <li><button type="button" class="active" data-cat="all" onclick="filterByCategory('all', this)">Tất cả sản phẩm <span>➔</span></button></li>
+                    <li><button type="button" data-cat="hoa-cai-ao" onclick="filterByCategory('hoa-cai-ao', this)">Hoa Cài Áo Đại Biểu <span>➔</span></button></li>
+                    <li><button type="button" data-cat="hoa-cai-ao-su-kien" onclick="filterByCategory('hoa-cai-ao-su-kien', this)">Hoa Cài Áo Sự Kiện <span>➔</span></button></li>
+                    <li><button type="button" data-cat="huy-hieu-tron" onclick="filterByCategory('huy-hieu-tron', this)">Huy Hiệu Tròn &amp; Lá Cờ <span>➔</span></button></li>
+                    <li><button type="button" data-cat="bang-ten" onclick="filterByCategory('bang-ten', this)">Bảng Tên Nhân Viên <span>➔</span></button></li>
                 </ul>
             </nav>
 
-            <!-- KHỐI LIÊN KẾT CÁC TRANG TĨNH / LANDING PAGE CHẠY ADS -->
             <div class="widget-box nav-widget" id="sidebarPagesWidget" style="display: block;">
                 <h2 class="widget-title">Bảng Giá &amp; Chính Sách</h2>
-                <ul class="side-menu" id="sidebarPagesMenu">
-                    <li><a href="huy-hieu-tron/"><span>HUY HIỆU TRÒN</span> <span>➔</span></a></li>
-                    <li><a href="bang-ten-the-ten/"><span>BẢNG TÊN - THẺ TÊN</span> <span>➔</span></a></li>
-                    <li><a href="hoa-cai-ao-su-kien/"><span>HOA CÀI ÁO SỰ KIỆN</span> <span>➔</span></a></li>
-                    <li><a href="hoa-cai-ao-dai-bieu/"><span>HOA CÀI ÁO ĐẠI BIỂU</span> <span>➔</span></a></li>
-                </ul>
+                <ul class="side-menu" id="sidebarPagesMenu"><li><a href="huy-hieu-tron/"><span>HUY HIỆU TRÒN</span> <span>➔</span></a></li><li><a href="bang-ten-the-ten/"><span>BẢNG TÊN THẺ TÊN</span> <span>➔</span></a></li><li><a href="hoa-cai-ao-su-kien/"><span>HOA CÀI ÁO SỰ KIỆN</span> <span>➔</span></a></li><li><a href="hoa-cai-ao-dai-bieu/"><span>HOA CÀI ÁO ĐẠI BIỂU</span> <span>➔</span></a></li></ul>
             </div>
-            <!-- BÀI VIẾT BLOG MỚI NHẤT -->
-            <div class="widget-box nav-widget" id="sidebarBlogWidget" style="display: none;">
+
+            <div class="widget-box nav-widget" id="sidebarBlogWidget" style="display: block;">
                 <h2 class="widget-title">📰 Bài Viết Mới</h2>
-                <ul class="side-menu" id="sidebarBlogMenu"></ul>
+                <ul class="side-menu" id="sidebarBlogMenu"><li><a href="blog/hoa-cai-ao-dai-bieu-co-nhung-mau-nao/"><span>Hoa cài áo đại biểu có những mẫu nào?</span> <span>➔</span></a></li><li><a href="blog/hoa-cai-ao-dai-bieu-la-gi-chon-mau-phu-hop/"><span>Hoa Cài Áo Đại Biểu Là Gì? Nên Chọn Mẫu Nào Cho Đại Hội &amp; Hội Nghị?</span> <span>➔</span></a></li><li><a href="blog/kinh-nghiem-chon-hoa-cai-ao-no-8-canh-hoa-hong-do/"><span>Kinh Nghiệm Chọn Hoa Cài Áo Đại Biểu Nơ 8 Cánh &amp; Hoa Hồng Đỏ Theo Quy Mô Sự Kiện</span> <span>➔</span></a></li><li><a href="blog/huong-dan-dat-hoa-cai-ao-dai-bieu-so-luong-lon/"><span>Hướng Dẫn Đặt Làm Hoa Cài Áo Đại Biểu Số Lượng Lớn Tại Hà Nội, TP.HCM &amp; Toàn Quốc</span> <span>➔</span></a></li><li><a href="blog/"><span><strong>Xem tất cả bài viết</strong></span> <span>➔</span></a></li></ul>
             </div>
 
             <div class="widget-box tag-widget">
                 <h2 class="widget-title">Tag Từ Khóa SEO</h2>
-                <div class="tag-cloud" id="sidebarTags">
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-dai-bieu', 'Hoa cài áo đại biểu', this)">#Hoa cài áo đại
-                        biểu</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('huy-hieu-tron-in-logo', 'Huy hiệu tròn in logo', this)">#Huy hiệu tròn in
-                        logo</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-su-kien', 'Hoa cài áo sự kiện', this)">#Hoa cài áo sự
-                        kiện</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('bang-ten-the-ten', 'Bảng tên &amp; Thẻ tên', this)">#Bảng tên &amp; Thẻ
-                        tên</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-dai-bieu-su-kien', 'Hoa Cài Áo Đại Biểu &amp; Sự Kiện', this)">#Hoa
-                        Cài Áo Đại Biểu &amp; Sự Kiện</button>
-
-                    <button class="tag-chip " onclick="filterByTag('huy-hieu-tron', 'HUY HIỆU TRÒN', this)">#HUY HIỆU
-                        TRÒN</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-dai-bieu-hoa-hong-do', 'Hoa cài đại biểu hoa hồng đỏ', this)">#Hoa
-                        cài đại biểu hoa hồng đỏ</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-dai-bieu-no-xep-ly', 'Hoa cài áo đại biểu nơ xếp ly', this)">#Hoa
-                        cài áo đại biểu nơ xếp ly</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-dai-bieu-no-8-canh', 'Hoa cài áo đại biểu nơ 8 cánh', this)">#Hoa
-                        cài áo đại biểu nơ 8 cánh</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-dai-bieu-hoa-hong-8cm', 'Hoa cài đại biểu hoa hồng 8cm', this)">#Hoa
-                        cài đại biểu hoa hồng 8cm</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-le-khanh-thanh', 'Hoa cài áo lễ khánh thành', this)">#Hoa cài
-                        áo lễ khánh thành</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-ky-niem-ngay-ra-truong', 'Hoa cài áo kỷ niệm ngày ra trường', this)">#Hoa
-                        cài áo kỷ niệm ngày ra trường</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-ky-niem-thanh-lap', 'Hoa cài áo kỷ niệm thành lập', this)">#Hoa
-                        cài áo kỷ niệm thành lập</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-su-kien-ngay-ra-truong', 'Hoa cài áo sự kiện ngày ra trường', this)">#Hoa
-                        cài áo sự kiện ngày ra trường</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('huy-hieu-ky-niem-ngay-ra-truong', 'Huy hiệu kỷ niệm ngày ra trường', this)">#Huy
-                        hiệu kỷ niệm ngày ra trường</button>
-
-                    <button class="tag-chip " onclick="filterByTag('huy-hieu-la-co', 'Huy hiệu lá cờ', this)">#Huy hiệu
-                        lá cờ</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('huy-hieu-chu-nhat', 'Huy hiệu chữ nhật ', this)">#Huy hiệu chữ nhật
-                    </button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('bang-ten-nhan-vien', 'Bảng tên nhân viên', this)">#Bảng tên nhân
-                        viên</button>
-
-                    <button class="tag-chip " onclick="filterByTag('the-ten-kim-loai', 'Thẻ tên kim loại', this)">#Thẻ
-                        tên kim loại</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-dai-bieu-hoa-hong-do', 'Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ', this)">#Hoa
-                        Cài Áo Đại Biểu - Hoa Hồng Đỏ</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('hoa-cai-ao-dai-bieu-hoa-hong-8cm', 'Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm', this)">#Hoa
-                        Cài Áo Đại Biểu - Hoa Hồng 8cm</button>
-
-                    <button class="tag-chip "
-                        onclick="filterByTag('huy-hieu-la-co-chu-nhat', 'Huy Hiệu Lá Cờ - Chữ Nhật', this)">#Huy Hiệu Lá
-                        Cờ - Chữ Nhật</button>
-                </div>
+                <div class="tag-cloud" id="sidebarTags"><button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu', 'Hoa cài áo đại biểu', this)">#Hoa cài áo đại biểu</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-tron-in-logo', 'Huy hiệu tròn in logo', this)">#Huy hiệu tròn in logo</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-su-kien', 'Hoa cài áo sự kiện', this)">#Hoa cài áo sự kiện</button>
+<button type="button" class="tag-chip " onclick="filterByTag('bang-ten-the-ten', 'Bảng tên &amp; Thẻ tên', this)">#Bảng tên &amp; Thẻ tên</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu-su-kien', 'Hoa Cài Áo Đại Biểu &amp; Sự Kiện', this)">#Hoa Cài Áo Đại Biểu &amp; Sự Kiện</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-tron', 'HUY HIỆU TRÒN', this)">#HUY HIỆU TRÒN</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-dai-bieu-hoa-hong-do', 'Hoa cài đại biểu hoa hồng đỏ', this)">#Hoa cài đại biểu hoa hồng đỏ</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu-no-xep-ly', 'Hoa cài áo đại biểu nơ xếp ly', this)">#Hoa cài áo đại biểu nơ xếp ly</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu-no-8-canh', 'Hoa cài áo đại biểu nơ 8 cánh', this)">#Hoa cài áo đại biểu nơ 8 cánh</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-dai-bieu-hoa-hong-8cm', 'Hoa cài đại biểu hoa hồng 8cm', this)">#Hoa cài đại biểu hoa hồng 8cm</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-le-khanh-thanh', 'Hoa cài áo lễ khánh thành', this)">#Hoa cài áo lễ khánh thành</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-ky-niem-ngay-ra-truong', 'Hoa cài áo kỷ niệm ngày ra trường', this)">#Hoa cài áo kỷ niệm ngày ra trường</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-ky-niem-thanh-lap', 'Hoa cài áo kỷ niệm thành lập', this)">#Hoa cài áo kỷ niệm thành lập</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-su-kien-ngay-ra-truong', 'Hoa cài áo sự kiện ngày ra trường', this)">#Hoa cài áo sự kiện ngày ra trường</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-ky-niem-ngay-ra-truong', 'Huy hiệu kỷ niệm ngày ra trường', this)">#Huy hiệu kỷ niệm ngày ra trường</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-la-co', 'Huy hiệu lá cờ', this)">#Huy hiệu lá cờ</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-chu-nhat', 'Huy hiệu chữ nhật ', this)">#Huy hiệu chữ nhật </button>
+<button type="button" class="tag-chip " onclick="filterByTag('bang-ten-nhan-vien', 'Bảng tên nhân viên', this)">#Bảng tên nhân viên</button>
+<button type="button" class="tag-chip " onclick="filterByTag('the-ten-kim-loai', 'Thẻ tên kim loại', this)">#Thẻ tên kim loại</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu-hoa-hong-do', 'Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ', this)">#Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu-hoa-hong-8cm', 'Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm', this)">#Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-la-co-chu-nhat', 'Huy Hiệu Lá Cờ - Chữ Nhật', this)">#Huy Hiệu Lá Cờ - Chữ Nhật</button>
+<button type="button" class="tag-chip " onclick="filterByTag('gioi-thieu', 'Giới thiệu', this)">#Giới thiệu</button>
+<button type="button" class="tag-chip " onclick="filterByTag('bang-ten-the-ten-nhan-vien', 'Bảng Tên - Thẻ Tên Nhân Viên', this)">#Bảng Tên - Thẻ Tên Nhân Viên</button>
+<button type="button" class="tag-chip " onclick="filterByTag('huy-hieu-hinh-la-co-chu-nhat', 'Huy Hiệu Hình Lá Cờ - Chữ Nhật', this)">#Huy Hiệu Hình Lá Cờ - Chữ Nhật</button>
+<button type="button" class="tag-chip " onclick="filterByTag('hoa-cai-ao-dai-bieu-co-nhung-mau-nao', 'Hoa cài áo đại biểu có những mẫu nào?', this)">#Hoa cài áo đại biểu có những mẫu nào?</button>
+<button type="button" class="tag-chip " onclick="filterByTag('dat-hoa-cai-ao-theo-yeu-cau', 'Đặt hoa cài áo theo yêu cầu', this)">#Đặt hoa cài áo theo yêu cầu</button></div>
             </div>
 
             <div class="widget-box contact-widget">
                 <h2 class="widget-title">Liên Hệ Đặt Hàng</h2>
                 <p><strong>Xưởng Sản Xuất Cờ Hoa Việt</strong></p>
                 <p style="margin: 8px 0; font-size: 0.9rem;">📞 Cs.HN: <a href="tel:0975121636"
-                        style="color:var(--primary); font-weight:800; text-decoration:none;">Ms.Thuỷ 0975 121 636</a>
-                </p>
+                        style="color:var(--primary); font-weight:800; text-decoration:none;">Ms.Thuỷ 0975 121 636</a></p>
                 <p style="margin: 8px 0; font-size: 0.9rem;">📞 Cs.HCM: <a href="tel:0906111852"
-                        style="color:var(--primary); font-weight:800; text-decoration:none;">Ms.Ngọc 0906 111 852</a>
-                </p>
+                        style="color:var(--primary); font-weight:800; text-decoration:none;">Ms.Ngọc 0906 111 852</a></p>
                 <p style="font-size: 0.84rem; color: #64748b;">Chuyên sản xuất trực tiếp hoa cài áo đại biểu, huy hiệu
                     tròn in logo, bảng tên - thẻ tên. Thiết kế mẫu miễn phí, giao nhanh toàn quốc.</p>
             </div>
@@ -1408,256 +160,238 @@
 
         <main>
             <div class="filter-bar">
-                <h1 id="currentHeading" style="font-size: 1.2rem; color: var(--secondary);">Tất Cả Sản Phẩm Nổi Bật</h1>
+                <h1 id="currentHeading">Hoa Cài Áo Đại Biểu, Huy Hiệu &amp; Bảng Tên Nổi Bật</h1>
                 <input type="search" id="searchInput" class="search-input" placeholder="🔍 Tìm hoa cài áo, huy hiệu..."
-                    oninput="renderProductGrid()">
+                    aria-label="Tìm kiếm sản phẩm" oninput="renderProductGrid()">
             </div>
+
+            <div class="category-intro-box" id="categoryIntroBox">
+                <strong>Xưởng Cờ Hoa Việt</strong> trực tiếp sản xuất <strong>hoa cài áo đại biểu</strong> (hoa hồng đỏ, nơ 8 cánh, nơ xếp ly), <strong>huy hiệu tròn in logo</strong>, huy hiệu lá cờ và <strong>bảng tên nhân viên</strong> phủ bóng epoxy. Thiết kế mẫu miễn phí, nhận đơn hàng số lượng lớn toàn quốc (HN: 0975 121 636 – HCM: 0906 111 852).
+            </div>
+
             <div class="product-grid" id="productGrid">
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/huy-hieu-la-co-chu-nhat/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/huy-hieu-la-co-chu-nhat/">
-                        <span class="cat-badge">Huy Hiệu Tròn In Logo</span>
-                        <img src="assets/uploads/huy-hieu-la-co-chu-nhat-cohoaviet-1.jpg"
-                            alt="Huy Hiệu Lá Cờ - Chữ Nhật - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Huy Hiệu Lá Cờ - Chữ Nhật - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="huy-hieu-la-co-chu-nhat-cohoaviet-1.jpg"
-                            data-upload-path="assets/uploads/huy-hieu-la-co-chu-nhat-cohoaviet-1.jpg" width="800"
-                            height="600" decoding="async" class="card-thumb" itemprop="image" fetchpriority="high">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/huy-hieu-la-co-chu-nhat/" class="card-title"
-                                itemprop="name" title="hoacaiaodaibieu.vn/sanpham/huy-hieu-la-co-chu-nhat/">Huy Hiệu Lá
-                                Cờ - Chữ Nhật</a></h2>
-                        <p class="card-desc" itemprop="description">Xưởng làm huy hiệu lá cờ, huy hiệu chữ nhật phủ
-                            epoxy cao cấp bằng đồng, nhôm sắc nét. Cài ghim chắc chắn, in theo yêu cầu sự kiện, đại hội.
-                            Báo giá sỉ ngay!</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/huy-hieu-la-co-chu-nhat/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/hoa-cai-ao-dai-bieu-mau-dep-san-xuat-theo-yeu-cau/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-mau-dep-san-xuat-theo-yeu-cau/">
+        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp" alt="hoa cai ao dai bieu no xep ly cohoaviet 007 | Cờ Hoa Việt (Mẫu 97)" title="hoa cai ao dai bieu no xep ly cohoaviet 007 | Cờ Hoa Việt (Mẫu 97)" data-seo-filename="hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp" data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" fetchpriority="high">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-mau-dep-san-xuat-theo-yeu-cau/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-mau-dep-san-xuat-theo-yeu-cau/">Hoa Cài Áo Đại Biểu – Mẫu Đẹp Sản Xuất Theo Yêu Cầu</a></h2>
+        <p class="card-desc" itemprop="description">Hoa cài đại biểu nơ xếp ly sang trọng, mặt sau gắn ghim cài hoặc nam châm tiện lợi. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Đặt hàng giá sỉ ngay!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/hoa-cai-ao-dai-bieu-mau-dep-san-xuat-theo-yeu-cau/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/huy-hieu-hinh-la-co/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/huy-hieu-hinh-la-co/">
+        <span class="cat-badge">Huy Hiệu Tròn In Logo</span>
+        <img src="assets/uploads/huy-hieu-la-co-cohoaviet-002.webp" alt="Huy Hiệu Lá Cờ - huy hiệu tròn in logo - Kích thước tuỳ chỉnh | Cờ Hoa Việt (Mẫu 1)" title="Huy Hiệu Lá Cờ - huy hiệu tròn in logo - Kích thước tuỳ chỉnh | Cờ Hoa Việt (Mẫu 1)" data-seo-filename="huy-hieu-la-co-cohoaviet-002.webp" data-upload-path="assets/uploads/huy-hieu-la-co-cohoaviet-002.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" fetchpriority="high">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/huy-hieu-hinh-la-co/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/huy-hieu-hinh-la-co/">Huy Hiệu Hình Lá Cờ</a></h2>
+        <p class="card-desc" itemprop="description">Xưởng làm huy hiệu lá cờ, huy hiệu chữ nhật phủ epoxy cao cấp bằng đồng, nhôm sắc nét. Cài ghim chắc chắn, in theo yêu cầu sự kiện, đại hội. Báo giá sỉ ngay!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/huy-hieu-hinh-la-co/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/bang-ten-the-ten-nhan-vien/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/bang-ten-the-ten-nhan-vien/">
+        <span class="cat-badge">Bảng Tên &amp; Thẻ Tên</span>
+        <img src="assets/uploads/bang-ten-the-ten-nhan-vien-cohoaviet-011.webp" alt="Bảng Tên - Thẻ Tên Nhân Viên - bảng tên thẻ tên nhân viên - Kích thước tuỳ chỉnh | Cờ Hoa Việt (Mẫu 1)" title="Bảng Tên - Thẻ Tên Nhân Viên - bảng tên thẻ tên nhân viên - Kích thước tuỳ chỉnh | Cờ Hoa Việt (Mẫu 1)" data-seo-filename="bang-ten-the-ten-nhan-vien-cohoaviet-011.webp" data-upload-path="assets/uploads/bang-ten-the-ten-nhan-vien-cohoaviet-011.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/bang-ten-the-ten-nhan-vien/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/bang-ten-the-ten-nhan-vien/">Bảng Tên Thẻ Tên Nhân Viên</a></h2>
+        <p class="card-desc" itemprop="description">Bảng tên, thẻ tên cài áo phủ bóng epoxy cao cấp bằng nhôm, đồng sang trọng. In logo, chức danh sắc nét theo yêu cầu. Giá rẻ tận xưởng, giao hàng toàn quốc!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/bang-ten-the-ten-nhan-vien/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/huy-hieu-tron-in-logo/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/huy-hieu-tron-in-logo/">
+        <span class="cat-badge">Huy Hiệu Tròn In Logo</span>
+        <img src="assets/uploads/huy-hieu-tron-in-logo-cohoaviet-006.webp" alt="Huy Hiệu Tròn - huy hiệu tròn in logo - Hình tròn kích thước 44mm | Cờ Hoa Việt (Mẫu 1)" title="Huy Hiệu Tròn - huy hiệu tròn in logo - Hình tròn kích thước 44mm | Cờ Hoa Việt (Mẫu 1)" data-seo-filename="huy-hieu-tron-in-logo-cohoaviet-006.webp" data-upload-path="assets/uploads/huy-hieu-tron-in-logo-cohoaviet-006.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/huy-hieu-tron-in-logo/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/huy-hieu-tron-in-logo/">Huy Hiệu Tròn In Logo</a></h2>
+        <p class="card-desc" itemprop="description">Xưởng in huy hiệu tròn kích thước 44mm, 50mm, 58mm sắc nét, bền đẹp. Mặt sau gắn kim cài chắc chắn, nhận in logo sự kiện theo yêu cầu. Báo giá sỉ cực tốt!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/huy-hieu-tron-in-logo/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/">
+        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-hoa-hong-8cm-cohoaviet-003.webp" alt="Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm - hoa cài áo đại biểu hoa hồng 8cm | Cờ Hoa Việt (Mẫu 1)" title="Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm - hoa cài áo đại biểu hoa hồng 8cm | Cờ Hoa Việt (Mẫu 1)" data-seo-filename="hoa-cai-ao-dai-bieu-hoa-hong-8cm-cohoaviet-003.webp" data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-hoa-hong-8cm-cohoaviet-003.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/">Hoa Cài Áo Đại Biểu Hoa Hồng 8cm</a></h2>
+        <p class="card-desc" itemprop="description">Hoa cài đại biểu hoa hồng 8cm đa dạng màu sắc, thiết kế sang trọng nổi bật. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Giá xưởng, giao nhanh toàn quốc!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/hoa-cai-ao-dai-bieu-no-8-canh/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-8-canh/">
+        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp" alt="Hoa Cài Áo Đại Biểu - Nơ 8 Cánh - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)" title="Hoa Cài Áo Đại Biểu - Nơ 8 Cánh - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)" data-seo-filename="hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp" data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-no-8-canh/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-8-canh/">Hoa Cài Áo Đại Biểu Nơ 8 Cánh</a></h2>
+        <p class="card-desc" itemprop="description">Hoa cài đại biểu nơ 8 cánh sang trọng, gắn logo tròn sắc nét. Nhận in nội dung đuôi nheo theo yêu cầu cho hội khóa, sự kiện. Giá xưởng, giao hàng nhanh!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/hoa-cai-ao-dai-bieu-no-8-canh/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/">
+        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-012.webp" alt="Hoa Cài Áo Đại Biểu - Nơ Xếp Ly - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)" title="Hoa Cài Áo Đại Biểu - Nơ Xếp Ly - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)" data-seo-filename="hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-012.webp" data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-012.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/">Hoa Cài Áo Đại Biểu Nơ Xếp Ly</a></h2>
+        <p class="card-desc" itemprop="description">Hoa cài đại biểu nơ xếp ly sang trọng, mặt sau gắn ghim cài hoặc nam châm tiện lợi. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Đặt hàng giá sỉ ngay!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/Product">
+    <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/" class="card-thumb-wrap" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/">
+        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
+        <img src="assets/uploads/hoa-hong-do-cohoaviet-banner.webp" alt="Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)" title="Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)" data-seo-filename="hoa-hong-do-cohoaviet-banner.webp" data-upload-path="assets/uploads/hoa-hong-do-cohoaviet-banner.webp" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
+    </a>
+    <div class="card-body">
+        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/">Hoa Cài Áo Đại Biểu Hoa Hồng Đỏ</a></h2>
+        <p class="card-desc" itemprop="description">Hoa cài đại biểu hoa hồng đỏ sang trọng, mặt sau gắn ghim cài chắc chắn. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Giá tận xưởng, giao hàng nhanh!</p>
+        <div class="card-footer">
+            <span>📞 Zalo: 0975.121.636</span>
+            <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/" class="btn-detail">Chi tiết ➔</a>
+        </div>
+    </div>
+</article>
+</div>
 
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/bang-ten-the-ten/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/bang-ten-the-ten/">
-                        <span class="cat-badge">Bảng Tên &amp; Thẻ Tên</span>
-                        <img src="assets/uploads/bang-ten-the-ten-cohoaviet-1.webp"
-                            alt="Bảng Tên - Thẻ Tên - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Bảng Tên - Thẻ Tên - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="bang-ten-the-ten-cohoaviet-1.webp"
-                            data-upload-path="assets/uploads/bang-ten-the-ten-cohoaviet-1.webp" width="800" height="600"
-                            decoding="async" class="card-thumb" itemprop="image" fetchpriority="high">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/bang-ten-the-ten/" class="card-title"
-                                itemprop="name" title="hoacaiaodaibieu.vn/sanpham/bang-ten-the-ten/">Bảng Tên - Thẻ
-                                Tên</a></h2>
-                        <p class="card-desc" itemprop="description">Bảng tên, thẻ tên cài áo phủ bóng epoxy cao cấp bằng
-                            nhôm, đồng sang trọng. In logo, chức danh sắc nét theo yêu cầu. Giá rẻ tận xưởng, giao hàng
-                            toàn quốc!</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/bang-ten-the-ten/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/huy-hieu-tron/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/huy-hieu-tron/">
-                        <span class="cat-badge">Huy Hiệu Tròn In Logo</span>
-                        <img src="assets/uploads/huy-hieu-tron-cohoaviet-1.webp"
-                            alt="Huy Hiệu Tròn - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Huy Hiệu Tròn - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="huy-hieu-tron-cohoaviet-1.webp"
-                            data-upload-path="assets/uploads/huy-hieu-tron-cohoaviet-1.webp" width="800" height="600"
-                            decoding="async" class="card-thumb" itemprop="image" loading="lazy">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/huy-hieu-tron/" class="card-title" itemprop="name"
-                                title="hoacaiaodaibieu.vn/sanpham/huy-hieu-tron/">Huy Hiệu Tròn</a></h2>
-                        <p class="card-desc" itemprop="description">Xưởng in huy hiệu tròn kích thước 44mm, 50mm, 58mm
-                            sắc nét, bền đẹp. Mặt sau gắn kim cài chắc chắn, nhận in logo sự kiện theo yêu cầu. Báo giá
-                            sỉ cực tốt!</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/huy-hieu-tron/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/">
-                        <span class="cat-badge">Hoa Cài Áo Sự Kiện</span>
-                        <img src="assets/uploads/hoa-cai-ao-dai-bieu-hoa-hong-8cm-cohoaviet-1.webp"
-                            alt="Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Hoa Cài Áo Đại Biểu - Hoa Hồng 8cm - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="hoa-cai-ao-dai-bieu-hoa-hong-8cm-cohoaviet-1.webp"
-                            data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-hoa-hong-8cm-cohoaviet-1.webp"
-                            width="800" height="600" decoding="async" class="card-thumb" itemprop="image"
-                            loading="lazy">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/"
-                                class="card-title" itemprop="name"
-                                title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/">Hoa Cài Áo Đại Biểu
-                                - Hoa Hồng 8cm</a></h2>
-                        <p class="card-desc" itemprop="description">Hoa cài đại biểu hoa hồng 8cm đa dạng màu sắc, thiết
-                            kế sang trọng nổi bật. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Giá tại xưởng, giao
-                            hàng nhanh toàn</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-8cm/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/hoa-cai-ao-dai-bieu-no-8-canh/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-8-canh/">
-                        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
-                        <img src="assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-1.webp"
-                            alt="Hoa Cài Áo Đại Biểu - Nơ 8 Cánh - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Hoa Cài Áo Đại Biểu - Nơ 8 Cánh - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-1.webp"
-                            data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-1.webp" width="800"
-                            height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-no-8-canh/" class="card-title"
-                                itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-8-canh/">Hoa
-                                Cài Áo Đại Biểu - Nơ 8 Cánh</a></h2>
-                        <p class="card-desc" itemprop="description">Hoa cài đại biểu nơ 8 cánh sang trọng, gắn logo tròn
-                            sắc nét. Nhận in nội dung đuôi nheo theo yêu cầu cho hội khóa, sự kiện. Giá xưởng, giao hàng
-                            nhanh!</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/hoa-cai-ao-dai-bieu-no-8-canh/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/">
-                        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
-                        <img src="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-1.webp"
-                            alt="Hoa Cài Áo Đại Biểu - Nơ Xếp Ly - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Hoa Cài Áo Đại Biểu - Nơ Xếp Ly - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-1.webp"
-                            data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-1.webp" width="800"
-                            height="600" decoding="async" class="card-thumb" itemprop="image" loading="lazy">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/" class="card-title"
-                                itemprop="name" title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/">Hoa
-                                Cài Áo Đại Biểu - Nơ Xếp Ly</a></h2>
-                        <p class="card-desc" itemprop="description">Hoa cài đại biểu nơ xếp ly sang trọng, mặt sau gắn
-                            ghim cài hoặc nam châm tiện lợi. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Đặt hàng
-                            giá sỉ ngay!</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/hoa-cai-ao-dai-bieu-no-xep-ly/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="product-card" itemscope="" itemtype="https://schema.org/Product">
-                    <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/" class="card-thumb-wrap"
-                        title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/">
-                        <span class="cat-badge">Hoa Cài Áo Đại Biểu &amp; Sự Kiện</span>
-                        <img src="assets/uploads/hoa-cai-ao-dai-bieu-hoa-hong-do-cohoaviet-1.webp"
-                            alt="Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            title="Hoa Cài Áo Đại Biểu - Hoa Hồng Đỏ - Hoa Cài Áo Đại Biểu &amp; Sự Kiện Cờ Hoa Việt (Mẫu 1)"
-                            data-seo-filename="hoa-cai-ao-dai-bieu-hoa-hong-do-cohoaviet-1.webp"
-                            data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-hoa-hong-do-cohoaviet-1.webp"
-                            width="800" height="600" decoding="async" class="card-thumb" itemprop="image"
-                            loading="lazy">
-                    </a>
-                    <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/"
-                                class="card-title" itemprop="name"
-                                title="hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/">Hoa Cài Áo Đại Biểu
-                                - Hoa Hồng Đỏ</a></h2>
-                        <p class="card-desc" itemprop="description">Hoa cài đại biểu hoa hồng đỏ sang trọng, mặt sau gắn
-                            ghim cài chắc chắn. Nhận in nội dung đuôi nheo sắc nét theo yêu cầu. Giá tận xưởng, giao
-                            hàng nhanh!</p>
-                        <div class="card-footer">
-                            <span>📞 Zalo: 0975.121.636</span>
-                            <a href="sanpham/hoa-cai-ao-dai-bieu-hoa-hong-do/" class="btn-detail">Chi tiết ➔</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <!-- BÀI VIẾT BLOG MỚI NHẤT -->
-            <section class="blog-section" id="homeBlogSection" style="display: none;" aria-labelledby="homeBlogHeading">
+            <section class="blog-section" id="homeBlogSection" style="display: block;" aria-labelledby="homeBlogHeading">
                 <div class="blog-section-head">
                     <h2 id="homeBlogHeading">📰 Kiến Thức &amp; Hướng Dẫn Mới Nhất</h2>
-                    <a href="blog.html" class="blog-more-link" id="homeBlogMoreLink">Xem tất cả bài viết ➔</a>
+                    <a href="blog/" class="blog-more-link" id="homeBlogMoreLink">Xem tất cả bài viết ➔</a>
                 </div>
-                <div class="blog-mini-grid" id="homeBlogGrid"></div>
+                <div class="blog-mini-grid" id="homeBlogGrid">
+<article class="product-card" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="blog/hoa-cai-ao-dai-bieu-co-nhung-mau-nao/" class="card-thumb-wrap" style="text-decoration:none;" title="Hoa cài áo đại biểu có những mẫu nào?">
+        <span class="cat-badge">Kiến Thức Hoa Cài Áo Đại Biểu</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp" alt="Hoa cài áo đại biểu có những mẫu nào? | Cờ Hoa Việt (Mẫu 1)" title="Hoa cài áo đại biểu có những mẫu nào? | Cờ Hoa Việt (Mẫu 1)" width="800" height="600" loading="lazy" decoding="async" class="card-thumb">
+    </a>
+    <div class="card-body">
+        <h3 style="font-size:1rem;"><a href="blog/hoa-cai-ao-dai-bieu-co-nhung-mau-nao/" class="card-title" itemprop="headline">Hoa cài áo đại biểu có những mẫu nào?</a></h3>
+        <p class="card-desc" itemprop="description">Hoa cài áo đại biểu &amp; sự kiện là sản phẩm hoa cài áo gắn lên ngực đại biểu, tạo điểm nhấn trong các buổi lễ khánh thành, sự kiện khai trương</p>
+        <div class="card-footer">
+            <span>🕒 15/12/2026</span>
+            <a href="blog/hoa-cai-ao-dai-bieu-co-nhung-mau-nao/" class="btn-detail">Đọc bài ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="blog/hoa-cai-ao-dai-bieu-la-gi-chon-mau-phu-hop/" class="card-thumb-wrap" style="text-decoration:none;" title="Hoa Cài Áo Đại Biểu Là Gì? Nên Chọn Mẫu Nào Cho Đại Hội &amp; Hội Nghị?">
+        <span class="cat-badge">Kiến Thức Hoa Cài Áo Đại Biểu</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-blog-cohoaviet-1.webp" alt="Hoa Cài Áo Đại Biểu Là Gì? Nên Chọn Mẫu Nào Cho Đại Hội &amp; Hội Nghị? | Cờ Hoa Việt (Mẫu 1)" title="Hoa Cài Áo Đại Biểu Là Gì? Nên Chọn Mẫu Nào Cho Đại Hội &amp; Hội Nghị? | Cờ Hoa Việt (Mẫu 1)" width="800" height="600" loading="lazy" decoding="async" class="card-thumb">
+    </a>
+    <div class="card-body">
+        <h3 style="font-size:1rem;"><a href="blog/hoa-cai-ao-dai-bieu-la-gi-chon-mau-phu-hop/" class="card-title" itemprop="headline">Hoa Cài Áo Đại Biểu Là Gì? Nên Chọn Mẫu Nào Cho Đại Hội &amp; Hội Nghị?</a></h3>
+        <p class="card-desc" itemprop="description">Hoa cài áo đại biểu là phụ kiện nhận diện trang trọng gắn trên ngực áo đại biểu, khách mời và ban tổ chức trong đại hội, hội nghị, hội thảo </p>
+        <div class="card-footer">
+            <span>🕒 25/11/2026</span>
+            <a href="blog/hoa-cai-ao-dai-bieu-la-gi-chon-mau-phu-hop/" class="btn-detail">Đọc bài ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="blog/kinh-nghiem-chon-hoa-cai-ao-no-8-canh-hoa-hong-do/" class="card-thumb-wrap" style="text-decoration:none;" title="Kinh Nghiệm Chọn Hoa Cài Áo Đại Biểu Nơ 8 Cánh &amp; Hoa Hồng Đỏ Theo Quy Mô Sự Kiện">
+        <span class="cat-badge">Kinh Nghiệm Tổ Chức Đại Hội &amp; Hội Nghị</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-hoa-hong-do-duoi-nheo.webp" alt="Hoa cài áo đại biểu nơ 8 cánh Cờ Hoa Việt cho đại hội hội nghị" title="Hoa cài áo đại biểu nơ 8 cánh Cờ Hoa Việt cho đại hội hội nghị" width="800" height="600" loading="lazy" decoding="async" class="card-thumb">
+    </a>
+    <div class="card-body">
+        <h3 style="font-size:1rem;"><a href="blog/kinh-nghiem-chon-hoa-cai-ao-no-8-canh-hoa-hong-do/" class="card-title" itemprop="headline">Kinh Nghiệm Chọn Hoa Cài Áo Đại Biểu Nơ 8 Cánh &amp; Hoa Hồng Đỏ Theo Quy Mô Sự Kiện</a></h3>
+        <p class="card-desc" itemprop="description">Hoa cài áo nơ 8 cánh tạo cảm giác cân đối, hiện đại và dễ gắn mặt huy hiệu logo ở tâm; trong khi hoa hồng đỏ cài áo mang nét trang trọng tru</p>
+        <div class="card-footer">
+            <span>🕒 26/11/2026</span>
+            <a href="blog/kinh-nghiem-chon-hoa-cai-ao-no-8-canh-hoa-hong-do/" class="btn-detail">Đọc bài ➔</a>
+        </div>
+    </div>
+</article>
+<article class="product-card" itemscope itemtype="https://schema.org/BlogPosting">
+    <a href="blog/huong-dan-dat-hoa-cai-ao-dai-bieu-so-luong-lon/" class="card-thumb-wrap" style="text-decoration:none;" title="Hướng Dẫn Đặt Làm Hoa Cài Áo Đại Biểu Số Lượng Lớn Tại Hà Nội, TP.HCM &amp; Toàn Quốc">
+        <span class="cat-badge">Hướng Dẫn Đặt Hàng &amp; Thiết Kế Mẫu</span>
+        <img src="assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-blog.webp" alt="Đặt sản xuất hoa cài áo đại biểu số lượng lớn tại xưởng Cờ Hoa Việt" title="Đặt sản xuất hoa cài áo đại biểu số lượng lớn tại xưởng Cờ Hoa Việt" width="800" height="600" loading="lazy" decoding="async" class="card-thumb">
+    </a>
+    <div class="card-body">
+        <h3 style="font-size:1rem;"><a href="blog/huong-dan-dat-hoa-cai-ao-dai-bieu-so-luong-lon/" class="card-title" itemprop="headline">Hướng Dẫn Đặt Làm Hoa Cài Áo Đại Biểu Số Lượng Lớn Tại Hà Nội, TP.HCM &amp; Toàn Quốc</a></h3>
+        <p class="card-desc" itemprop="description">Khách hàng có thể đặt làm hoa cài áo đại biểu số lượng lớn trực tiếp tại xưởng Cờ Hoa Việt ở Hà Nội (Ms. Thủy – 0975 121 636) và TP.HCM (Ms.</p>
+        <div class="card-footer">
+            <span>🕒 27/11/2026</span>
+            <a href="blog/huong-dan-dat-hoa-cai-ao-dai-bieu-so-luong-lon/" class="btn-detail">Đọc bài ➔</a>
+        </div>
+    </div>
+</article>
+</div>
             </section>
         </main>
     </div>
 
-    <!-- CHÂN TRANG (FOOTER) ĐẦY ĐỦ THÔNG TIN LIÊN HỆ -->
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-col">
                 <h3>CỜ HOA VIỆT - HOACAIAODAIBIEU.VN</h3>
-                <p><strong>Chuyên sản xuất &amp; cung cấp:</strong> Hoa cài áo đại biểu, Nơ cài áo sự kiện, Huy hiệu
-                    tròn
+                <p><strong>Chuyên sản xuất &amp; cung cấp:</strong> Hoa cài áo đại biểu, Nơ cài áo sự kiện, Huy hiệu tròn
                     cài áo in logo, Bảng tên nhân viên &amp; Phụ kiện đại hội.</p>
                 <p>🎯 Phương châm: <em>"Truyền tải giá trị - Nâng tầm doanh nghiệp"</em></p>
-                <p>📞 Cơ sở 1 TP.Hà Nội: <a href="tel:0975121636"
-                        style="color:#e9cfa0; font-weight:800; font-size:0.95rem;">Ms.Thuỷ 0975 121 636</a></p>
-                <p>📞 Cơ sở 2 TP.HCM : <a href="tel:0906111852"
-                        style="color:#e9cfa0; font-weight:800; font-size:0.95rem;">Ms.Ngọc 0906 111 852</a></p>
-                <p>📞 Hỗ trợ TP.Hà Nội: <a href="tel:0377548632"
-                        style="color:#e9cfa0; font-weight:800; font-size:0.95rem;">Mr.Tiện 0377 548 632</a></p>
+                <p>📞 Cơ sở 1 TP.Hà Nội: <a href="tel:0975121636" style="color:#e9cfa0; font-weight:800;">Ms.Thuỷ 0975 121 636</a></p>
+                <p>📞 Cơ sở 2 TP.HCM: <a href="tel:0906111852" style="color:#e9cfa0; font-weight:800;">Ms.Ngọc 0906 111 852</a></p>
+                <p>📞 Hỗ trợ TP.Hà Nội: <a href="tel:0377548632" style="color:#e9cfa0; font-weight:800;">Mr.Tiện 0377 548 632</a></p>
             </div>
             <div class="footer-col">
                 <h3>DANH MỤC CHỦ LỰC</h3>
                 <ul>
-                    <li><a href="./" onclick="filterByCategory('hoa-cai-ao'); return false;">▸ Hoa Cài Áo Đại
-                            Biểu - Hoa Hồng Đỏ</a></li>
-                    <li><a href="./" onclick="filterByCategory('hoa-cai-ao'); return false;">▸ Hoa Cài áo - Nơ 8
-                            Cánh</a></li>
-                    <li><a href="./" onclick="filterByCategory('hoa-cai-ao'); return false;">▸ Hoa Cài áo - Nơ
-                            xếp ly</a></li>
-                    <li><a href="./" onclick="filterByCategory('huy-hieu-tron'); return false;">▸ Huy Hiệu Tròn
-                            In Logo Theo Yêu Cầu</a></li>
-                    <li><a href="./" onclick="filterByCategory('bang-ten'); return false;">▸ Bảng Tên - Thẻ
-                            Tên</a></li>
-                    <li id="footerBlogItem" style="display: none;"><a href="blog.html" id="footerBlogLink">▸ Blog - Kiến
-                            thức &amp; Hướng dẫn</a></li>
-
+                    <li><a href="./?cat=hoa-cai-ao" onclick="filterByCategory('hoa-cai-ao'); return false;">▸ Hoa Cài Áo Đại Biểu</a></li>
+                    <li><a href="./?cat=hoa-cai-ao-su-kien" onclick="filterByCategory('hoa-cai-ao-su-kien'); return false;">▸ Hoa Cài Áo Sự Kiện</a></li>
+                    <li><a href="./?cat=huy-hieu-tron" onclick="filterByCategory('huy-hieu-tron'); return false;">▸ Huy Hiệu Tròn &amp; Lá Cờ</a></li>
+                    <li><a href="./?cat=bang-ten" onclick="filterByCategory('bang-ten'); return false;">▸ Bảng Tên - Thẻ Tên Nhân Viên</a></li>
+                    <li id="footerBlogItem"><a href="blog/" id="footerBlogLink">▸ Blog - Kiến thức &amp; Hướng dẫn</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h3>CAM KẾT CHẤT LƯỢNG</h3>
-                <p>✅ Ruy băng cắt nhiệt sắc nét, không tưa chỉ.</p>
-                <p>✅ Mặt huy hiệu in sắc nét, phủ màng bóng bảo vệ.</p>
-                <p>✅ Hỗ trợ thiết kế mẫu thiết kế miễn phí, đáp ứng đơn hàng gấp số lượng lớn toàn quốc.</p>
+                <h3>CAM KẾT &amp; ĐỊA CHỈ XƯỞNG</h3>
+                <p>✅ Ruy băng cắt nhiệt sắc nét, mặt huy hiệu phủ bóng bền đẹp.</p>
+                <p>✅ Hỗ trợ thiết kế mẫu miễn phí, giao nhanh toàn quốc.</p>
+                <p>📧 Email: <a href="mailto:hoacaiaodaibieu@gmail.com">hoacaiaodaibieu@gmail.com</a></p>
                 <p>🧾 MST: 0107346603</p>
                 <p>📍 Cs1: 16E, 145 Quan Nhân - Thanh Xuân - TP.HN</p>
                 <p>📍 Cs2: 33/59 Lâm Thị Hố - Trung Mỹ Tây - TP.HCM</p>
             </div>
         </div>
         <div class="footer-bottom">
-            © 2026 Bản quyền thuộc về <strong>Cờ Hoa Việt (hoacaiaodaibieu.vn - hoacaiaodaibieu.vn)</strong> -
-            Hotline/Zalo:
+            © 2026 Bản quyền thuộc về <strong>Cờ Hoa Việt (hoacaiaodaibieu.vn)</strong> - Hotline/Zalo:
             <strong>0975 121 636</strong>
         </div>
     </footer>
 
-    <!-- ZALO POPUP -->
     <div class="zalo-popup" id="zaloPopup">
         <div class="zalo-header">
             <span><strong>Tư Vấn Mẫu &amp; Báo Giá Nhanh</strong></span>
-            <button onclick="toggleZalo()"
+            <button type="button" onclick="toggleZalo()" aria-label="Đóng Zalo"
                 style="background:none;border:none;color:#fff;cursor:pointer;font-size:1.3rem;">×</button>
         </div>
         <div class="zalo-body">
@@ -1665,23 +399,6 @@
                 Zalo để xưởng gửi mẫu thiết kế nhé!</p>
             <a href="https://zalo.me/0975121636" target="_blank" rel="noopener" class="zalo-action">💬 Chat Zalo:
                 Ms.Thuỷ 0975 121 636</a>
-            <div style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgb(203, 213, 225);">
-                <label style="display:block; font-size:0.8rem; font-weight:700; color:#0f172a; margin-bottom:4px;">
-                    📱 Để lại SĐT Zalo để Ms.Thuỷ gửi báo giá sỉ ngay:
-                </label>
-                <div style="display:flex; gap:6px;">
-                    <input type="tel" id="smartVisitorPhoneInput" value="" placeholder="Nhập SĐT của bạn (VD: 098...)"
-                        style="flex:1; padding:8px 10px; border:1px solid #2c6aa0; border-radius:6px; font-size:14px;">
-                    <button type="button" id="smartVisitorPhoneBtn"
-                        style="background:#16a34a; color:#fff; border:none; padding:8px 12px; border-radius:6px; font-weight:700; cursor:pointer; white-space:nowrap;">
-                        Gửi SĐT
-                    </button>
-                </div>
-                <div id="smartPhoneSavedMsg"
-                    style="font-size:0.78rem; color:#15803d; font-weight:700; margin-top:4px; display:none;">
-                    ✅ Đã ghi nhận SĐT! Xưởng sẽ nhắn Zalo báo giá ngay.
-                </div>
-            </div>
         </div>
     </div>
 
@@ -1689,41 +406,35 @@
     <div class="cat-overlay" onclick="closeCats()"></div>
 
     <div class="floating-contact">
-        <button class="float-btn btn-zalo" onclick="toggleZalo()">Zalo</button>
-        <a href="tel:0975121636" class="float-btn btn-call"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"
+        <button type="button" class="float-btn btn-zalo" onclick="toggleZalo()">Zalo</button>
+        <a href="tel:0975121636" class="float-btn btn-call" aria-label="Gọi hotline 0975 121 636"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"
                 aria-hidden="true">
                 <path
                     d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" />
             </svg></a>
     </div>
 
-    <div class="mobile-bottom-bar">
-        <a href="tel:0975121636" class="m-btn m-btn-call">📞 Ms.Thuỷ 0975 121 636</a>
-        <button type="button" class="m-btn m-btn-zalo" onclick="toggleZalo()">💬 Nhắn Zalo Báo Giá</button>
-    </div>
-
-    <script>
-        function openCats() { document.body.classList.add('cat-open'); }
-        function closeCats() { document.body.classList.remove('cat-open'); }
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCats(); });
-        document.addEventListener('click', e => {
-            if (e.target.closest('.left-sidebar .side-menu li, .left-sidebar .tag-cloud a, .left-sidebar .tag-cloud button')) {
-                if (window.innerWidth <= 768) setTimeout(closeCats, 120);
-            }
-        });
-    </script>
     <script src="assets/js/cms-core.js"></script>
     <script>
         let activeCategory = 'all';
         let activeTag = null;
 
+        function updateCategoryUI(cat, headingText) {
+            document.getElementById('currentHeading').innerText = headingText || CATEGORY_NAMES[cat] || 'Sản Phẩm';
+            const introEl = document.getElementById('categoryIntroBox');
+            if (introEl && typeof CATEGORY_DESCRIPTIONS !== 'undefined') {
+                introEl.innerHTML = CATEGORY_DESCRIPTIONS[cat] || CATEGORY_DESCRIPTIONS['all'];
+            }
+        }
+
         function filterByCategory(cat, btn) {
-            activeCategory = cat;
+            activeCategory = cat || 'all';
             activeTag = null;
-            document.querySelectorAll('#categoryMenu button').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
+            document.querySelectorAll('#categoryMenu button').forEach(b => {
+                b.classList.toggle('active', b === btn || b.getAttribute('data-cat') === activeCategory);
+            });
             document.querySelectorAll('.tag-chip').forEach(t => t.classList.remove('active'));
-            document.getElementById('currentHeading').innerText = CATEGORY_NAMES[cat] || 'Sản Phẩm';
+            updateCategoryUI(activeCategory);
             renderProductGrid();
         }
 
@@ -1732,14 +443,13 @@
             document.querySelectorAll('.tag-chip').forEach(t => t.classList.remove('active'));
             if (activeTag && chip) {
                 chip.classList.add('active');
-                document.getElementById('currentHeading').innerText = `Từ khóa SEO: #${name}`;
+                updateCategoryUI(activeCategory, `Từ khóa SEO: #${name}`);
             } else {
-                document.getElementById('currentHeading').innerText = CATEGORY_NAMES[activeCategory];
+                updateCategoryUI(activeCategory);
             }
             renderProductGrid();
         }
 
-        // Danh sách blog dùng cho trang chủ: mới nhất trước (khách chỉ thấy bài đã đăng, admin thấy cả nháp/hẹn giờ)
         function getHomeBlogs() {
             return BlogManager.getVisible().slice().sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
         }
@@ -1778,7 +488,7 @@
                         ${thumb}
                     </a>
                     <div class="card-body">
-                       <h3 style="font-size:1rem;"><a href="${url}" class="card-title" itemprop="headline">${escapeHTML(b.title)}</a></h3>
+                        <h3 style="font-size:1rem;"><a href="${url}" class="card-title" itemprop="headline">${escapeHTML(b.title)}</a></h3>
                         <p class="card-desc" itemprop="description">${excerpt}</p>
                         <div class="card-footer">
                             <span>🕒 ${day}</span>
@@ -1792,8 +502,6 @@
         function renderStaticPagesNavigation() {
             const pages = PageManager.getVisible() || [];
             const hasBlogs = BlogManager.getVisible().length > 0;
-            if (pages.length === 0 && !hasBlogs) return;
-
             const topBar = document.getElementById('topStaticPagesBar');
             const topList = document.getElementById('topStaticPagesList');
             const sideWidget = document.getElementById('sidebarPagesWidget');
@@ -1802,32 +510,29 @@
             topBar.style.display = 'block';
             if (pages.length) sideWidget.style.display = 'block';
 
-            // Chip BLOG đứng đầu để luôn nhìn thấy kể cả trên điện thoại (thanh này cuộn ngang)
             const blogPill = hasBlogs
                 ? `<a href="${SEORouter.getBlogIndexLink()}" class="top-page-pill blog-pill" title="Blog kiến thức hoa cài áo đại biểu">📰 BLOG</a>`
                 : '';
 
-            topList.innerHTML = blogPill + pages.map(pg => {
-
+            topList.innerHTML = `<a href="./" class="top-page-pill active">🏠 Trang Chủ</a>` + blogPill + pages.map(pg => {
                 const pageUrl = SEORouter.getPageLink(pg);
                 const prettyHint = SEORouter.getPagePrettyPath(pg);
-                return `<a href="${pageUrl}" class="top-page-pill" title="hoacaiaodaibieu.vn${prettyHint}">🔥 ${pg.title}</a>`;
+                return `<a href="${pageUrl}" class="top-page-pill" title="hoacaiaodaibieu.vn${prettyHint}">🔥 ${escapeHTML(pg.title)}</a>`;
             }).join('');
 
             sideMenu.innerHTML = pages.map(pg => {
                 const pageUrl = SEORouter.getPageLink(pg);
-                return `<li><a href="${pageUrl}"><span>${pg.title}</span> <span>➔</span></a></li>`;
+                return `<li><a href="${pageUrl}"><span>${escapeHTML(pg.title)}</span> <span>➔</span></a></li>`;
             }).join('');
         }
 
         function renderProductGrid() {
             const posts = PostManager.getVisible();
             const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-            // Chỉ hiển thị lượt xem khi đăng nhập tài khoản quản trị
             const isAdminLogged = AuthSecurity.isAuthenticated();
 
             const filtered = posts.filter(p => {
-                const matchCat = (activeCategory === 'all') || (p.category === activeCategory);
+                const matchCat = (activeCategory === 'all') || (p.category === activeCategory) || (activeCategory === 'hoa-cai-ao-su-kien' && p.category === 'hoa-cai-ao');
                 const matchTag = !activeTag || (p.tags && p.tags.includes(activeTag));
                 const matchKey = !keyword || p.title.toLowerCase().includes(keyword) || (p.metaDesc && p.metaDesc.toLowerCase().includes(keyword));
                 return matchCat && matchTag && matchKey;
@@ -1840,10 +545,9 @@
             }
 
             grid.innerHTML = filtered.map((post, idx) => {
-                const seoAlt = post.thumbAlt || post.title;
+                const seoAlt = escapeHTML(post.thumbAlt || post.title);
                 const seoFile = post.thumbSeoName || `${post.slug}-hoacaiaodaibieu-1.webp`;
                 const uploadPath = post.thumbUploadPath || `assets/uploads/${seoFile}`;
-                // Tạo đường dẫn chuẩn SEO (hiển thị hoacaiaodaibieu.vn/sanpham/{slug}/ khi mở bài)
                 const postUrl = SEORouter.getPostLink(post);
                 const prettyPath = SEORouter.getPostPrettyPath(post);
 
@@ -1854,19 +558,19 @@
                 return `
                 <article class="product-card" itemscope itemtype="https://schema.org/Product">
                     <a href="${postUrl}" class="card-thumb-wrap" title="hoacaiaodaibieu.vn${prettyPath}">
-                        <span class="cat-badge">${CATEGORY_NAMES[post.category] || 'Sự kiện'}</span>
-                        <img src="${post.thumb}" alt="${seoAlt}" title="${seoAlt}" data-seo-filename="${seoFile}" data-upload-path="${uploadPath}" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+                        <span class="cat-badge">${escapeHTML(CATEGORY_NAMES[post.category] || 'Sự kiện')}</span>
+                        <img src="${escapeHTML(post.thumb)}" alt="${seoAlt}" title="${seoAlt}" data-seo-filename="${escapeHTML(seoFile)}" data-upload-path="${escapeHTML(uploadPath)}" width="800" height="600" decoding="async" class="card-thumb" itemprop="image" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
                     </a>
                     <div class="card-body">
-                        <h2 style="font-size:1rem;"><a href="${postUrl}" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn${prettyPath}">${post.title}</a></h2>
-                        <p class="card-desc" itemprop="description">${post.metaDesc || ''}</p>
+                        <h2 style="font-size:1rem;"><a href="${postUrl}" class="card-title" itemprop="name" title="hoacaiaodaibieu.vn${prettyPath}">${escapeHTML(post.title)}</a></h2>
+                        <p class="card-desc" itemprop="description">${escapeHTML(post.metaDesc || '')}</p>
                         <div class="card-footer">
                             ${viewCountHtml}
                             <a href="${postUrl}" class="btn-detail">Chi tiết ➔</a>
                         </div>
                     </div>
-                </article>
-            `}).join('');
+                </article>`;
+            }).join('');
         }
 
         function toggleZalo() {
@@ -1878,27 +582,38 @@
             Analytics.recordVisit('/index.html');
 
             if (AuthSecurity.isAuthenticated()) {
-                document.getElementById('adminHeaderBtn').innerHTML = `👑 Quản trị (${currentUser.username})`;
+                document.getElementById('adminHeaderBtn').innerHTML = `👑 Quản trị (${escapeHTML(currentUser.username)})`;
             }
 
-            // Hỗ trợ lọc theo Tag nếu URL truyền tham số ?tag=...
             const params = new URLSearchParams(window.location.search);
+            const catParam = params.get('cat');
             const tagParam = params.get('tag');
             const allTags = TagManager.getVisible();
 
             document.getElementById('sidebarTags').innerHTML = allTags.map(t => `
-                <button class="tag-chip ${tagParam === t.slug ? 'active' : ''}" onclick="filterByTag('${t.slug}', '${t.name}', this)">#${t.name}</button>
+                <button type="button" class="tag-chip ${tagParam === t.slug ? 'active' : ''}" onclick="filterByTag('${escapeHTML(t.slug)}', '${escapeHTML(t.name)}', this)">#${escapeHTML(t.name)}</button>
             `).join('');
+
+            if (catParam && CATEGORY_NAMES[catParam]) {
+                activeCategory = catParam;
+                document.querySelectorAll('#categoryMenu button').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-cat') === catParam);
+                });
+                updateCategoryUI(catParam);
+            }
 
             if (tagParam) {
                 const foundTag = allTags.find(t => t.slug === tagParam);
                 activeTag = tagParam;
-                document.getElementById('currentHeading').innerText = `Từ khóa SEO: #${foundTag ? foundTag.name : tagParam}`;
+                updateCategoryUI(activeCategory, `Từ khóa SEO: #${foundTag ? foundTag.name : tagParam}`);
             }
 
             renderStaticPagesNavigation();
             renderProductGrid();
             renderBlogLinks();
+            if (typeof SEOGEOHelper.injectHomeSeoGeoMetadata === 'function') {
+                SEOGEOHelper.injectHomeSeoGeoMetadata(PostManager.getVisible());
+            }
         });
     </script>
 </body>

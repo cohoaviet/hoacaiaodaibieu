@@ -8,7 +8,7 @@
  * 5. Định tuyến URL sạch chuẩn SEO (SEORouter):
  *    - Bài đăng: hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-008/
  *    - Trang tĩnh: hoacaiaodaibieu.vn/hoa-cai-ao-dai-bieu/
- * 6. Bảo mật Tài khoản SHA-256 + Ẩn lượt xem với khách thường + Chống tấn công DoS + Thu thập SĐT Google Ads
+ * 6. Bảo mật Tài khoản SHA-256 + Ẩn lượt xem với khách thường + Chống tấn công DoS + Đo lường Google Ads
  */
 
 const MAX_STORAGE_QUOTA_KB = 512000; // 500 MB
@@ -177,7 +177,7 @@ let currentUser = {
 };
 
 const CATEGORY_NAMES = {
-    'all': 'Tất Cả Sản Phẩm Nổi Bật',
+    'all': 'Hoa Cài Áo Đại Biểu, Huy Hiệu & Bảng Tên Nổi Bật',
     'hoa-cai-ao': 'Hoa Cài Áo Đại Biểu & Sự Kiện',
     'hoa-cai-ao-dai-bieu': 'Hoa Cài Áo Đại Biểu',
     'hoa-cai-ao-su-kien': 'Hoa Cài Áo Sự Kiện',
@@ -188,6 +188,15 @@ const CATEGORY_NAMES = {
     'huy-hieu-tron': 'Huy Hiệu Tròn In Logo',
     'huy-hieu-hinh-la-co': 'Huy Hiệu Hình Lá Cờ',
     'bang-ten': 'Bảng Tên & Thẻ Tên'
+};
+
+const CATEGORY_DESCRIPTIONS = {
+    'all': '<strong>Xưởng Cờ Hoa Việt</strong> trực tiếp sản xuất <strong>hoa cài áo đại biểu</strong> (hoa hồng đỏ, nơ 8 cánh, nơ xếp ly), <strong>huy hiệu tròn in logo</strong>, huy hiệu lá cờ và <strong>bảng tên nhân viên</strong> phủ bóng epoxy. Thiết kế mẫu miễn phí, nhận đơn hàng số lượng lớn toàn quốc (HN: 0975 121 636 – HCM: 0906 111 852).',
+    'hoa-cai-ao': '<strong>Hoa cài áo đại biểu &amp; sự kiện</strong> gia công từ ruy băng lụa satin cắt nhiệt chống tưa chỉ, kết hợp mặt huy hiệu tròn in logo hoặc đuôi nheo theo yêu cầu cho đại hội, hội nghị, lễ kỷ niệm.',
+    'hoa-cai-ao-dai-bieu': 'Các mẫu <strong>hoa cài áo đại biểu</strong> trang trọng dành cho đại hội Đảng bộ, hội nghị khách hàng, lễ khánh thành và kỷ niệm thành lập, gắn ghim cài hoặc nam châm tiện lợi.',
+    'hoa-cai-ao-su-kien': '<strong>Hoa cài áo sự kiện</strong> phối ruy băng nổi bật giúp phân biệt đại biểu, khách mời VIP và ban tổ chức, hỗ trợ in nội dung chương trình theo nhận diện đơn vị.',
+    'huy-hieu-tron': '<strong>Huy hiệu tròn in logo</strong> (size 44mm, 50mm, 58mm) và <strong>huy hiệu hình lá cờ</strong> phủ màng bóng hoặc epoxy bền đẹp, nhận in lấy nhanh cho hội khóa, họp lớp và doanh nghiệp.',
+    'bang-ten': '<strong>Bảng tên – Thẻ tên nhân viên</strong> chất liệu nhôm, đồng, inox, mica phủ bóng epoxy chống trầy xước, tùy chọn ghim cài hoặc nam châm hít không làm hỏng áo.'
 };
 
 const BLOG_TOPIC_NAMES = {
@@ -724,7 +733,6 @@ const SEOGEOHelper = {
         const altLower = cleanAlt.toLowerCase();
         const captionLower = cleanCaption.toLowerCase();
 
-        // Kiểm tra chống nhồi nhét từ khóa (lặp cụm từ > 2 lần)
         let notStuffed = true;
         if (cleanKw && cleanKw.length >= 4) {
             const matches = altLower.split(cleanKw).length - 1;
@@ -807,14 +815,19 @@ const SEOGEOHelper = {
         return `<p><strong>${escapeHTML(productName)}</strong> là phụ kiện được sử dụng trong các chương trình đại hội, hội nghị, hội thảo, lễ kỷ niệm và sự kiện trang trọng. Sản phẩm giúp nhận diện đại biểu, tạo sự đồng bộ trong trang phục và tăng tính chuyên nghiệp cho chương trình.</p>
 <p><strong>Cờ Hoa Việt</strong> trực tiếp sản xuất <strong>${escapeHTML(mainKw)}</strong> tại xưởng, hỗ trợ tư vấn kiểu dáng, thiết kế mẫu miễn phí theo chính sách xưởng và giao hàng toàn quốc.</p>
 
-<h2>Đặc điểm ${escapeHTML(productName)}</h2>
-<ul>
-  <li><strong>Kiểu dáng:</strong> ${escapeHTML(styleText)}</li>
-  <li><strong>Chất liệu:</strong> ${escapeHTML(matText)}</li>
-  <li><strong>Màu sắc:</strong> ${escapeHTML(colorText)}</li>
-  <li><strong>Hình thức:</strong> Phụ kiện cài áo đại biểu, khách mời và ban tổ chức</li>
-  <li><strong>Thiết kế:</strong> Hỗ trợ trao đổi mẫu và nội dung in trước khi sản xuất</li>
-</ul>
+<h2>Thông số &amp; quy cách ${escapeHTML(productName)}</h2>
+<table class="spec-table">
+  <thead>
+    <tr><th>Hạng mục</th><th>Quy cách sản xuất tại Cờ Hoa Việt</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Kiểu dáng</strong></td><td>${escapeHTML(styleText)}</td></tr>
+    <tr><td><strong>Chất liệu</strong></td><td>${escapeHTML(matText)}</td></tr>
+    <tr><td><strong>Màu sắc &amp; In ấn</strong></td><td>${escapeHTML(colorText)}</td></tr>
+    <tr><td><strong>Mặt sau gắn áo</strong></td><td>Ghim băng cài chắc chắn hoặc nam châm hít tiện lợi</td></tr>
+    <tr><td><strong>Thiết kế &amp; Giao hàng</strong></td><td>Hỗ trợ lên mẫu duyệt trước, giao nhanh Hà Nội, TP.HCM &amp; toàn quốc</td></tr>
+  </tbody>
+</table>
 
 <h2>${escapeHTML(productName)} phù hợp với sự kiện nào?</h2>
 <ul>
@@ -839,9 +852,9 @@ const SEOGEOHelper = {
 <h2>Liên hệ đặt hàng tại Cờ Hoa Việt</h2>
 <p><strong>Cờ Hoa Việt – Xưởng sản xuất hoa cài áo đại biểu</strong></p>
 <ul>
-  <li><strong>Cơ sở Hà Nội:</strong> Ms. Thủy – 0975 121 636</li>
-  <li><strong>Cơ sở TP.HCM:</strong> Ms. Ngọc – 0906 111 852</li>
-  <li><strong>Website:</strong> https://hoacaiaodaibieu.vn/</li>
+  <li><strong>Cơ sở Hà Nội:</strong> Ms. Thủy – <a href="tel:0975121636">0975 121 636</a> (16E, 145 Quan Nhân, Thanh Xuân)</li>
+  <li><strong>Cơ sở TP.HCM:</strong> Ms. Ngọc – <a href="tel:0906111852">0906 111 852</a> (33/59 Lâm Thị Hố, Trung Mỹ Tây)</li>
+  <li><strong>Website:</strong> <a href="https://hoacaiaodaibieu.vn/">https://hoacaiaodaibieu.vn/</a></li>
 </ul>`;
     },
 
@@ -984,6 +997,7 @@ ${relatedHtml}
         }
 
         const faqEntities = [];
+        const seenFaqKeys = new Set();
         if (bodyElement) {
             const nodes = Array.from(bodyElement.querySelectorAll('h3, p'));
             for (let i = 0; i < nodes.length - 1; i++) {
@@ -993,6 +1007,9 @@ ${relatedHtml}
                 if (isHeadingQ || isBoldPQ) {
                     const nextEl = nodes[i].nextElementSibling;
                     if (nextEl && nextEl.tagName === 'P' && nextEl.textContent.trim().length >= 10) {
+                        const qKey = qText.toLowerCase().replace(/\s+/g, ' ');
+                        if (seenFaqKeys.has(qKey)) continue;
+                        seenFaqKeys.add(qKey);
                         faqEntities.push({
                             '@type': 'Question',
                             name: qText,
@@ -1008,22 +1025,37 @@ ${relatedHtml}
 
         const graph = [
             {
-                '@type': 'Organization',
+                '@type': ['Organization', 'LocalBusiness'],
                 '@id': `${domain}/#organization`,
                 name: 'Cờ Hoa Việt',
                 url: domain,
+                logo: `${domain}/assets/uploads/icon-512.png`,
+                email: 'hoacaiaodaibieu@gmail.com',
+                taxID: '0107346603',
                 telephone: '+84975121636',
                 address: [
                     { '@type': 'PostalAddress', streetAddress: '16E, 145 Quan Nhân, Thanh Xuân', addressLocality: 'Hà Nội', addressCountry: 'VN' },
                     { '@type': 'PostalAddress', streetAddress: '33/59 Lâm Thị Hố, Trung Mỹ Tây', addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }
+                ],
+                contactPoint: [
+                    { '@type': 'ContactPoint', telephone: '+84975121636', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' },
+                    { '@type': 'ContactPoint', telephone: '+84906111852', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' }
                 ]
             }
         ];
 
+        const breadcrumbItems = [
+            { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${domain}/` }
+        ];
         if (type === 'post') {
+            const catName = (typeof CATEGORY_NAMES !== 'undefined' && CATEGORY_NAMES[record.category]) || 'Sản phẩm';
+            breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: catName, item: `${domain}/?cat=${encodeURIComponent(record.category || 'all')}` });
+            breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: record.title, item: fullUrl });
             graph.push({
                 '@type': 'Product',
                 name: record.title,
+                sku: record.slug || String(record.id || ''),
+                category: catName,
                 description: descText,
                 url: fullUrl,
                 image: images,
@@ -1033,6 +1065,8 @@ ${relatedHtml}
                 color: record.colors || undefined
             });
         } else if (type === 'blog') {
+            breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Blog Kiến Thức', item: `${domain}/blog/` });
+            breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: record.title, item: fullUrl });
             graph.push({
                 '@type': 'BlogPosting',
                 headline: record.title,
@@ -1050,6 +1084,7 @@ ${relatedHtml}
                 publisher: { '@id': `${domain}/#organization` }
             });
         } else {
+            breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: record.title, item: fullUrl });
             graph.push({
                 '@type': 'WebPage',
                 name: record.title,
@@ -1059,6 +1094,10 @@ ${relatedHtml}
                 publisher: { '@id': `${domain}/#organization` }
             });
         }
+        graph.push({
+            '@type': 'BreadcrumbList',
+            itemListElement: breadcrumbItems
+        });
 
         if (faqEntities.length > 0) {
             graph.push({
@@ -1093,6 +1132,111 @@ ${relatedHtml}
             document.head.appendChild(schemaEl);
         }
         schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    },
+
+    injectHomeSeoGeoMetadata(posts = []) {
+        const domain = 'https://hoacaiaodaibieu.vn';
+        const graph = [
+            {
+                '@type': ['Organization', 'LocalBusiness'],
+                '@id': `${domain}/#organization`,
+                name: 'Cờ Hoa Việt',
+                url: domain,
+                logo: `${domain}/assets/uploads/icon-512.png`,
+                email: 'hoacaiaodaibieu@gmail.com',
+                taxID: '0107346603',
+                telephone: '+84975121636',
+                address: [
+                    { '@type': 'PostalAddress', streetAddress: '16E, 145 Quan Nhân, Thanh Xuân', addressLocality: 'Hà Nội', addressCountry: 'VN' },
+                    { '@type': 'PostalAddress', streetAddress: '33/59 Lâm Thị Hố, Trung Mỹ Tây', addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }
+                ],
+                contactPoint: [
+                    { '@type': 'ContactPoint', telephone: '+84975121636', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' },
+                    { '@type': 'ContactPoint', telephone: '+84906111852', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' }
+                ]
+            },
+            {
+                '@type': 'WebSite',
+                '@id': `${domain}/#website`,
+                url: `${domain}/`,
+                name: 'Cờ Hoa Việt – Hoa Cài Áo Đại Biểu & Huy Hiệu Tròn',
+                publisher: { '@id': `${domain}/#organization` }
+            }
+        ];
+        if (Array.isArray(posts) && posts.length) {
+            graph.push({
+                '@type': 'ItemList',
+                name: 'Sản phẩm nổi bật tại xưởng Cờ Hoa Việt',
+                itemListElement: posts.slice(0, 12).map((p, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    url: `${domain}${SEORouter.getPostPrettyPath(p)}`,
+                    name: p.title
+                }))
+            });
+        }
+        let schemaEl = document.getElementById('seoGeoJsonLd');
+        if (!schemaEl) {
+            schemaEl = document.createElement('script');
+            schemaEl.id = 'seoGeoJsonLd';
+            schemaEl.type = 'application/ld+json';
+            document.head.appendChild(schemaEl);
+        }
+        schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    },
+
+    injectBlogIndexSeoGeoMetadata(blogs = []) {
+        const domain = 'https://hoacaiaodaibieu.vn';
+        const graph = [
+            {
+                '@type': ['Organization', 'LocalBusiness'],
+                '@id': `${domain}/#organization`,
+                name: 'Cờ Hoa Việt',
+                url: domain,
+                logo: `${domain}/assets/uploads/icon-512.png`,
+                email: 'hoacaiaodaibieu@gmail.com',
+                taxID: '0107346603',
+                telephone: '+84975121636'
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${domain}/` },
+                    { '@type': 'ListItem', position: 2, name: 'Blog Kiến Thức', item: `${domain}/blog/` }
+                ]
+            },
+            {
+                '@type': 'Blog',
+                name: 'Blog Kiến Thức Hoa Cài Áo Đại Biểu & Sự Kiện | Cờ Hoa Việt',
+                url: `${domain}/blog/`,
+                publisher: { '@id': `${domain}/#organization` },
+                blogPost: (Array.isArray(blogs) ? blogs : []).slice(0, 12).map(b => ({
+                    '@type': 'BlogPosting',
+                    headline: b.title,
+                    url: `${domain}${SEORouter.getBlogPrettyPath(b)}`,
+                    datePublished: b.createdAt || undefined
+                }))
+            }
+        ];
+        let schemaEl = document.getElementById('seoGeoJsonLd');
+        if (!schemaEl) {
+            schemaEl = document.createElement('script');
+            schemaEl.id = 'seoGeoJsonLd';
+            schemaEl.type = 'application/ld+json';
+            document.head.appendChild(schemaEl);
+        }
+        schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    },
+
+    deduplicateContentHtml(html) {
+        try {
+            const box = document.createElement('div');
+            box.innerHTML = String(html || '');
+            arrangeMediaBeforeFaq(box);
+            return box.innerHTML.trim();
+        } catch (e) {
+            return String(html || '');
+        }
     }
 };
 
@@ -1177,7 +1321,6 @@ function applyWatermarkToCanvas(ctx, finalWidth, finalHeight, watermarkMode = 'b
     }
 }
 
-// Lấy màu trung bình của viền ảnh để làm nền hòa hợp với bố cục ảnh
 function sampleEdgeColor(srcCanvas) {
     try {
         const N = 24;
@@ -1216,8 +1359,8 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
         saturate = 100,
         watermarkMode = 'both',
         watermarkOpacity = 0.4,
-        fitMode = 'contain',   // 'contain' = giữ đủ nội dung ảnh + thêm nền | 'cover' = cắt vừa khung
-        bgMode = 'blur'        // 'blur' = nền mờ từ chính ảnh | 'edge' = màu viền ảnh | 'white' = trắng
+        fitMode = 'contain',
+        bgMode = 'blur'
     } = options;
 
     const rot = ((Number(rotation) % 360) + 360) % 360;
@@ -1231,7 +1374,6 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
     else if (aspectRatio === '16:9') targetRatio = 16 / 9;
     else if (aspectRatio === 'original') targetRatio = orientedW / Math.max(1, orientedH);
 
-    // Ảnh nhỏ: không phóng to (tránh vỡ/mờ). Khung xuất = khung nhỏ nhất đúng tỷ lệ vẫn chứa đủ ảnh ở kích thước gốc.
     if (fitMode === 'contain') {
         const minFrameW = Math.max(orientedW, orientedH * targetRatio);
         if (minFrameW < finalWidth) finalWidth = Math.max(200, Math.round(minFrameW));
@@ -1240,7 +1382,6 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
     canvas.width = finalWidth;
     canvas.height = finalHeight;
 
-    // 1. Vẽ ảnh gốc đã xoay/lật lên canvas tạm để crop & zoom mượt không bị méo
     const orientCanvas = document.createElement('canvas');
     orientCanvas.width = orientedW;
     orientCanvas.height = orientedH;
@@ -1252,7 +1393,6 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
     oCtx.drawImage(img, -img.width / 2, -img.height / 2);
     oCtx.restore();
 
-    // 2. Tính vùng crop theo tỷ lệ + mức zoom + độ lệch panX/panY
     const imgRatio = orientedW / Math.max(1, orientedH);
     let baseCropW = orientedW;
     let baseCropH = orientedH;
@@ -1288,7 +1428,6 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
         ctx.drawImage(orientCanvas, srcX, srcY, cropW, cropH, 0, 0, finalWidth, finalHeight);
         ctx.restore();
     } else {
-        // GIỮ ĐỦ NỘI DUNG: vẽ toàn bộ ảnh vừa khung (không phóng to quá kích thước gốc), phần thiếu được lấp nền
         const safeZoomC = Math.min(3, Math.max(1, parseFloat(zoom) || 1));
         const fitScale = Math.min(1, finalWidth / orientedW, finalHeight / orientedH);
         const drawW = orientedW * fitScale * safeZoomC;
@@ -1302,7 +1441,6 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
         if (hasGap) {
             let bgDone = false;
             if (bgMode === 'blur' && 'filter' in ctx) {
-                // Nền mờ: phóng ảnh phủ kín khung, làm mờ, phủ nhẹ màu trắng để ảnh chính nổi bật
                 const coverScale = Math.max(finalWidth / orientedW, finalHeight / orientedH) * 1.15;
                 const bw = orientedW * coverScale, bh = orientedH * coverScale;
                 ctx.save();
@@ -1325,7 +1463,6 @@ function renderEditedImageCanvas(img, canvas, options = {}) {
         ctx.restore();
     }
 
-    // 3. Đóng dấu watermark đồng bộ
     applyWatermarkToCanvas(ctx, finalWidth, finalHeight, watermarkMode, watermarkOpacity);
 
     return { width: finalWidth, height: finalHeight };
@@ -1403,7 +1540,6 @@ function optimizeAndUploadImage(file, targetWidth = 800, quality = 0.82, waterma
                     webpDataUrl = canvas.toDataURL('image/jpeg', safeQuality);
                 }
 
-                // LƯU ẢNH VÀO THƯ MỤC "assets/uploads/" QUA UPLOAD FOLDER MANAGER
                 const folderSaveResult = await UploadFolderManager.saveToUploadsFolder(seoFilename, webpDataUrl);
 
                 resolve({
@@ -1432,7 +1568,6 @@ function optimizeAndUploadImage(file, targetWidth = 800, quality = 0.82, waterma
 // ============================================================================
 // 2. QUẢN LÝ BÀI VIẾT SẢN PHẨM (LƯU ĐỒNG BỘ VÀO KHO 500MB INDEXED-DB)
 // ============================================================================
-// Tên người đăng hiển thị công khai: ưu tiên họ tên thật của tài khoản, tên chung chung -> dùng tên thương hiệu
 function getPublicAuthorName() {
     const brand = (typeof SEOGEOHelper !== 'undefined' && SEOGEOHelper.brandInfo.name) || 'Cờ Hoa Việt';
     const raw = String((currentUser && currentUser.fullName) || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
@@ -1440,10 +1575,6 @@ function getPublicAuthorName() {
     return raw;
 }
 
-// ============================================================================
-// LỊCH ĐĂNG BÀI: trạng thái 'published' (đăng ngay) | 'draft' (nháp) | 'scheduled' (hẹn giờ, trường publishAt dạng ISO/UTC)
-// Bài hẹn giờ chỉ công khai khi đã đến giờ; trước đó chỉ nằm trong assets/unpublished.json, KHÔNG có trong assets/data.json
-// ============================================================================
 const ContentStatus = {
     isLive(item, now = Date.now()) {
         if (!item) return false;
@@ -1458,7 +1589,6 @@ const ContentStatus = {
     isScheduledFuture(item, now = Date.now()) {
         return !!item && item.status === 'scheduled' && !this.isLive(item, now);
     },
-    // Giờ nhập trong ô datetime-local luôn hiểu theo giờ Việt Nam (GMT+7), không phụ thuộc múi giờ máy đang dùng
     vnInputToIso(raw) {
         if (!raw) return '';
         const d = new Date(raw.length === 16 ? raw + ':00+07:00' : raw + '+07:00');
@@ -1473,13 +1603,11 @@ const ContentStatus = {
         if (!iso || isNaN(d)) return '';
         return d.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).replace(',', '');
     },
-    // Bản sao đã "đăng": status published, giờ đăng = giờ hẹn
     asPublished(item) {
         const out = Object.assign({}, item, { status: 'published', createdAt: new Date(item.publishAt).toISOString() });
         delete out.publishAt;
         return out;
     },
-    // Chuyển các bài hẹn giờ đã đến hạn thành đã đăng (trong dữ liệu của trình duyệt này). Trả về số bài đã chuyển.
     async flipDue(now = Date.now()) {
         await HighCapacityDB.ready();
         let total = 0;
@@ -1493,7 +1621,6 @@ const ContentStatus = {
         }
         return total;
     },
-    // Tag chỉ gắn với bài CHƯA đăng (tag tự sinh từ tiêu đề bài hẹn giờ/nháp): không được lộ ra web công khai
     hiddenOnlyTags(lists) {
         const usedLive = new Set(), usedHidden = new Set();
         ['posts', 'blogs', 'pages'].forEach(k => (lists[k] || []).forEach(it => {
@@ -1502,7 +1629,6 @@ const ContentStatus = {
         }));
         return new Set([...usedHidden].filter(t => !usedLive.has(t)));
     },
-    // Danh sách bài đang hẹn giờ (chưa đến hạn), gần nhất trước
     upcoming() {
         const rows = [];
         [['post', PostManager.getAll()], ['blog', BlogManager.getAll()], ['page', PageManager.getAll()]].forEach(([type, list]) =>
@@ -1511,7 +1637,6 @@ const ContentStatus = {
     }
 };
 
-// Liên kết nhảy thẳng vào trang admin (admin.html tự mở đúng tab / đúng bài sau khi đăng nhập)
 const AdminLinks = {
     editBlog(blog) { return 'admin.html?editBlog=' + encodeURIComponent(blog && blog.id != null ? blog.id : ''); },
     newBlog() { return 'admin.html?newBlog=1'; },
@@ -1524,7 +1649,6 @@ const PostManager = {
         return Array.isArray(list) ? list : [];
     },
 
-    // Danh sách dùng cho trang công khai: khách chỉ thấy bài đã đăng; admin đang đăng nhập thấy cả nháp/hẹn giờ để xem trước
     getVisible: () => AuthSecurity.isAuthenticated() ? PostManager.getAll() : PostManager.getAll().filter(p => ContentStatus.isLive(p)),
 
     savePost: async (postData) => {
@@ -1580,7 +1704,7 @@ const PostManager = {
 };
 
 // ============================================================================
-// 2.1 QUẢN LÝ BÀI VIẾT BLOG SEO + GEO (HƯỚNG DẪN, KIẾN THỨC, HỎI ĐÁP AI SEARCH)
+// 2.1 QUẢN LÝ BÀI VIẾT BLOG SEO + GEO
 // ============================================================================
 const BlogManager = {
     getAll: () => {
@@ -1649,7 +1773,7 @@ const BlogManager = {
 };
 
 // ============================================================================
-// 3. QUẢN LÝ SỬA & XÓA ẢNH TOÀN HỆ THỐNG (MEDIA MANAGER - HỖ TRỢ SEO & GEO)
+// 3. QUẢN LÝ SỬA & XÓA ẢNH TOÀN HỆ THỐNG (MEDIA MANAGER)
 // ============================================================================
 const MediaManager = {
     _getStoreConfig(sourceType) {
@@ -1957,7 +2081,7 @@ const MediaManager = {
         if (pIdx === -1) return false;
 
         if (type === 'thumbnail') {
-            list[pIdx].thumb = 'https://via.placeholder.com/800x600/b71c1c/ffffff.webp?text=Co+Hoa+Viet+800x600';
+            list[pIdx].thumb = 'assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp';
             list[pIdx].thumbCaption = '';
         } else {
             const parser = new DOMParser();
@@ -2041,7 +2165,6 @@ const PageManager = {
 const TagManager = {
     getAll: () => HighCapacityDB.getItem('cms_tags') || [],
 
-    // Danh sách tag dùng cho trang công khai: khách không thấy tag chỉ gắn với bài nháp/hẹn giờ
     getVisible: () => {
         const all = HighCapacityDB.getItem('cms_tags') || [];
         if (AuthSecurity.isAuthenticated()) return all;
@@ -2158,16 +2281,16 @@ const Analytics = {
 };
 
 // ============================================================================
-// 6. KHỞI TẠO DỮ LIỆU MẪU AN TOÀN (ĐỢI INDEXED-DB ĐỌC XONG MỚI KIỂM TRA)
+// 6. KHỞI TẠO DỮ LIỆU MẪU AN TOÀN
 // ============================================================================
 async function ensureDefaultCMSData() {
     await HighCapacityDB.ready();
     const hasLocalData = PostManager.getAll().length > 0 && PageManager.getAll().length > 0;
     let syncedOk = localStorage.getItem('cms_data_synced') === '1' || localStorage.getItem('cms_local_modified') === 'true';
     if (hasLocalData && syncedOk) {
-        syncStaticDataFromGitHub(false); // Chạy ngầm, không chặn hiển thị
+        syncStaticDataFromGitHub(false);
     } else {
-        syncedOk = (await syncStaticDataFromGitHub(false)) === true || syncedOk; // Đợi ở lần đầu khách vào web
+        syncedOk = (await syncStaticDataFromGitHub(false)) === true || syncedOk;
     }
 
     if (TagManager.getAll().length === 0) {
@@ -2189,11 +2312,11 @@ async function ensureDefaultCMSData() {
                 material: 'Ruy băng lụa ép nhiệt cao cấp, mặt huy hiệu nhựa/kim loại phủ màng bóng',
                 styleSpec: 'Màu sắc đa dạng, kiểu hoa tròn 8 cánh hoặc cánh nhọn, gắn ghim băng hoặc nam châm',
                 metaDesc: 'Chuyên sản xuất hoa cài áo đại biểu ruy băng cao cấp kết hợp mặt huy hiệu tròn in sắc nét, ghim cài chắc chắn cho các kỳ Đại hội, lễ kỷ niệm.',
-                thumb: 'https://via.placeholder.com/800x600/b71c1c/ffffff.webp?text=Hoa+Cai+Ao+Dai+Bieu+008',
-                thumbSeoName: 'hoa-cai-ao-dai-bieu-008-hoacaiaodaibieu-1.webp',
-                thumbUploadPath: 'assets/uploads/hoa-cai-ao-dai-bieu-008-hoacaiaodaibieu-1.webp',
+                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp',
+                thumbSeoName: 'hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp',
+                thumbUploadPath: 'assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp',
                 thumbAlt: 'Hoa Cài Áo Đại Biểu Đỏ Đô Kết Hợp Huy Hiệu Tròn In Logo Đại Hội - Cờ Hoa Việt',
-                content: '<p>Sản phẩm <strong>Hoa cài áo đại biểu</strong> được xếp ly tỉ mỉ từ ruy băng lụa cao cấp, phần đuôi cắt nhiệt sắc sảo chống tưa sợi. Ở chính giữa gắn mặt <strong>huy hiệu tròn</strong> in nội dung sự kiện hoặc logo doanh nghiệp.</p><img src="https://via.placeholder.com/800x600/991b1b/ffffff.webp?text=Chi+Tiet+Hoa+Cai+Ao+008" alt="Chi tiết hoa cài áo đại biểu" title="Chi tiết hoa cài áo đại biểu" data-seo-filename="chi-tiet-hoa-cai-ao-dai-bieu-hoacaiaodaibieu-1.webp" data-upload-path="assets/uploads/chi-tiet-hoa-cai-ao-dai-bieu-hoacaiaodaibieu-1.webp" class="zoomable">',
+                content: '<p>Sản phẩm <strong>Hoa cài áo đại biểu</strong> được xếp ly tỉ mỉ từ ruy băng lụa cao cấp, phần đuôi cắt nhiệt sắc sảo chống tưa sợi. Ở chính giữa gắn mặt <strong>huy hiệu tròn</strong> in nội dung sự kiện hoặc logo doanh nghiệp.</p><img src="assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp" alt="Chi tiết hoa cài áo đại biểu" title="Chi tiết hoa cài áo đại biểu" data-seo-filename="hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp" data-upload-path="assets/uploads/hoa-cai-ao-dai-bieu-no-8-canh-cohoaviet-010.webp" class="zoomable">',
                 tags: ['hoa-cai-ao-dai-bieu', 'huy-hieu-tron-in-logo'],
                 views: 342,
                 createdAt: new Date().toISOString()
@@ -2208,9 +2331,9 @@ async function ensureDefaultCMSData() {
                 material: 'Da, Hợp kim nhôm, Nhựa Mica trong suốt',
                 styleSpec: 'Màu sắc đa dạng',
                 metaDesc: 'Cung cấp bảng tên, thẻ tên nhân viên',
-                thumb: 'https://via.placeholder.com/800x600/0088cc/ffffff.webp?text=Bao+Dung+The+Nhom+Va+Da',
-                thumbSeoName: 'bang-ten-the-ten-nhan-vienhoacaiaodaibieu-1.webp',
-                thumbUploadPath: 'assets/uploads/bang-ten-the-ten-nhan-vienhoacaiaodaibieu-1.webp',
+                thumb: 'assets/uploads/bang-ten-the-ten-nhan-vien-cohoaviet-011.webp',
+                thumbSeoName: 'bang-ten-the-ten-nhan-vien-cohoaviet-011.webp',
+                thumbUploadPath: 'assets/uploads/bang-ten-the-ten-nhan-vien-cohoaviet-011.webp',
                 thumbAlt: 'Bảng tên- Thẻ Tên - Cờ Hoa Việt',
                 content: '<p><strong>Bảng tên chất liệu đồng, hợp kim nhôm</strong> độ bền cao, bảo vệ thẻ nhân viên và thẻ đại biểu sự kiện không bị cong gãy hay phai màu.</p>',
                 tags: ['the-bang-ten', 'huy-hieu-tron-in-logo'],
@@ -2227,9 +2350,9 @@ async function ensureDefaultCMSData() {
                 material: 'Nhựa nguyên sinh ABS cứng cáp hoặc Phôi kim loại/đồng phủ màng MyLar bóng',
                 styleSpec: 'Hình tròn đường kính 3.2cm, 4.4cm, 5.8cm; mặt sau gắn kim băng cài hoặc nam châm',
                 metaDesc: 'Xưởng in huy hiệu tròn cài áo nhựa, huy hiệu kim loại phủ màng bóng sắc nét, giá gốc tận xưởng cho công ty, trường học.',
-                thumb: 'https://via.placeholder.com/800x600/1e293b/ffffff.webp?text=Huy+Hieu+Tron+In+Logo',
-                thumbSeoName: 'huy-hieu-tron-cai-ao-in-logo-hoacaiaodaibieu-1.webp',
-                thumbUploadPath: 'assets/uploads/huy-hieu-tron-cai-ao-in-logo-hoacaiaodaibieu-1.webp',
+                thumb: 'assets/uploads/huy-hieu-tron-in-logo-cohoaviet-015.webp',
+                thumbSeoName: 'huy-hieu-tron-in-logo-cohoaviet-015.webp',
+                thumbUploadPath: 'assets/uploads/huy-hieu-tron-in-logo-cohoaviet-015.webp',
                 thumbAlt: 'Huy Hiệu Tròn Cài Áo In Logo Sự Kiện - Cờ Hoa Việt',
                 content: '<p><strong>Huy hiệu tròn cài áo</strong> là giải pháp nhận diện thương hiệu tiết kiệm và hiệu quả cao cho các chiến dịch truyền thông, lễ kỷ niệm, ra mắt sản phẩm.</p>',
                 tags: ['huy-hieu-tron-in-logo'],
@@ -2246,9 +2369,9 @@ async function ensureDefaultCMSData() {
                 material: 'Ruy băng lụa satin 2 lớp cắt nhiệt chống tưa sợi, ghim cài hợp kim',
                 styleSpec: 'Kiểu hoa xếp tầng kết hợp đuôi ruy băng vát nhọn hoặc in chữ nhũ vàng',
                 metaDesc: 'Thiết kế hoa cài áo sự kiện phối ruy băng 2 tầng tinh tế, đồng bộ màu sắc thương hiệu doanh nghiệp.',
-                thumb: 'https://via.placeholder.com/800x600/0284c7/ffffff.webp?text=No+Cai+Ao+Su+Kien+2+Tang',
-                thumbSeoName: 'no-cai-ao-su-kien-ruy-bang-2-tang-hoacaiaodaibieu-1.webp',
-                thumbUploadPath: 'assets/uploads/no-cai-ao-su-kien-ruy-bang-2-tang-hoacaiaodaibieu-1.webp',
+                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp',
+                thumbSeoName: 'hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp',
+                thumbUploadPath: 'assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp',
                 thumbAlt: 'Hoa Cài Áo Sự Kiện Phối Ruy Băng 2 Tầng - Cờ Hoa Việt',
                 content: '<p>Mẫu <strong>hoa cài áo sự kiện</strong> phối 2 lớp ruy băng trung tâm nổi bật, liên kết keo chuyên dụng bền chắc và ghim băng an toàn không làm xước vải vest đại biểu.</p>',
                 tags: ['no-cai-ao-su-kien', 'hoa-cai-ao-dai-bieu'],
@@ -2267,7 +2390,7 @@ async function ensureDefaultCMSData() {
                 slug: 'hoa-cai-ao-dai-bieu',
                 promoBadge: '⭐ XƯỞNG SẢN XUẤT TRỰC TIẾP - CHIẾT KHẤU CAO CHO ĐẠI HỘI & SỰ KIỆN',
                 metaDesc: 'Báo giá gốc tận xưởng hoa cài áo đại biểu nơ 8 cánh, hoa sự kiện, huy hiệu tròn in logo, bảng tên nhân viên & thẻ tên. Thiết kế miễn phí, giao nhanh HN & HCM.',
-                thumb: 'https://via.placeholder.com/800x600/b71c1c/ffffff.webp?text=Bang+Bao+Gia+Xuong+Co+Hoa+Viet',
+                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet-1.webp',
                 views: 156,
                 content: `
                     <h2>1. Báo Giá Hoa Cài Áo Đại Biểu & Hoa Sự Kiện Sản Xuất Tại Xưởng</h2>
@@ -2291,7 +2414,7 @@ async function ensureDefaultCMSData() {
                             <tr>
                                 <td><strong>Huy Hiệu Tròn In Logo</strong></td>
                                 <td>Kích thước 4.4cm / 5.0cm / 5.8cm (Ghim băng / Nam châm)</td>
-                                <td>In lấy nhanh trong ngày</td>
+                                <td>Hỗ trợ đơn hàng gấp</td>
                                 <td>Giá sỉ tận gốc cho sự kiện</td>
                             </tr>
                             <tr>
@@ -2454,18 +2577,16 @@ async function syncStaticDataFromGitHub(shouldReload = false) {
         await HighCapacityDB.ready();
         if (localStorage.getItem('cms_local_modified') === 'true') return false;
         try {
-            // Dùng cache: 'no-cache' để tận dụng ETag/304 của GitHub Pages (tải siêu nhanh nếu file không đổi)
             const res = await fetch('assets/data.json', { cache: 'no-cache' });
             if (!res.ok) return false;
             const data = await res.json();
-            localStorage.setItem('cms_data_synced', '1');   // đã có dữ liệu thật từ máy chủ -> không bao giờ nạp bài mẫu nữa
+            localStorage.setItem('cms_data_synced', '1');
             const localVersion = localStorage.getItem('cms_sync_date');
             if (data.exportDate && data.exportDate !== localVersion) {
                 if (data.posts) await HighCapacityDB.setItem('cms_posts', data.posts);
                 if (data.tags) await HighCapacityDB.setItem('cms_tags', data.tags);
                 if (data.pages) await HighCapacityDB.setItem('cms_pages', data.pages);
                 if (data.blogs) await HighCapacityDB.setItem('cms_blogs', data.blogs);
-                // Tài khoản & mật khẩu KHÔNG còn được đọc từ data.json công khai (chống lộ hash)
                 localStorage.setItem('cms_sync_date', data.exportDate);
                 if (shouldReload) location.reload();
             }
@@ -2475,11 +2596,10 @@ async function syncStaticDataFromGitHub(shouldReload = false) {
     return _syncPromise;
 }
 
-// Chỉ dùng trong trang admin: nạp thêm bài nháp / hẹn giờ từ assets/unpublished.json (để sửa tiếp trên máy khác)
 async function mergeUnpublishedContent() {
     await HighCapacityDB.ready();
-    await syncStaticDataFromGitHub(false);                       // đợi đồng bộ data.json xong để không bị ghi đè
-    if (localStorage.getItem('cms_local_modified') === 'true') return 0;   // máy này đã có chỉnh sửa riêng -> dữ liệu máy này là bản chuẩn
+    await syncStaticDataFromGitHub(false);
+    if (localStorage.getItem('cms_local_modified') === 'true') return 0;
     try {
         const res = await fetch('assets/unpublished.json', { cache: 'no-cache' });
         if (!res.ok) return 0;
@@ -2502,7 +2622,7 @@ async function mergeUnpublishedContent() {
 // 7. QUẢN LÝ TÀI KHOẢN & KIỂM TRA QUYỀN HIỂN THỊ LƯỢT XEM
 // ============================================================================
 const AuthSecurity = {
-    PBKDF2_ITER: 600000,                 // OWASP 2023: PBKDF2-HMAC-SHA256 >= 600.000 vòng
+    PBKDF2_ITER: 600000,
     MIN_PASSWORD_LEN: 10,
     WEAK_PASSWORDS: ['cohoaviet@2026', 'dangbai@2026', 'password', 'password1', '1234567890', '12345678910', 'qwertyuiop', 'admin12345', 'matkhau123'],
 
@@ -2512,7 +2632,6 @@ const AuthSecurity = {
             if (!stored) return [];
             const users = JSON.parse(stored);
             if (!Array.isArray(users)) return [];
-            // Dọn mật khẩu thô (rawFallback) của phiên bản cũ nếu còn
             let dirty = false;
             users.forEach(u => { if ('rawFallback' in u) { delete u.rawFallback; dirty = true; } });
             if (dirty) localStorage.setItem('cms_users', JSON.stringify(users));
@@ -2524,8 +2643,7 @@ const AuthSecurity = {
         localStorage.setItem('cms_users', JSON.stringify(users));
     },
 
-    // ---------- Mã hóa mật khẩu ----------
-    async sha256(str) {                  // chỉ còn dùng để đọc hash cũ khi nâng cấp
+    async sha256(str) {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     },
@@ -2545,7 +2663,6 @@ const AuthSecurity = {
         return this._hex(bits);
     },
 
-    // Định dạng lưu: pbkdf2$<số vòng>$<salt ngẫu nhiên 16 byte>$<hash>
     async hashPassword(password) {
         const salt = this._hex(crypto.getRandomValues(new Uint8Array(16)));
         const hash = await this._pbkdf2(password, salt, this.PBKDF2_ITER);
@@ -2561,7 +2678,7 @@ const AuthSecurity = {
             const calc = await this._pbkdf2(password, salt, iter);
             return { ok: this._safeEqual(calc, hash), needsRehash: iter < this.PBKDF2_ITER };
         }
-        if (/^[0-9a-f]{64}$/.test(stored)) {   // SHA-256 cũ (không salt) -> hợp lệ 1 lần rồi nâng cấp
+        if (/^[0-9a-f]{64}$/.test(stored)) {
             const calc = await this.sha256(password);
             return { ok: this._safeEqual(calc, stored), needsRehash: true };
         }
@@ -2578,7 +2695,6 @@ const AuthSecurity = {
         return '';
     },
 
-    // Trình duyệt mới: chỉ cho tạo tài khoản khi có token GitHub có quyền ghi vào đúng repo website
     SETUP_REPO: 'cohoaviet/hoacaiaodaibieu',
     async verifySetupToken(token) {
         const t = String(token || '').trim();
@@ -2700,7 +2816,6 @@ const AuthSecurity = {
         return true;
     },
 
-    // Khóa lũy tiến chống dò mật khẩu: 5 lần sai -> 15 phút, rồi 1 giờ, 6 giờ, 24 giờ
     checkLockout() {
         const lockUntil = parseInt(localStorage.getItem('auth_lock_until') || '0', 10);
         if (Date.now() < lockUntil) {
@@ -2754,7 +2869,6 @@ const AuthSecurity = {
             return { success: false, message: `Tài khoản "${userKey}" hiện đang bị Admin khóa tạm thời!` };
         }
 
-        // Thiết lập lần đầu: chưa có tài khoản nào, hoặc tài khoản chưa có mật khẩu -> người dùng tự đặt
         if (userKey && (users.length === 0 || (acc && !acc.passHash))) {
             const weak = this.validatePasswordStrength(pw, userKey);
             if (weak) return { success: false, message: 'Thiết lập mật khẩu lần đầu: ' + weak };
@@ -2773,12 +2887,11 @@ const AuthSecurity = {
             return { success: true, role: created.role, firstSetup: true };
         }
 
-        // Luôn tính hash dù tài khoản không tồn tại để không lộ tài khoản nào có thật qua thời gian phản hồi
         const stored = acc ? acc.passHash : 'pbkdf2$' + this.PBKDF2_ITER + '$00000000000000000000000000000000$' + '0'.repeat(64);
         const v = await this.verifyPassword(pw, stored);
 
         if (acc && v.ok) {
-            if (v.needsRehash) {                // nâng cấp SHA-256 cũ / số vòng thấp lên PBKDF2 + salt mới
+            if (v.needsRehash) {
                 acc.passHash = await this.hashPassword(pw);
                 acc.updatedAt = new Date().toLocaleString('vi-VN');
                 this.saveUsers(users);
@@ -2789,7 +2902,6 @@ const AuthSecurity = {
         return this._registerFailure();
     },
 
-    // Phiên hợp lệ chỉ khi tài khoản vẫn tồn tại, không bị khóa và đúng quyền (chống sửa tay localStorage)
     isAuthenticated() {
         const raw = localStorage.getItem('cms_auth_session');
         if (!raw) return false;
@@ -2846,13 +2958,11 @@ const AdShield = {
     },
 
     enforceDoSProtection() {
-        // MIỄN TRỪ: phiên Admin/Editor đã đăng nhập hợp lệ (ở mọi trang) -> gỡ cấm và không đếm
         if (AuthSecurity.isAuthenticated()) {
             localStorage.removeItem('dos_ban_until');
             localStorage.removeItem('dos_req_burst');
             return false;
         }
-        // Trang đăng nhập quản trị đã có khóa chống dò mật khẩu riêng, không để bị cấm khi chưa kịp đăng nhập
         if (/(^|\/)(admin|ads-tracker)\.html$/.test(window.location.pathname)) return false;
 
         const now = Date.now();
@@ -2875,7 +2985,7 @@ const AdShield = {
 
         let clickBurst = [];
         window.addEventListener('click', () => {
-            if (AuthSecurity.isAuthenticated()) return;      // Admin vừa đăng nhập trong lúc đang mở trang
+            if (AuthSecurity.isAuthenticated()) return;
             const tNow = Date.now();
             clickBurst = clickBurst.filter(t => (tNow - t) < 10000);
             clickBurst.push(tNow);
@@ -2888,7 +2998,7 @@ const AdShield = {
     },
 
     triggerDoSBan(reason) {
-        if (AuthSecurity.isAuthenticated()) return;          // không bao giờ cấm phiên đăng nhập admin
+        if (AuthSecurity.isAuthenticated()) return;
         const banUntil = Date.now() + this.dosConfig.banDurationMs;
         localStorage.setItem('dos_ban_until', banUntil);
 
@@ -3044,14 +3154,13 @@ const AdShield = {
 };
 
 // ============================================================================
-// 9. CẢM BIẾN ĐO THỜI GIAN TƯƠNG TÁC, THU THẬP SĐT KHÁCH TRUY CẬP & TỐI ƯU ADS
+// 9. CẢM BIẾN ĐO THỜI GIAN TƯƠNG TÁC & TỐI ƯU ADS (KHÔNG THU/LƯU SĐT KHÁCH)
 // ============================================================================
 const GoogleAdsOptimizer = {
     currentSessionId: null,
     activeSeconds: 0,
     maxScrollPercent: 15,
     interactionClicks: 0,
-    visitorPhone: '',
 
     getSessions() {
         try {
@@ -3067,107 +3176,25 @@ const GoogleAdsOptimizer = {
         } catch (e) { }
     },
 
-    extractValidVNPhone(rawStr) {
-        if (!rawStr) return null;
-        const cleaned = rawStr.replace(/[\s\.\-\(\)]/g, '');
-        const match = cleaned.match(/(?:\+84|84|0)(3|5|7|8|9)\d{8}\b/);
-        if (match) {
-            let phone = match[0];
-            if (phone.startsWith('+84')) phone = '0' + phone.slice(3);
-            else if (phone.startsWith('84')) phone = '0' + phone.slice(2);
-            return phone;
-        }
+    extractValidVNPhone() {
         return null;
     },
 
-    injectSmartPhoneCaptureUI() {
-        const zaloBody = document.querySelector('#zaloPopup .zalo-body');
-        if (zaloBody && !document.getElementById('smartVisitorPhoneInput')) {
-            const savedPhone = localStorage.getItem('visitor_known_phone') || '';
-            const captureBox = document.createElement('div');
-            captureBox.style.cssText = 'margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;';
-            captureBox.innerHTML = `
-                <label style="display:block; font-size:0.8rem; font-weight:700; color:#0f172a; margin-bottom:4px;">
-                    📱 Để lại SĐT Zalo để Ms.Thuỷ gửi báo giá sỉ ngay:
-                </label>
-                <div style="display:flex; gap:6px;">
-                    <input type="tel" id="smartVisitorPhoneInput" value="${savedPhone}" placeholder="Nhập SĐT của bạn (VD: 098...)" 
-                           style="flex:1; padding:8px 10px; border:1px solid #2c6aa0; border-radius:6px; font-size:14px;">
-                    <button type="button" id="smartVisitorPhoneBtn" 
-                            style="background:#16a34a; color:#fff; border:none; padding:8px 12px; border-radius:6px; font-weight:700; cursor:pointer; white-space:nowrap;">
-                        Gửi SĐT
-                    </button>
-                </div>
-                <div id="smartPhoneSavedMsg" style="font-size:0.78rem; color:#15803d; font-weight:700; margin-top:4px; display:none;">
-                    ✅ Đã ghi nhận SĐT! Xưởng sẽ nhắn Zalo báo giá ngay.
-                </div>
-            `;
-            zaloBody.appendChild(captureBox);
-
-            const inputEl = document.getElementById('smartVisitorPhoneInput');
-            const btnEl = document.getElementById('smartVisitorPhoneBtn');
-            const msgEl = document.getElementById('smartPhoneSavedMsg');
-
-            const handleCapture = () => {
-                const validPhone = this.extractValidVNPhone(inputEl.value);
-                if (validPhone) {
-                    this.recordVisitorPhone(validPhone, 'zalo');
-                    msgEl.style.display = 'block';
-                    if (typeof AdsConversionTracker !== 'undefined') {
-                        AdsConversionTracker.fireConversion('zalo');
-                    }
-                } else {
-                    alert('Vui lòng nhập số điện thoại di động hợp lệ (10 số)!');
-                }
-            };
-
-            btnEl.addEventListener('click', handleCapture);
-            inputEl.addEventListener('input', () => {
-                const validPhone = this.extractValidVNPhone(inputEl.value);
-                if (validPhone) this.recordVisitorPhone(validPhone);
-            });
-        }
-
-        document.addEventListener('input', (e) => {
-            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-                const foundPhone = this.extractValidVNPhone(e.target.value);
-                if (foundPhone) {
-                    this.recordVisitorPhone(foundPhone);
-                }
-            }
-        }, { passive: true });
+    recordVisitorPhone() {
+        return false;
     },
 
-    recordVisitorPhone(phone, convType = null) {
-        if (!phone) return;
-        this.visitorPhone = phone;
-        localStorage.setItem('visitor_known_phone', phone);
-        this.syncCurrentSession(convType);
-    },
-
-    updateSessionPhoneById(sessionId, phoneStr) {
-        let sessions = this.getSessions();
-        const idx = sessions.findIndex(s => s.sessionId === sessionId);
-        if (idx !== -1) {
-            sessions[idx].visitorPhone = phoneStr;
-            if (phoneStr) sessions[idx].converted = true;
-            this.saveSessions(sessions);
-        }
+    updateSessionPhoneById() {
+        return false;
     },
 
     async startEngagementSensor() {
         const path = window.location.pathname;
         if (path.includes('admin.html') || path.includes('ads-tracker.html')) return;
 
-        this.injectSmartPhoneCaptureUI();
-
         const params = new URLSearchParams(window.location.search);
         const isAds = params.has('gclid') || params.get('utm_source') === 'google' || params.has('gad_source');
         const kw = params.get('utm_term') || params.get('keyword') || params.get('utm_campaign') || (isAds ? 'Chiến dịch Tìm kiếm (gclid)' : 'Tìm kiếm tự nhiên SEO');
-
-        const urlPhone = this.extractValidVNPhone(params.get('phone') || params.get('sdt') || params.get('tel') || '');
-        const knownPhone = urlPhone || localStorage.getItem('visitor_known_phone') || '';
-        if (knownPhone) this.visitorPhone = knownPhone;
 
         const ipInfo = await AdShield.fetchVisitorIP();
         const fp = AdShield.getDeviceFingerprint();
@@ -3179,7 +3206,7 @@ const GoogleAdsOptimizer = {
         const newSession = {
             sessionId: this.currentSessionId,
             startTimeFormatted: new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN'),
-            visitorPhone: this.visitorPhone,
+            visitorPhone: '',
             ip: ipInfo.ip.split(' ')[0],
             fingerprint: fp,
             device: isMobile ? '📱 Mobile' : '💻 PC/Laptop',
@@ -3191,8 +3218,8 @@ const GoogleAdsOptimizer = {
             activeSeconds: 1,
             maxScroll: 15,
             clicks: 0,
-            converted: Boolean(this.visitorPhone),
-            conversionType: this.visitorPhone ? 'Để lại SĐT' : ''
+            converted: false,
+            conversionType: ''
         };
 
         let sessions = this.getSessions();
@@ -3238,9 +3265,7 @@ const GoogleAdsOptimizer = {
             sessions[idx].maxScroll = this.maxScrollPercent;
             sessions[idx].clicks = this.interactionClicks;
             sessions[idx].pageTitle = document.title.replace(' | Cờ Hoa Việt', '');
-            if (this.visitorPhone) {
-                sessions[idx].visitorPhone = this.visitorPhone;
-            }
+            sessions[idx].visitorPhone = '';
             if (conversionType) {
                 sessions[idx].converted = true;
                 sessions[idx].conversionType = conversionType;
@@ -3256,13 +3281,6 @@ const GoogleAdsOptimizer = {
             'thẻ tên nhân viên bằng đồng',
             'hoa cài áo sự kiện đại hội'
         ];
-        const samplePhones = [
-            '0983456789',
-            '0912345678',
-            '0978112233',
-            '0904556677',
-            ''
-        ];
         const samplePages = [
             { path: '/hoa-cai-ao-dai-bieu/?gclid=Cj0KCQ_0', title: 'Hoa Cài Áo Đại Biểu & Huy Hiệu Tròn - Bảng Giá Xưởng' },
             { path: '/sanpham/hoa-cai-ao-dai-bieu-008/?gclid=Cj0KCQ_1', title: 'Hoa Cài Áo Đại Biểu Đỏ Đô Kết Hợp Huy Hiệu Tròn' },
@@ -3273,14 +3291,13 @@ const GoogleAdsOptimizer = {
         const isBounce = Math.random() < 0.2;
         const secs = isBounce ? Math.floor(Math.random() * 3 + 1) : Math.floor(Math.random() * 75 + 22);
         const scroll = isBounce ? 15 : Math.floor(Math.random() * 65 + 35);
-        const pickedPhone = isBounce ? '' : samplePhones[Math.floor(Math.random() * samplePhones.length)];
-        const isConv = Boolean(pickedPhone) || (!isBounce && Math.random() < 0.45);
+        const isConv = !isBounce && Math.random() < 0.45;
 
         let sessions = this.getSessions();
         sessions.unshift({
             sessionId: 'sess_sim_' + Date.now() + '_' + Math.floor(Math.random() * 100),
             startTimeFormatted: new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN'),
-            visitorPhone: pickedPhone,
+            visitorPhone: '',
             ip: '14.162.' + Math.floor(Math.random() * 220 + 10) + '.' + Math.floor(Math.random() * 250 + 1),
             fingerprint: 'FP-ADS' + Math.floor(Math.random() * 9000 + 1000),
             device: Math.random() < 0.75 ? '📱 Mobile' : '💻 PC/Laptop',
@@ -3293,7 +3310,7 @@ const GoogleAdsOptimizer = {
             maxScroll: scroll,
             clicks: isBounce ? 0 : Math.floor(Math.random() * 5 + 1),
             converted: isConv,
-            conversionType: pickedPhone ? 'Để lại SĐT Zalo' : (isConv ? 'call' : '')
+            conversionType: isConv ? 'call' : ''
         });
         this.saveSessions(sessions);
     },
@@ -3327,9 +3344,6 @@ const GoogleAdsOptimizer = {
         const avgScrollDepth = sessions.length > 0
             ? Math.round(sessions.reduce((acc, s) => acc + (s.maxScroll || 0), 0) / sessions.length)
             : 0;
-
-        const phonesCaptured = sessions.filter(s => s.visitorPhone && s.visitorPhone.trim() !== '');
-        const phoneCaptureRate = sessions.length > 0 ? ((phonesCaptured.length / sessions.length) * 100).toFixed(1) : 0;
 
         const convSessions = sessions.filter(s => s.converted);
         const convStats = JSON.parse(localStorage.getItem('cms_conversions') || '{"call": 0, "zalo": 0}');
@@ -3367,11 +3381,11 @@ const GoogleAdsOptimizer = {
 
         const advice = {
             landing: avgActiveTime >= 20
-                ? `✅ <strong>Thời gian đọc trung bình đạt ${avgActiveTime} giây (Tốt):</strong> Khách dừng lại xem kỹ thông tin và để lại <strong>${phonesCaptured.length} SĐT</strong>. Điểm chất lượng trang đích Google Ads đạt mức Cao.`
+                ? `✅ <strong>Thời gian đọc trung bình đạt ${avgActiveTime} giây (Tốt):</strong> Khách dừng lại xem kỹ thông tin. Điểm chất lượng trang đích Google Ads đạt mức Cao.`
                 : `⚠️ <strong>Thời gian tương tác trung bình đang thấp (${avgActiveTime} giây):</strong> Hãy bổ sung thêm ảnh mẫu thực tế vào bài viết để giữ chân khách lâu hơn.`,
-            bidding: `🎯 Đã thu thập được <strong>${phonesCaptured.length} SĐT khách hàng (${phoneCaptureRate}%)</strong>. Bạn có thể bấm nút <strong>"📞 Copy DS Số Điện Thoại Khách"</strong> ở trên để kết bạn Zalo báo giá ngay.`,
+            bidding: `🎯 Đã tắt chức năng thu thập & lưu SĐT khách trên trình duyệt. Khuyến khích khách liên hệ trực tiếp qua Hotline / Zalo.`,
             fraud: fastBounces.length > 0
-                ? `🚨 Phát hiện <strong>${fastBounces.length} phiên truy cập thoát ngay dưới 4 giây</strong> mà không để lại SĐT hay cuộn trang. Nghi vấn đối thủ bấm phá quảng cáo.`
+                ? `🚨 Phát hiện <strong>${fastBounces.length} phiên truy cập thoát ngay dưới 4 giây</strong> mà không cuộn trang. Nghi vấn đối thủ bấm phá quảng cáo.`
                 : `✅ Chưa phát hiện phiên Google Ads nào thoát bất thường dưới 4 giây.`
         };
 
@@ -3381,8 +3395,8 @@ const GoogleAdsOptimizer = {
             adsRatio,
             avgActiveTime,
             avgScrollDepth,
-            phonesCapturedCount: phonesCaptured.length,
-            phoneCaptureRate,
+            phonesCapturedCount: 0,
+            phoneCaptureRate: 0,
             totalConversions,
             conversionRate,
             fastBounceCount: fastBounces.length,
@@ -3465,16 +3479,14 @@ const AdsConversionTracker = {
 // ============================================================================
 const SEORouter = {
     domain: 'https://hoacaiaodaibieu.vn',
-    productPrefix: '/sanpham/', // Hiển thị: hoacaiaodaibieu.vn/sanpham/hoa-cai-ao-dai-bieu-008/
-    blogPrefix: '/blog/',       // Hiển thị: hoacaiaodaibieu.vn/blog/hoa-cai-ao-dai-bieu-la-gi/
+    productPrefix: '/sanpham/',
+    blogPrefix: '/blog/',
 
-    // Dùng URL đẹp (có trang HTML tĩnh) trên tên miền thật hoặc khi đang tạo trang tĩnh; chạy cục bộ/file:// vẫn dùng ?s=
     usePrettyLinks() {
         if (window.__PRERENDER__) return true;
         if (window.location.protocol === 'file:') return false;
         return /(^|\.)hoacaiaodaibieu\.vn$/i.test(window.location.hostname);
     },
-    // Link tới trang danh sách blog: URL đẹp /blog/ trên tên miền thật, còn lại dùng blog.html
     getBlogIndexLink() {
         return this.usePrettyLinks() ? 'blog/' : 'blog.html';
     },
@@ -3610,10 +3622,6 @@ const SEORouter = {
     }
 };
 
-// Chuẩn hóa bố cục nội dung bài khi hiển thị (không sửa dữ liệu đã lưu):
-// 1) Chỉ giữ MỘT mục "Câu hỏi thường gặp" (mục đầu tiên), ẩn các mục FAQ lặp lại phía sau.
-// 2) Đưa toàn bộ hình ảnh sản phẩm lên trên mục FAQ đó.
-// Gọi ngay sau khi gán nội dung bài và TRƯỚC SEOGEOHelper.injectPageSeoGeoMetadata để schema FAQ khớp nội dung hiển thị.
 function arrangeMediaBeforeFaq(bodyEl) {
     try {
         if (!bodyEl) return;
@@ -3621,28 +3629,47 @@ function arrangeMediaBeforeFaq(bodyEl) {
         const contactRe = /^\s*(\d+[.)]\s*)?liên hệ\b/i;
         const level = (el) => /^H[1-6]$/.test(el.tagName) ? parseInt(el.tagName[1], 10) : 0;
         const hasImg = (el) => el.tagName === 'IMG' || !!el.querySelector('img, picture, video, iframe');
+        const normHeading = (t) => String(t || '').replace(/^\s*\d+[.)]\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase();
 
-        // 1) Loại bỏ các mục FAQ lặp lại (giữ mục đầu tiên) và các mục Liên hệ lặp lại (giữ mục cuối cùng hoặc đầu tiên)
-        const faqHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && faqRe.test(el.textContent || ''));
-        if (!faqHeads.length) return;
-
-        const anchor = faqHeads[0];
-        const blocks = [];
-
-        faqHeads.slice(1).forEach(h => {
-            const lv = level(h);
-            let n = h.nextElementSibling;
-            while (n && !(level(n) && level(n) <= lv)) {
-                const next = n.nextElementSibling;
-                if (hasImg(n)) blocks.push(n); else n.remove();
-                n = next;
+        const seenImgSrc = new Set();
+        Array.from(bodyEl.querySelectorAll('img')).forEach(img => {
+            if (img.classList.contains('yt-thumb')) return;
+            const src = (img.getAttribute('data-upload-path') || img.getAttribute('src') || '').trim();
+            if (!src) return;
+            if (seenImgSrc.has(src)) {
+                const fig = img.closest('figure');
+                if (fig && fig.querySelectorAll('img').length <= 1) fig.remove();
+                else img.remove();
+            } else {
+                seenImgSrc.add(src);
             }
-            h.remove();
         });
 
-        const contactHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && contactRe.test(el.textContent || ''));
-        if (contactHeads.length > 1) {
-            contactHeads.slice(0, -1).forEach(h => {
+        const blocks = [];
+        const seenH2 = new Set();
+        Array.from(bodyEl.children).forEach(el => {
+            if (el.tagName !== 'H2') return;
+            const txt = el.textContent || '';
+            if (faqRe.test(txt) || contactRe.test(txt)) return;
+            const key = normHeading(txt);
+            if (seenH2.has(key)) {
+                const lv = 2;
+                let n = el.nextElementSibling;
+                while (n && !(level(n) && level(n) <= lv)) {
+                    const next = n.nextElementSibling;
+                    if (hasImg(n)) blocks.push(n); else n.remove();
+                    n = next;
+                }
+                el.remove();
+            } else {
+                seenH2.add(key);
+            }
+        });
+
+        const faqHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && faqRe.test(el.textContent || ''));
+        if (faqHeads.length) {
+            const anchor = faqHeads[0];
+            faqHeads.slice(1).forEach(h => {
                 const lv = level(h);
                 let n = h.nextElementSibling;
                 while (n && !(level(n) && level(n) <= lv)) {
@@ -3652,23 +3679,65 @@ function arrangeMediaBeforeFaq(bodyEl) {
                 }
                 h.remove();
             });
-        }
 
-        // 2) Đưa toàn bộ khối ảnh nằm sau FAQ lên trước FAQ
-        Array.from(bodyEl.children).forEach(child => {
-            if (child === anchor || !(anchor.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
-            if (child.querySelector('figure.yt-embed') || child.classList.contains('yt-embed')) return;
-            const isFigure = child.tagName === 'FIGURE' && child.querySelector('img');
-            const isStandaloneImg = child.tagName === 'IMG';
-            const onlyImg = ['P', 'DIV'].includes(child.tagName) && child.querySelector('img') &&
-                !(child.textContent || '').replace(/\s+/g, '').length;
-            if ((isFigure || isStandaloneImg || onlyImg) && !blocks.includes(child)) blocks.push(child);
-        });
-        blocks.forEach(b => bodyEl.insertBefore(b, anchor));
+            const seenQ = new Set();
+            let cur = anchor.nextElementSibling;
+            while (cur && !(level(cur) && level(cur) <= level(anchor))) {
+                const next = cur.nextElementSibling;
+                if (cur.tagName === 'H3') {
+                    const qKey = (cur.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+                    if (seenQ.has(qKey)) {
+                        let ans = cur.nextElementSibling;
+                        if (ans && ans.tagName === 'P') ans.remove();
+                        cur.remove();
+                    } else {
+                        seenQ.add(qKey);
+                    }
+                }
+                cur = next;
+            }
+
+            const contactHeads = Array.from(bodyEl.children).filter(el => /^H[2-3]$/.test(el.tagName) && contactRe.test(el.textContent || ''));
+            if (contactHeads.length > 1) {
+                contactHeads.slice(0, -1).forEach(h => {
+                    const lv = level(h);
+                    let n = h.nextElementSibling;
+                    while (n && !(level(n) && level(n) <= lv)) {
+                        const next = n.nextElementSibling;
+                        if (hasImg(n)) blocks.push(n); else n.remove();
+                        n = next;
+                    }
+                    h.remove();
+                });
+            }
+
+            Array.from(bodyEl.children).forEach(child => {
+                if (child === anchor || !(anchor.compareDocumentPosition(child) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+                if (child.querySelector('figure.yt-embed') || child.classList.contains('yt-embed')) return;
+                const isFigure = child.tagName === 'FIGURE' && child.querySelector('img');
+                const isStandaloneImg = child.tagName === 'IMG';
+                const onlyImg = ['P', 'DIV'].includes(child.tagName) && child.querySelector('img') &&
+                    !(child.textContent || '').replace(/\s+/g, '').length;
+                if ((isFigure || isStandaloneImg || onlyImg) && !blocks.includes(child)) blocks.push(child);
+            });
+            blocks.forEach(b => bodyEl.insertBefore(b, anchor));
+        }
     } catch (e) { }
 }
 
-// Khung ảnh cao theo ảnh, chú thích rộng bằng ảnh. Tự chạy trên mọi trang có nạp cms-core.js (kể cả trang tĩnh đã xuất sẵn)
+function openCats() { document.body.classList.add('cat-open'); }
+function closeCats() { document.body.classList.remove('cat-open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCats(); });
+document.addEventListener('click', e => {
+    if (e.target.closest('.left-sidebar .side-menu li, .left-sidebar .tag-cloud a, .left-sidebar .tag-cloud button')) {
+        if (window.innerWidth <= 768) setTimeout(closeCats, 120);
+    }
+});
+
+function submitQuickQuoteForm() {
+    return false;
+}
+
 function syncImageCaptionWidths() {
     if (document.getElementById('imageFitStyle')) return;
     const st = document.createElement('style');
@@ -3716,7 +3785,6 @@ html body .thumb-geo-caption {
 }
 syncImageCaptionWidths();
 
-// Rung nhẹ cho nút Gọi điện & Zalo nổi (PC và điện thoại)
 (function () {
     if (document.getElementById('floatShakeStyle')) return;
     const st = document.createElement('style');
@@ -3745,7 +3813,6 @@ window.addEventListener('DOMContentLoaded', () => {
     AdsConversionTracker.initAutoTracking();
 });
 
-// cms-file-protocol-links: khi mở trực tiếp bằng file:// (chưa qua máy chủ), link dạng thư mục "abc/" phải mở "abc/index.html"
 if (window.location.protocol === 'file:') {
     document.addEventListener('click', function (e) {
         const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
