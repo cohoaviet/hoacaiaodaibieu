@@ -3,17 +3,18 @@
    Đồng bộ giao diện Desktop, Tablet & Mobile trên toàn bộ website
    ============================================================================ */
 :root {
-    --primary: #8f4247;
-    --primary-dark: #5e2e32;
-    --banner-blue: #3b556b;
-    --accent: #d4a853;
-    --secondary: #243242;
-    --surface: #fcfbf9;
-    --bg-light: #f2efe9;
-    --border: #e2ddd5;
-    --text: #374151;
+    --primary: #c62828;
+    --primary-dark: #a31515;
+    --banner-blue: #1d5fa7;
+    --accent: #f59e0b;
+    --secondary: #1e293b;
+    --surface: #ffffff;
+    --bg-light: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1f2937;
     --muted: #64748b;
-    --zalo-blue: #2c6aa0;
+    --zalo-blue: #0068ff;
+    --call-red: #dc2626;
 }
 
 * {
@@ -82,7 +83,7 @@ main,
 }
 
 .top-contact-inner a {
-    color: #e9cfa0;
+    color: #fde047;
     text-decoration: none;
     font-weight: 700;
 }
@@ -148,8 +149,8 @@ main,
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #f6f0ee;
-    border: 1.5px solid var(--primary);
+    background: #fff5f5;
+    border: 1.5px solid var(--call-red);
     padding: 6px 14px;
     border-radius: 30px;
     text-decoration: none;
@@ -157,11 +158,11 @@ main,
 }
 
 .hotline-box:hover {
-    background: #efe3e0;
+    background: #fee2e2;
 }
 
 .hotline-icon {
-    background: var(--primary);
+    background: var(--call-red);
     color: #fff;
     width: 28px;
     height: 28px;
@@ -217,7 +218,7 @@ main,
     padding: 0 12px;
     border-radius: 8px;
     border: 1.5px solid var(--primary);
-    background: #f6f0ee;
+    background: #fff5f5;
     color: var(--primary);
     font-weight: 800;
     font-size: 0.9rem;
@@ -252,8 +253,8 @@ main,
     font-size: 0.84rem;
     font-weight: 700;
     color: var(--primary);
-    background: #f6f0ee;
-    border: 1px solid #e4d4d5;
+    background: #fff5f5;
+    border: 1px solid #fecaca;
     padding: 6px 14px;
     border-radius: 20px;
     white-space: nowrap;
@@ -271,16 +272,16 @@ main,
 }
 
 .top-page-pill.blog-pill {
-    background: #eff4f8;
-    border-color: #b7cadb;
-    color: #2c5273;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
 }
 
 .top-page-pill.blog-pill:hover,
 .top-page-pill.blog-pill.active {
-    background: #2c5273;
+    background: #1d4ed8;
     color: #fff;
-    border-color: #2c5273;
+    border-color: #1d4ed8;
 }
 
 /* ==================== MAIN 2-COLUMN LAYOUT ==================== */
@@ -499,7 +500,7 @@ main,
     position: absolute;
     top: 8px;
     left: 8px;
-    background: rgba(143, 66, 71, 0.92);
+    background: rgba(198, 40, 40, 0.92);
     color: #fff;
     font-size: 0.72rem;
     padding: 3px 8px;
@@ -509,8 +510,8 @@ main,
 }
 
 .blog-card .cat-badge {
-    background: rgba(36, 50, 66, 0.88);
-    color: #e9cfa0;
+    background: rgba(29, 78, 216, 0.92);
+    color: #ffffff;
 }
 
 .card-body {
@@ -621,8 +622,8 @@ main,
 }
 
 .blog-hero-intro {
-    background: linear-gradient(135deg, #2d3e50 0%, #3d5266 100%);
-    color: #f8fafc;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    color: #ffffff;
     border-radius: 8px;
     padding: 18px 20px;
     margin-bottom: 16px;
@@ -632,12 +633,12 @@ main,
 .blog-hero-intro h1 {
     font-size: 1.35rem;
     margin-bottom: 6px;
-    color: #e9cfa0;
+    color: #fde047;
 }
 
 .blog-hero-intro p {
     font-size: 0.94rem;
-    color: #e2e8f0;
+    color: #eff6ff;
 }
 
 /* ==================== ARTICLE / PRODUCT / BLOG DETAIL ==================== */
@@ -716,13 +717,13 @@ main,
 
 .product-basic-info {
     font-size: 1rem;
-    color: #2d3748;
+    color: #1f2937;
     line-height: 1.7;
     margin-bottom: 20px;
-    background: #f4f1ec;
+    background: #fffbeb;
     padding: 16px 18px;
     border-radius: 8px;
-    border: 1px solid var(--border);
+    border: 1px solid #fde68a;
     overflow-wrap: break-word;
 }
 
@@ -742,9 +743,9 @@ main,
 }
 
 .geo-direct-answer {
-    background: #f3f6f9;
-    border: 1.5px solid #4a708b;
-    border-left: 5px solid #4a708b;
+    background: #f0f9ff;
+    border: 1.5px solid #0284c7;
+    border-left: 5px solid #0284c7;
     border-radius: 8px;
     padding: 14px 16px;
     margin-bottom: 18px;
@@ -752,7 +753,7 @@ main,
 
 .geo-direct-answer-q {
     font-weight: 800;
-    color: #2c4c63;
+    color: #0369a1;
     font-size: 1.02rem;
     margin-bottom: 6px;
 }
@@ -840,7 +841,7 @@ main,
 .post-content table th,
 .landing-body table th,
 .spec-table th {
-    background: #f6f0ee;
+    background: #fff5f5;
     color: var(--primary);
     font-weight: 800;
 }
@@ -879,8 +880,8 @@ main,
 .thumb-geo-caption,
 .seo-geo-figure figcaption {
     font-size: 0.88rem;
-    color: #4b5563;
-    background: #f4f1ec;
+    color: #475569;
+    background: #f8fafc;
     border: 1px solid var(--border);
     border-top: none;
     border-radius: 0 0 8px 8px;
@@ -908,69 +909,15 @@ main,
 .post-content blockquote.press-quote footer { font-size: 0.86rem; color: var(--muted); }
 .post-content blockquote.press-quote cite { font-style: normal; font-weight: 700; color: var(--primary-dark); }
 
-/* ==================== QUICK QUOTE FORM & CONVERSION CTA ==================== */
-.quote-cta-box,
+/* ==================== CONVERSION CTA ==================== */
 .blog-cta-box,
 .ads-bottom-cta {
     margin-top: 24px;
-    background: #f6f0ee;
+    background: #fff5f5;
     border: 2px dashed var(--primary);
     border-radius: 10px;
     padding: 20px;
-}
-
-.blog-cta-box,
-.ads-bottom-cta {
     text-align: center;
-}
-
-.quote-cta-box h3 {
-    color: var(--primary);
-    margin: 0 0 6px;
-    font-size: 1.1rem;
-}
-
-.quote-form-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 12px;
-}
-
-.quote-form-grid input,
-.quote-form-grid select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 15px;
-    background: #fff;
-    min-height: 44px;
-}
-
-.quote-submit-btn {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 11px 18px;
-    font-weight: 800;
-    font-size: 0.95rem;
-    cursor: pointer;
-    min-height: 44px;
-    transition: background 0.2s;
-}
-
-.quote-submit-btn:hover {
-    background: var(--primary-dark);
-}
-
-.quote-feedback {
-    margin-top: 10px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #15803d;
-    display: none;
 }
 
 .seo-tags {
@@ -998,8 +945,8 @@ main,
 
 /* ==================== LANDING PAGE HERO & TRUST BAR ==================== */
 .ads-hero {
-    background: linear-gradient(135deg, #5e2e32 0%, #7d3e43 60%, #6b3539 100%);
-    color: #f8fafc;
+    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
+    color: #ffffff;
     padding: 30px 16px;
     border-bottom: 4px solid var(--accent);
 }
@@ -1015,8 +962,8 @@ main,
 
 .hero-badge {
     display: inline-block;
-    background: #f3e3bd;
-    color: #5e2e32;
+    background: #fde047;
+    color: #991b1b;
     font-weight: 800;
     font-size: 0.82rem;
     padding: 4px 12px;
@@ -1034,7 +981,7 @@ main,
 
 .hero-subtitle {
     font-size: 1.02rem;
-    color: #f0e4e4;
+    color: #fff1f2;
     margin-bottom: 20px;
 }
 
@@ -1045,8 +992,8 @@ main,
 }
 
 .btn-hero-call {
-    background: #f3e3bd;
-    color: #5e2e32;
+    background: var(--call-red);
+    color: #ffffff;
     text-decoration: none;
     padding: 12px 22px;
     border-radius: 8px;
@@ -1057,12 +1004,19 @@ main,
     justify-content: center;
     gap: 8px;
     min-height: 46px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-hero-call:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
 }
 
 .btn-hero-zalo {
     background: var(--zalo-blue);
-    color: #fff;
+    color: #ffffff;
     text-decoration: none;
     padding: 12px 22px;
     border-radius: 8px;
@@ -1073,7 +1027,14 @@ main,
     justify-content: center;
     gap: 8px;
     min-height: 46px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 14px rgba(0, 104, 255, 0.35);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-hero-zalo:hover {
+    background: #0054cc;
+    transform: translateY(-1px);
 }
 
 .hero-img-box img {
@@ -1247,7 +1208,7 @@ main,
 
 .footer-col ul { list-style: none; }
 .footer-col a { color: #cbd5e1; text-decoration: none; }
-.footer-col a:hover { color: #e9cfa0; }
+.footer-col a:hover { color: #fde047; }
 
 .footer-bottom {
     max-width: 1200px;
@@ -1320,7 +1281,7 @@ main,
 
 .float-btn:hover { transform: translateY(-2px); }
 .btn-zalo { background: var(--zalo-blue); }
-.btn-call { background: #9e474c; }
+.btn-call { background: var(--call-red); }
 
 .zalo-popup {
     position: fixed;
@@ -1618,10 +1579,10 @@ main,
     .btn-detail {
         display: block;
         text-align: center;
-        background: #fbf1f1;
+        background: #fff5f5;
         padding: 8px;
         border-radius: 6px;
-        border: 1px solid #ecd0d2;
+        border: 1px solid #fecaca;
     }
 
     .product-top-banner,
@@ -1649,10 +1610,6 @@ main,
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         font-size: 0.86rem;
-    }
-
-    .quote-form-grid {
-        grid-template-columns: 1fr;
     }
 
     .related-section,

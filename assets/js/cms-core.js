@@ -3734,10 +3734,6 @@ document.addEventListener('click', e => {
     }
 });
 
-function submitQuickQuoteForm() {
-    return false;
-}
-
 function syncImageCaptionWidths() {
     if (document.getElementById('imageFitStyle')) return;
     const st = document.createElement('style');

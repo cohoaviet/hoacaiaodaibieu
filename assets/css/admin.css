@@ -1,10 +1,10 @@
 :root {
-    --primary: #8f4247;
-    --dark: #243242;
-    --bg: #f2efe9;
-    --card-bg: #fcfbf9;
-    --border: #d8d3cb;
-    --text: #374151;
+    --primary: #c62828;
+    --dark: #1e293b;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1f2937;
 }
 
 * {
