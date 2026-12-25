@@ -249,7 +249,7 @@
                         Hỗ trợ tư vấn 24/7 — Gửi mẫu thực tế qua Zalo và giao hàng hỏa tốc toàn quốc!
                     </p>
                     <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
-                        <a href="tel:0975121636" class="btn-hero-call" style="background:var(--primary); color:#fff;">
+                        <a href="tel:0975121636" class="btn-hero-call">
                             📞 Gọi Ngay: Ms.Thuỷ 0975 121 636
                         </a>
                         <a href="https://zalo.me/0975121636" target="_blank" rel="noopener" class="btn-hero-zalo">
@@ -327,7 +327,7 @@
             </div>
             <div class="footer-col">
                 <h3>TRANG THÔNG TIN &amp; BÁO GIÁ</h3>
-                <ul id="footerStaticPagesList"><li><a href="./">▸ Trang Chủ Danh Sách Sản Phẩm</a></li><li><a href="blog/">▸ Blog Kiến Thức &amp; Hướng Dẫn</a></li><li><a href="huy-hieu-tron/">▸ HUY HIỆU TRÒN</a></li><li><a href="bang-ten-the-ten/">▸ BẢNG TÊN THẺ TÊN</a></li><li><a href="hoa-cai-ao-su-kien/">▸ HOA CÀI ÁO SỰ KIỆN</a></li><li><a href="hoa-cai-ao-dai-bieu/">▸ HOA CÀI ÁO ĐẠI BIỂU</a></li></ul>
+                <ul id="footerStaticPagesList"><li><a href="./">▸ Trang Chủ Danh Sách Sản Phẩm</a></li><li><a href="blog/">▸ Blog kiến thức và hướng dẫn</a></li><li><a href="huy-hieu-tron/">▸ HUY HIỆU TRÒN</a></li><li><a href="bang-ten-the-ten/">▸ BẢNG TÊN THẺ TÊN</a></li><li><a href="hoa-cai-ao-su-kien/">▸ HOA CÀI ÁO SỰ KIỆN</a></li><li><a href="hoa-cai-ao-dai-bieu/">▸ HOA CÀI ÁO ĐẠI BIỂU</a></li></ul>
             </div>
             <div class="footer-col">
                 <h3>LIÊN HỆ ĐẶT HÀNG</h3>
@@ -450,19 +450,27 @@
             const hasBlogs = BlogManager.getVisible().length > 0;
             const blogIndexLink = SEORouter.getBlogIndexLink();
 
+            let navHtml = `<a href="index.html" class="top-page-pill">🏠 Trang Chủ</a>`;
+            let sideHtml = '';
+            let footerHtml = `<li><a href="index.html">▸ Trang Chủ Danh Sách Sản Phẩm</a></li>`;
+
             if (hasBlogs) {
-                navContainer.innerHTML += `<a href="${blogIndexLink}" class="top-page-pill blog-pill">📰 BLOG</a>`;
-                footerList.innerHTML += `<li><a href="${blogIndexLink}">▸ Blog Kiến Thức &amp; Hướng Dẫn</a></li>`;
+                navHtml += `<a href="${blogIndexLink}" class="top-page-pill blog-pill">📰 BLOG</a>`;
+                footerHtml += `<li><a href="${blogIndexLink}">▸ Blog kiến thức và hướng dẫn</a></li>`;
             }
 
             pages.forEach(pg => {
                 const isActive = currentPage && String(pg.id) === String(currentPage.id);
                 const pageUrl = SEORouter.getPageLink(pg);
                 const prettyHint = SEORouter.getPagePrettyPath(pg);
-                navContainer.innerHTML += `<a href="${pageUrl}" class="top-page-pill ${isActive ? 'active' : ''}" title="hoacaiaodaibieu.vn${prettyHint}">🔥 ${escapeHTML(pg.title)}</a>`;
-                sideList.innerHTML += `<li><a href="${pageUrl}" class="${isActive ? 'active' : ''}"><span>▸ ${escapeHTML(pg.title)}</span></a></li>`;
-                footerList.innerHTML += `<li><a href="${pageUrl}">▸ ${escapeHTML(pg.title)}</a></li>`;
+                navHtml += `<a href="${pageUrl}" class="top-page-pill ${isActive ? 'active' : ''}" title="hoacaiaodaibieu.vn${prettyHint}">🔥 ${escapeHTML(pg.title)}</a>`;
+                sideHtml += `<li><a href="${pageUrl}" class="${isActive ? 'active' : ''}"><span>▸ ${escapeHTML(pg.title)}</span></a></li>`;
+                footerHtml += `<li><a href="${pageUrl}">▸ ${escapeHTML(pg.title)}</a></li>`;
             });
+
+            if (navContainer) navContainer.innerHTML = navHtml;
+            if (sideList) sideList.innerHTML = sideHtml;
+            if (footerList) footerList.innerHTML = footerHtml;
 
             const allPosts = PostManager.getVisible().slice(0, 4);
             const isAdminLogged = AuthSecurity.isAuthenticated();

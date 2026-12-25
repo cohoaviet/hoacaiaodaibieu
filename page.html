@@ -205,12 +205,11 @@
                         Hỗ trợ tư vấn 24/7 — Gửi mẫu thực tế qua Zalo và giao hàng hỏa tốc toàn quốc!
                     </p>
                     <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px;">
-                        <a href="tel:0975121636" class="btn-hero-call" style="background:var(--primary); color:#fff;">
+                        <a href="tel:0975121636" class="btn-hero-call">
                             📞 Gọi Ngay: Ms.Thuỷ 0975 121 636
                         </a>
                         <a href="https://zalo.me/0975121636" target="_blank" rel="noopener noreferrer"
-                            class="btn-hero-zalo"
-                            style="background:#0068ff; color:#fff; border:none; box-shadow:0 4px 12px rgba(0,104,255,0.35);">
+                            class="btn-hero-zalo">
                             💬 Chat Zalo Nhận Báo Giá Sỉ
                         </a>
                     </div>
@@ -373,19 +372,27 @@
             const hasBlogs = BlogManager.getVisible().length > 0;
             const blogIndexLink = SEORouter.getBlogIndexLink();
 
+            let navHtml = `<a href="index.html" class="top-page-pill">🏠 Trang Chủ</a>`;
+            let sideHtml = '';
+            let footerHtml = `<li><a href="index.html">▸ Trang Chủ Danh Sách Sản Phẩm</a></li>`;
+
             if (hasBlogs) {
-                navContainer.innerHTML += `<a href="${blogIndexLink}" class="top-page-pill blog-pill">📰 BLOG</a>`;
-                footerList.innerHTML += `<li><a href="${blogIndexLink}">▸ Blog Kiến Thức &amp; Hướng Dẫn</a></li>`;
+                navHtml += `<a href="${blogIndexLink}" class="top-page-pill blog-pill">📰 BLOG</a>`;
+                footerHtml += `<li><a href="${blogIndexLink}">▸ Blog kiến thức và hướng dẫn</a></li>`;
             }
 
             pages.forEach(pg => {
                 const isActive = currentPage && String(pg.id) === String(currentPage.id);
                 const pageUrl = SEORouter.getPageLink(pg);
                 const prettyHint = SEORouter.getPagePrettyPath(pg);
-                navContainer.innerHTML += `<a href="${pageUrl}" class="top-page-pill ${isActive ? 'active' : ''}" title="hoacaiaodaibieu.vn${prettyHint}">🔥 ${escapeHTML(pg.title)}</a>`;
-                sideList.innerHTML += `<li><a href="${pageUrl}" class="${isActive ? 'active' : ''}"><span>▸ ${escapeHTML(pg.title)}</span></a></li>`;
-                footerList.innerHTML += `<li><a href="${pageUrl}">▸ ${escapeHTML(pg.title)}</a></li>`;
+                navHtml += `<a href="${pageUrl}" class="top-page-pill ${isActive ? 'active' : ''}" title="hoacaiaodaibieu.vn${prettyHint}">🔥 ${escapeHTML(pg.title)}</a>`;
+                sideHtml += `<li><a href="${pageUrl}" class="${isActive ? 'active' : ''}"><span>▸ ${escapeHTML(pg.title)}</span></a></li>`;
+                footerHtml += `<li><a href="${pageUrl}">▸ ${escapeHTML(pg.title)}</a></li>`;
             });
+
+            if (navContainer) navContainer.innerHTML = navHtml;
+            if (sideList) sideList.innerHTML = sideHtml;
+            if (footerList) footerList.innerHTML = footerHtml;
 
             const allPosts = PostManager.getVisible().slice(0, 4);
             const isAdminLogged = AuthSecurity.isAuthenticated();

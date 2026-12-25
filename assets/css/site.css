@@ -3,18 +3,18 @@
    Đồng bộ giao diện Desktop, Tablet & Mobile trên toàn bộ website
    ============================================================================ */
 :root {
-    --primary: #c62828;
-    --primary-dark: #a31515;
+    --primary: #9e2f2f;
+    --primary-dark: #722024;
     --banner-blue: #1d5fa7;
-    --accent: #f59e0b;
+    --accent: #d9a036;
     --secondary: #1e293b;
     --surface: #ffffff;
     --bg-light: #f8fafc;
     --border: #e2e8f0;
     --text: #1f2937;
     --muted: #64748b;
-    --zalo-blue: #0068ff;
-    --call-red: #dc2626;
+    --zalo-blue: #0055cc;
+    --call-red: #a63232;
 }
 
 * {
@@ -83,7 +83,7 @@ main,
 }
 
 .top-contact-inner a {
-    color: #fde047;
+    color: #fef08a;
     text-decoration: none;
     font-weight: 700;
 }
@@ -149,8 +149,8 @@ main,
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #fff5f5;
-    border: 1.5px solid var(--call-red);
+    background: #fcf7f7;
+    border: 1.5px solid #c99496;
     padding: 6px 14px;
     border-radius: 30px;
     text-decoration: none;
@@ -158,7 +158,7 @@ main,
 }
 
 .hotline-box:hover {
-    background: #fee2e2;
+    background: #f5e8e9;
 }
 
 .hotline-icon {
@@ -253,8 +253,8 @@ main,
     font-size: 0.84rem;
     font-weight: 700;
     color: var(--primary);
-    background: #fff5f5;
-    border: 1px solid #fecaca;
+    background: #faf5f5;
+    border: 1px solid #e6c8ca;
     padding: 6px 14px;
     border-radius: 20px;
     white-space: nowrap;
@@ -500,7 +500,7 @@ main,
     position: absolute;
     top: 8px;
     left: 8px;
-    background: rgba(198, 40, 40, 0.92);
+    background: rgba(142, 42, 42, 0.93);
     color: #fff;
     font-size: 0.72rem;
     padding: 3px 8px;
@@ -913,11 +913,46 @@ main,
 .blog-cta-box,
 .ads-bottom-cta {
     margin-top: 24px;
-    background: #fff5f5;
-    border: 2px dashed var(--primary);
+    background: #faf5f5;
+    border: 1.5px dashed #c88a8e;
     border-radius: 10px;
     padding: 20px;
     text-align: center;
+}
+
+.landing-body a.btn-hero-call,
+.landing-body a.btn-hero-zalo,
+.post-content a.btn-hero-call,
+.post-content a.btn-hero-zalo,
+.ads-bottom-cta a,
+.blog-cta-box a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.ads-bottom-cta a.btn-hero-call,
+.blog-cta-box a.btn-hero-call {
+    background: var(--call-red);
+    border-color: var(--call-red);
+}
+
+.ads-bottom-cta a.btn-hero-call:hover,
+.blog-cta-box a.btn-hero-call:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.ads-bottom-cta a.btn-hero-zalo,
+.blog-cta-box a.btn-hero-zalo {
+    background: var(--zalo-blue);
+    border-color: var(--zalo-blue);
+    box-shadow: 0 4px 12px rgba(0, 85, 204, 0.25);
+}
+
+.ads-bottom-cta a.btn-hero-zalo:hover,
+.blog-cta-box a.btn-hero-zalo:hover {
+    background: #0043a3;
+    border-color: #0043a3;
 }
 
 .seo-tags {
@@ -945,7 +980,7 @@ main,
 
 /* ==================== LANDING PAGE HERO & TRUST BAR ==================== */
 .ads-hero {
-    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
+    background: linear-gradient(135deg, #692328 0%, #842e34 55%, #9a3e44 100%);
     color: #ffffff;
     padding: 30px 16px;
     border-bottom: 4px solid var(--accent);
@@ -962,8 +997,8 @@ main,
 
 .hero-badge {
     display: inline-block;
-    background: #fde047;
-    color: #991b1b;
+    background: #fde68a;
+    color: #5c191d;
     font-weight: 800;
     font-size: 0.82rem;
     padding: 4px 12px;
@@ -981,7 +1016,7 @@ main,
 
 .hero-subtitle {
     font-size: 1.02rem;
-    color: #fff1f2;
+    color: #f8eef0;
     margin-bottom: 20px;
 }
 
@@ -997,20 +1032,20 @@ main,
     text-decoration: none;
     padding: 12px 22px;
     border-radius: 8px;
-    font-weight: 900;
+    font-weight: 800;
     font-size: 0.98rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     min-height: 46px;
-    border: 2px solid #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-hero-call:hover {
-    background: #b91c1c;
+    background: var(--primary-dark);
     transform: translateY(-1px);
 }
 
@@ -1027,13 +1062,13 @@ main,
     justify-content: center;
     gap: 8px;
     min-height: 46px;
-    border: 2px solid rgba(255, 255, 255, 0.45);
-    box-shadow: 0 4px 14px rgba(0, 104, 255, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 4px 12px rgba(0, 67, 163, 0.28);
     transition: background 0.2s, transform 0.2s;
 }
 
 .btn-hero-zalo:hover {
-    background: #0054cc;
+    background: #0043a3;
     transform: translateY(-1px);
 }
 
@@ -1281,7 +1316,9 @@ main,
 
 .float-btn:hover { transform: translateY(-2px); }
 .btn-zalo { background: var(--zalo-blue); }
+.btn-zalo:hover { background: #0043a3; }
 .btn-call { background: var(--call-red); }
+.btn-call:hover { background: var(--primary-dark); }
 
 .zalo-popup {
     position: fixed;
@@ -1321,6 +1358,10 @@ main,
     text-decoration: none;
     margin-top: 12px;
     font-weight: 700;
+}
+
+.zalo-action:hover {
+    background: #0043a3;
 }
 
 /* ==================== RESPONSIVE BREAKPOINTS (TABLET & MOBILE) ==================== */
