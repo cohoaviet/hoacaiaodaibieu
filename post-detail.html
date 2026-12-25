@@ -12,6 +12,7 @@
     <meta charset="UTF-8">
     <script>(function () { var d =/*SITE_DEPTH*/0, l = location, s = l.pathname.split('/').filter(Boolean); if (s.length && /\.[a-z0-9]+$/i.test(s[s.length - 1])) s.pop(); var r = s.slice(0, Math.max(0, s.length - d)); document.write('<base href="' + (l.protocol === 'file:' ? 'file://' : '') + '/' + r.join('/') + (r.length ? '/' : '') + '">'); })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="robots" content="noindex, follow">
     <title id="seo-title">Chi Tiết Sản Phẩm | Cờ Hoa Việt</title>
     <meta name="description" id="seo-desc"
         content="Chuyên sản xuất hoa cài áo đại biểu, huy hiệu tròn in logo, bảng tên, thẻ tên sắc nét tại xưởng Cờ Hoa Việt.">
@@ -31,6 +32,12 @@
         content="Xưởng sản xuất trực tiếp hoa cài áo đại biểu, hoa sự kiện, huy hiệu tròn in logo, bảng tên nhân viên. Hotline/Zalo: 0975 121 636.">
     <meta property="og:url" id="og-url" content="https://hoacaiaodaibieu.vn/">
     <meta property="og:image" id="og-image"
+        content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cờ Hoa Việt | Sản Xuất Hoa Cài Áo Đại Biểu &amp; Huy Hiệu Tròn In Logo">
+    <meta name="twitter:description"
+        content="Xưởng sản xuất trực tiếp hoa cài áo đại biểu, hoa sự kiện, huy hiệu tròn in logo, bảng tên nhân viên. Hotline/Zalo: 0975 121 636.">
+    <meta name="twitter:image"
         content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp">
 
     <link rel="preload" href="assets/css/site.css" as="style">
@@ -75,7 +82,6 @@
                     </div>
                 </a>
                 <a href="index.html" class="btn-admin-link">🏠 Sản Phẩm</a>
-                <a href="admin.html" class="btn-admin-link" id="adminHeaderBtn">⚙️ CMS</a>
                 <button type="button" class="mobile-menu-btn" aria-label="Mở menu danh mục" onclick="openCats()">☰
                     Menu</button>
             </div>
@@ -134,15 +140,11 @@
                         <span id="postCrumbTitle">Chi tiết</span>
                     </nav>
 
-                    <div
+                    <div id="postMetaBar"
                         style="font-size: 0.85rem; color: #64748b; margin-bottom: 14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
                         <span>🔍 Chạm vào ảnh để phóng to (Zoom)</span>
                         <span>📞 Đặt mẫu nhanh: <strong style="color:var(--primary);">Ms.Thuỷ 0975 121
                                 636</strong></span>
-                        <span id="adminViewWrap"
-                            style="display:none; background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:20px; font-weight:700;">
-                            👁️ Lượt xem (Chỉ Admin thấy): <strong id="post-views">0</strong>
-                        </span>
                     </div>
 
                     <div class="product-top-gallery-wrap">
@@ -217,7 +219,7 @@
     </footer>
 
     <div class="lightbox-overlay" id="lightbox">
-        <img src="" alt="Phóng to ảnh sản phẩm" id="lightbox-img">
+        <img src="" alt="Phóng to ảnh sản phẩm" id="lightbox-img" width="1000" height="750">
         <span class="lightbox-close-hint">✕ Chạm vào bất kỳ đâu để đóng</span>
     </div>
 
@@ -395,10 +397,9 @@
                 SEOGEOHelper.injectPageSeoGeoMetadata({ type: 'post', record: post, bodyElement: bodyEl });
                 renderContentByline(bodyEl, post, (typeof CATEGORY_NAMES !== 'undefined' && CATEGORY_NAMES[post.category]) || '');
 
-                if (AuthSecurity.isAuthenticated()) {
-                    document.getElementById('adminViewWrap').style.display = 'inline-block';
-                    document.getElementById('post-views').innerText = post.views.toLocaleString();
-                    document.getElementById('adminHeaderBtn').innerHTML = `👑 Quản trị (${escapeHTML(currentUser.username)})`;
+                if (typeof AdminLinks !== 'undefined' && AuthSecurity.isAuthenticated()) {
+                    AdminLinks.mountHeaderBtn('admin.html');
+                    AdminLinks.mountViewBadge(document.getElementById('postMetaBar'), post.views || 0, 'Lượt xem (Chỉ Admin thấy)');
                 }
 
                 const allTags = TagManager.getVisible();
@@ -415,6 +416,14 @@
                 setTimeout(() => {
                     SEORouter.applyPrettyURLToAddressBar('post', post);
                 }, 120);
+            } else {
+                document.title = 'Không tìm thấy sản phẩm | Cờ Hoa Việt';
+                document.getElementById('post-title').innerText = 'Không tìm thấy sản phẩm';
+                document.getElementById('post-body').innerHTML = '<p>Sản phẩm bạn tìm kiếm không tồn tại hoặc đã được chuyển sang địa chỉ mới. Vui lòng quay lại <a href="./">trang chủ Cờ Hoa Việt</a>.</p>';
+                const bi = document.getElementById('productBasicInfoBox');
+                if (bi) bi.style.display = 'none';
+                const th = document.getElementById('post-thumb');
+                if (th) th.style.display = 'none';
             }
 
             bindLightboxZoom();

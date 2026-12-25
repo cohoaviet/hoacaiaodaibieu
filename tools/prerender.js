@@ -110,6 +110,17 @@ async function renderPage(browser, port, job) {
         }
 
         await page.evaluate(({ markerName }) => {
+            // Gỡ mọi thẻ noindex chỉ dùng cho file template nguồn (post-detail.html / blog-detail.html / page.html)
+            document.querySelectorAll('meta[name="robots"]').forEach(m => {
+                if (/noindex/i.test(m.getAttribute('content') || '')) m.remove();
+            });
+
+            // Bảo đảm không lọt nút/thanh quản trị vào HTML tĩnh công khai
+            ['adminHeaderBtn', 'blogAdminBar', 'adminBlogEditWrap', 'adminBlogViewWrap', 'adminEditBlogPill', 'adminViewWrap', 'adminPageViewWrap'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.remove();
+            });
+
             // Liên kết nội bộ: về dạng tương đối so với thư mục gốc website (có <base> hoặc đứng ở gốc đều đúng,
             // chạy được trên tên miền, GitHub Pages thư mục con và cả khi mở file trực tiếp)
             document.querySelectorAll('a[href]').forEach(a => {
@@ -159,13 +170,13 @@ function buildSitemap(posts, blogs, pages) {
     const iso = t => new Date(t || Date.now()).toISOString().slice(0, 10);
     const latestAll = maxOf([...posts, ...blogs, ...pages]) || Date.now();
     const rows = [], seen = new Set();
-    const add = (p, t, freq, prio) => { const loc = SITE + p; if (!seen.has(loc)) { seen.add(loc); rows.push({ loc, d: iso(t || latestAll), freq, prio }); } };
-    add('/', latestAll, 'daily', '1.0');
-    if (blogs.length) add('/blog/', maxOf(blogs), 'weekly', '0.7');
-    pages.forEach(x => add(`/${slugOf(x)}/`, ts(x), 'weekly', '0.9'));
-    posts.forEach(x => add(`/sanpham/${slugOf(x)}/`, ts(x), 'weekly', '0.8'));
-    blogs.forEach(x => add(`/blog/${slugOf(x)}/`, ts(x), 'weekly', '0.7'));
-    const body = rows.map(r => `   <url>\n      <loc>${xml(r.loc)}</loc>\n      <lastmod>${r.d}</lastmod>\n      <changefreq>${r.freq}</changefreq>\n      <priority>${r.prio}</priority>\n   </url>`).join('\n');
+    const add = (p, t) => { const loc = SITE + p; if (!seen.has(loc)) { seen.add(loc); rows.push({ loc, d: iso(t || latestAll) }); } };
+    add('/', latestAll);
+    if (blogs.length) add('/blog/', maxOf(blogs));
+    pages.forEach(x => add(`/${slugOf(x)}/`, ts(x)));
+    posts.forEach(x => add(`/sanpham/${slugOf(x)}/`, ts(x)));
+    blogs.forEach(x => add(`/blog/${slugOf(x)}/`, ts(x)));
+    const body = rows.map(r => `   <url>\n      <loc>${xml(r.loc)}</loc>\n      <lastmod>${r.d}</lastmod>\n   </url>`).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 

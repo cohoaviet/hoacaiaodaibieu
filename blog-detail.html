@@ -12,6 +12,7 @@
     <meta charset="UTF-8">
     <script>(function () { var d =/*SITE_DEPTH*/0, l = location, s = l.pathname.split('/').filter(Boolean); if (s.length && /\.[a-z0-9]+$/i.test(s[s.length - 1])) s.pop(); var r = s.slice(0, Math.max(0, s.length - d)); document.write('<base href="' + (l.protocol === 'file:' ? 'file://' : '') + '/' + r.join('/') + (r.length ? '/' : '') + '">'); })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="robots" content="noindex, follow">
     <title id="seo-title">Chi Tiết Bài Viết Blog | Cờ Hoa Việt</title>
     <meta name="description" id="seo-desc"
         content="Bài viết chia sẻ kinh nghiệm chọn hoa cài áo đại biểu, huy hiệu tròn in logo, bảng tên từ xưởng sản xuất Cờ Hoa Việt.">
@@ -30,7 +31,11 @@
         content="Cẩm nang hoa cài áo đại biểu và phụ kiện sự kiện tại Cờ Hoa Việt.">
     <meta property="og:url" id="og-url" content="https://hoacaiaodaibieu.vn/blog/">
     <meta property="og:image" id="og-image"
-        content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp">
+        content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog Cờ Hoa Việt | Hoa Cài Áo Đại Biểu">
+    <meta name="twitter:description" content="Cẩm nang hoa cài áo đại biểu và phụ kiện sự kiện tại Cờ Hoa Việt.">
+    <meta name="twitter:image" content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp">
 
     <link rel="preload" href="assets/css/site.css" as="style">
     <link rel="preload" href="assets/data.json" as="fetch" crossorigin>
@@ -48,7 +53,7 @@
 
     <header class="site-header">
         <div class="header-inner">
-            <a href="blog.html" onclick="location.href='blog.html'; return false;" class="logo-area">
+            <a href="blog/" class="logo-area">
                 <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M22 38L14 60L24 55L29 62L32 42" fill="#b91c1c" />
                     <path d="M42 38L50 60L40 55L35 62L32 42" fill="#dc2626" />
@@ -73,7 +78,6 @@
                     </div>
                 </a>
                 <a href="index.html" class="btn-admin-link">🏠 Sản Phẩm</a>
-                <a href="admin.html" class="btn-admin-link" id="adminHeaderBtn">⚙️ CMS</a>
                 <button type="button" class="mobile-menu-btn" aria-label="Mở menu danh mục" onclick="openCats()">☰ Menu</button>
             </div>
         </div>
@@ -125,21 +129,14 @@
                         <span id="blogBreadcrumbTopic">Chi tiết</span>
                     </nav>
 
-                    <div
+                    <div id="blogMetaBar"
                         style="font-size: 0.85rem; color: #64748b; margin-bottom: 14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
                         <span>✍️ Tác giả: <strong id="blogAuthorLabel">Cờ Hoa Việt</strong></span>
                         <span>🔍 Chạm vào ảnh để phóng to (Zoom)</span>
-                        <a id="adminBlogEditWrap" href="admin.html?tab=blogs"
-                            style="display:none; background:#f59e0b; color:#fff; text-decoration:none; padding:3px 12px; border-radius:20px; font-weight:700;">✏️
-                            Sửa bài này trong CMS</a>
-                        <span id="adminBlogViewWrap"
-                            style="display:none; background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:20px; font-weight:700;">
-                            👁️ Lượt xem (Admin): <strong id="blog-views">0</strong>
-                        </span>
                     </div>
 
                     <div class="blog-thumb-wrap">
-                        <img src="assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp" alt="" width="800" height="600" decoding="async" class="post-thumbnail"
+                        <img src="assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp" alt="" width="800" height="600" decoding="async" class="post-thumbnail"
                             id="blog-thumb" itemprop="image" fetchpriority="high">
                     </div>
 
@@ -186,10 +183,6 @@
         </div>
     </section>
 
-    <a id="adminEditBlogPill" href="admin.html?tab=blogs"
-        style="display:none; position:fixed; left:12px; bottom:72px; z-index:950; background:#f59e0b; color:#fff; text-decoration:none; padding:10px 16px; border-radius:30px; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.3);">✏️
-        Sửa bài này</a>
-
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-col">
@@ -225,7 +218,7 @@
     </footer>
 
     <div class="lightbox-overlay" id="lightbox">
-        <img src="" alt="Phóng to ảnh bài viết" id="lightbox-img">
+        <img src="" alt="Phóng to ảnh bài viết" id="lightbox-img" width="1000" height="750">
         <span class="lightbox-close-hint">✕ Chạm vào bất kỳ đâu để đóng</span>
     </div>
 
@@ -331,7 +324,7 @@
                 return `
                 <article class="related-card">
                     <a href="${url}" class="related-thumb-wrap">
-                        <img src="${escapeHTML(item.thumb || 'assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp')}" alt="${escapeHTML(item.thumbAlt || item.title)}" class="related-thumb" width="800" height="600" decoding="async" loading="lazy">
+                        <img src="${escapeHTML(item.thumb || 'assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp')}" alt="${escapeHTML(item.thumbAlt || item.title)}" class="related-thumb" width="800" height="600" decoding="async" loading="lazy">
                     </a>
                     <div class="related-body">
                         <h3 style="font-size:0.92rem;"><a href="${url}" class="related-title">${escapeHTML(item.title)}</a></h3>
@@ -371,7 +364,7 @@
                 const thumbEl = document.getElementById('blog-thumb');
                 const seoAlt = blog.thumbAlt || blog.title;
                 const seoFile = blog.thumbSeoName || `${blog.slug}-blog-cohoaviet-1.webp`;
-                thumbEl.src = blog.thumb || 'assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp';
+                thumbEl.src = blog.thumb || 'assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp';
                 thumbEl.alt = seoAlt;
                 thumbEl.title = blog.thumbTitle || seoAlt;
                 thumbEl.setAttribute('data-seo-filename', seoFile);
@@ -402,17 +395,11 @@
                 hydrateYouTubeEmbeds(bodyEl);
                 renderContentByline(bodyEl, blog, 'Blog – Hướng dẫn & kiến thức');
 
-                if (AuthSecurity.isAuthenticated()) {
-                    document.getElementById('adminHeaderBtn').innerHTML = `👑 Quản trị (${escapeHTML(currentUser.username)})`;
-                    document.getElementById('adminBlogViewWrap').style.display = 'inline-block';
-                    document.getElementById('blog-views').innerText = (blog.views || 0).toLocaleString();
-                    const editUrl = AdminLinks.editBlog(blog);
-                    const wrap = document.getElementById('adminBlogEditWrap');
-                    wrap.setAttribute('href', editUrl);
-                    wrap.style.display = 'inline-block';
-                    const pill = document.getElementById('adminEditBlogPill');
-                    pill.setAttribute('href', editUrl);
-                    pill.style.display = 'inline-block';
+                if (typeof AdminLinks !== 'undefined' && AuthSecurity.isAuthenticated()) {
+                    const metaBar = document.getElementById('blogMetaBar');
+                    AdminLinks.mountHeaderBtn(AdminLinks.blogTab());
+                    AdminLinks.mountBlogEditControls(metaBar, blog);
+                    AdminLinks.mountViewBadge(metaBar, blog.views || 0, 'Lượt xem (Admin)');
                     if (!ContentStatus.isLive(blog)) {
                         const t = document.getElementById('blog-title');
                         t.innerText = (blog.status === 'scheduled'
@@ -436,6 +423,12 @@
                 setTimeout(() => {
                     SEORouter.applyPrettyURLToAddressBar('blog', blog);
                 }, 120);
+            } else {
+                document.title = 'Không tìm thấy bài viết | Cờ Hoa Việt';
+                document.getElementById('blog-title').innerText = 'Không tìm thấy bài viết';
+                document.getElementById('blog-body').innerHTML = '<p>Bài viết bạn tìm kiếm không tồn tại hoặc đã được chuyển sang địa chỉ mới. Vui lòng xem <a href="blog/">danh sách Blog Cờ Hoa Việt</a>.</p>';
+                const th = document.getElementById('blog-thumb');
+                if (th) th.style.display = 'none';
             }
 
             bindLightboxZoom();

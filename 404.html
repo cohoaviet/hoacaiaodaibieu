@@ -83,21 +83,43 @@
                 return;
             }
 
-            // 5. TRƯỜNG HỢP 3: Đường dẫn Trang tĩnh / Landing Page chạy Google Ads
-            // Ví dụ: hoacaiaodaibieu.vn/hoa-cai-ao-dai-bieu/
+            // 5. TRƯỜNG HỢP 3: Chỉ chuyển hướng đến trang đích khi slug tồn tại thật trong assets/data.json (tránh soft 404)
             const lastSegment = routeSegments[routeSegments.length - 1];
             const systemFiles = ['index', 'admin', 'post-detail', 'page', 'ads-tracker', '404', 'blog', 'blog-detail'];
 
             if (lastSegment && !lastSegment.endsWith('.html') && !systemFiles.includes(lastSegment.toLowerCase())) {
-                params.set('s', lastSegment);
-                const targetUrl = `${baseRepo}/page.html?${params.toString()}${hash}`;
-                window.location.replace(targetUrl);
+                fetch(`${baseRepo}/assets/data.json`, { cache: 'no-cache' })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(d => {
+                        const pages = (d && Array.isArray(d.pages)) ? d.pages : [];
+                        const match = pages.some(pg => pg && pg.slug === lastSegment);
+                        if (match) {
+                            params.set('s', lastSegment);
+                            window.location.replace(`${baseRepo}/page.html?${params.toString()}${hash}`);
+                            return;
+                        }
+                        showReal404();
+                    })
+                    .catch(() => showReal404());
                 return;
             }
 
-            // 6. Mặc định: Chuyển về trang chủ nhưng vẫn bảo toàn các tham số ?gclid / ?utm_source của Google Ads
-            const fallbackQuery = params.toString();
-            window.location.replace(`${baseRepo}/index.html${fallbackQuery ? '?' + fallbackQuery : ''}${hash}`);
+            // 6. Không khớp tuyến nội dung hợp lệ: giữ nguyên màn hình 404 (không redirect về trang chủ để tránh soft 404)
+            showReal404();
+
+            function showReal404() {
+                document.title = '404 - Không tìm thấy trang | Cờ Hoa Việt';
+                document.addEventListener('DOMContentLoaded', renderNotFound);
+                renderNotFound();
+            }
+            function renderNotFound() {
+                const sp = document.querySelector('.spinner');
+                const h1 = document.querySelector('.redirect-card h1');
+                const p = document.querySelector('.redirect-card p');
+                if (sp) sp.style.display = 'none';
+                if (h1) h1.textContent = '404 – Không tìm thấy trang';
+                if (p) p.textContent = 'Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi. Vui lòng quay về trang chủ Cờ Hoa Việt để xem sản phẩm và hướng dẫn mới nhất.';
+            }
         })();
     </script>
 

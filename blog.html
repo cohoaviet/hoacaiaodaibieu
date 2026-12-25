@@ -9,6 +9,11 @@
         gtag('js', new Date());
         dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     </script>
+    <script>
+        if (!window.__PRERENDER__ && /(^|\.)hoacaiaodaibieu\.vn$/i.test(window.location.hostname) && /\/blog\.html$/i.test(window.location.pathname)) {
+            window.location.replace('/blog/' + window.location.search + window.location.hash);
+        }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Blog Kiến Thức Hoa Cài Áo Đại Biểu | Cờ Hoa Việt</title>
@@ -28,7 +33,12 @@
     <meta property="og:description"
         content="Cẩm nang chọn hoa cài áo đại biểu, huy hiệu tròn in logo, bảng tên nhân viên cho đại hội, hội nghị và sự kiện doanh nghiệp.">
     <meta property="og:url" content="https://hoacaiaodaibieu.vn/blog/">
-    <meta property="og:image" content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp">
+    <meta property="og:image" content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog Kiến Thức Hoa Cài Áo Đại Biểu &amp; Sự Kiện | Cờ Hoa Việt">
+    <meta name="twitter:description"
+        content="Cẩm nang chọn hoa cài áo đại biểu, huy hiệu tròn in logo, bảng tên nhân viên cho đại hội, hội nghị và sự kiện doanh nghiệp.">
+    <meta name="twitter:image" content="https://hoacaiaodaibieu.vn/assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp">
 
     <link rel="preload" href="assets/css/site.css" as="style">
     <link rel="preload" href="assets/data.json" as="fetch" crossorigin>
@@ -67,7 +77,6 @@
                     </div>
                 </a>
                 <a href="index.html" class="btn-admin-link">🏠 Sản Phẩm</a>
-                <a href="admin.html" class="btn-admin-link" id="adminHeaderBtn">⚙️ CMS</a>
                 <button type="button" class="mobile-menu-btn" aria-label="Mở menu danh mục" onclick="openCats()">☰ Menu</button>
             </div>
         </div>
@@ -76,7 +85,7 @@
     <div class="top-pages-bar" id="topStaticPagesBar">
         <div class="top-pages-inner" id="topStaticPagesList">
             <a href="index.html" class="top-page-pill">🏠 Trang Chủ</a>
-            <a href="blog.html" class="top-page-pill blog-pill active">📰 BLOG</a>
+            <a href="blog/" class="top-page-pill blog-pill active">📰 BLOG</a>
         </div>
     </div>
 
@@ -131,13 +140,6 @@
                 <input type="search" id="blogSearchInput" class="search-input" placeholder="🔍 Tìm bài viết hướng dẫn, hỏi đáp..." aria-label="Tìm kiếm bài viết blog" oninput="renderBlogGrid()">
             </div>
 
-            <div id="blogAdminBar" style="display:none; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:10px 14px; margin-bottom:14px; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.88rem;">
-                <strong style="color:#92400e;">👑 Chế độ quản trị:</strong>
-                <a href="admin.html?newBlog=1" id="blogAdminNewLink" style="background:#16a34a; color:#fff; text-decoration:none; padding:6px 12px; border-radius:6px; font-weight:700;">➕ Viết bài mới</a>
-                <a href="admin.html?tab=blogs" id="blogAdminManageLink" style="background:#0284c7; color:#fff; text-decoration:none; padding:6px 12px; border-radius:6px; font-weight:700;">📋 Quản lý tất cả bài</a>
-                <span style="color:#78350f;">Bấm “✏️ Sửa” trên từng bài để mở thẳng màn chỉnh sửa trong CMS.</span>
-            </div>
-
             <div class="blog-grid" id="blogGrid"></div>
         </main>
     </div>
@@ -158,7 +160,7 @@
                     <li><a href="index.html?cat=hoa-cai-ao">▸ Hoa Cài Áo Đại Biểu</a></li>
                     <li><a href="index.html?cat=huy-hieu-tron">▸ Huy Hiệu Tròn &amp; Lá Cờ</a></li>
                     <li><a href="index.html?cat=bang-ten">▸ Bảng Tên - Thẻ Tên</a></li>
-                    <li><a href="blog.html">▸ Blog Kiến thức SEO &amp; GEO</a></li>
+                    <li><a href="blog/">▸ Blog Kiến thức &amp; Hướng dẫn</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -245,7 +247,7 @@
                 <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
                     <a href="${blogUrl}" class="card-thumb-wrap">
                         <span class="cat-badge">${escapeHTML(BLOG_TOPIC_NAMES[b.topic] || 'Kiến thức')}</span>${stateLabel ? `<span class="cat-badge" style="left:auto;right:8px;background:#92400e;">${stateLabel}</span>` : ''}
-                        <img src="${escapeHTML(b.thumb || 'assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp')}" alt="${escapeHTML(b.thumbAlt || b.title)}" class="card-thumb" width="800" height="600" loading="lazy" decoding="async" itemprop="image">
+                        <img src="${escapeHTML(b.thumb || 'assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp')}" alt="${escapeHTML(b.thumbAlt || b.title)}" class="card-thumb" width="800" height="600" loading="lazy" decoding="async" itemprop="image">
                     </a>
                     <div class="card-body">
                         <h2 style="font-size:1.02rem;">
@@ -265,11 +267,9 @@
         window.addEventListener('DOMContentLoaded', async () => {
             await ensureDefaultCMSData();
             Analytics.recordVisit('/blog.html');
-            if (AuthSecurity.isAuthenticated()) {
-                const hb = document.getElementById('adminHeaderBtn');
-                hb.innerHTML = `👑 Quản trị (${escapeHTML(currentUser.username)})`;
-                hb.setAttribute('href', AdminLinks.blogTab());
-                document.getElementById('blogAdminBar').style.display = 'flex';
+            if (typeof AdminLinks !== 'undefined') {
+                AdminLinks.mountHeaderBtn(AdminLinks.blogTab());
+                AdminLinks.mountBlogBar(document.getElementById('blogGrid'));
             }
             renderStaticPagesBar();
             renderBlogGrid();

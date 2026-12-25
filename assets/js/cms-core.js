@@ -954,7 +954,7 @@ ${relatedHtml}
         const descText = record.metaDesc || record.directAnswer || `${record.title} - Thông tin chính thức từ xưởng sản xuất Cờ Hoa Việt. Hotline HN: 0975 121 636 - HCM: 0906 111 852.`;
 
         const toAbsUrl = (u) => {
-            if (!u || String(u).startsWith('data:')) return `${domain}/${record.thumbUploadPath || 'assets/uploads/hoa-cai-ao-dai-bieu-hoacaiaodaibieu-1.webp'}`;
+            if (!u || String(u).startsWith('data:')) return `${domain}/${record.thumbUploadPath || 'assets/uploads/hoa-cai-ao-dai-bieu-no-xep-ly-cohoaviet-007.webp'}`;
             if (/^https?:\/\//i.test(u)) return u;
             return `${domain}/${String(u).replace(/^\/+/, '')}`;
         };
@@ -967,6 +967,15 @@ ${relatedHtml}
         };
         Object.entries(ogMap).forEach(([id, val]) => {
             const el = document.getElementById(id);
+            if (el) el.setAttribute('content', val);
+        });
+        const twMap = {
+            'twitter:title': titleText,
+            'twitter:description': descText,
+            'twitter:image': ogMap['og-image']
+        };
+        Object.entries(twMap).forEach(([name, val]) => {
+            const el = document.querySelector(`meta[name="${name}"]`);
             if (el) el.setAttribute('content', val);
         });
 
@@ -1023,26 +1032,7 @@ ${relatedHtml}
             }
         }
 
-        const graph = [
-            {
-                '@type': ['Organization', 'LocalBusiness'],
-                '@id': `${domain}/#organization`,
-                name: 'Cờ Hoa Việt',
-                url: domain,
-                logo: `${domain}/assets/uploads/icon-512.png`,
-                email: 'hoacaiaodaibieu@gmail.com',
-                taxID: '0107346603',
-                telephone: '+84975121636',
-                address: [
-                    { '@type': 'PostalAddress', streetAddress: '16E, 145 Quan Nhân, Thanh Xuân', addressLocality: 'Hà Nội', addressCountry: 'VN' },
-                    { '@type': 'PostalAddress', streetAddress: '33/59 Lâm Thị Hố, Trung Mỹ Tây', addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }
-                ],
-                contactPoint: [
-                    { '@type': 'ContactPoint', telephone: '+84975121636', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' },
-                    { '@type': 'ContactPoint', telephone: '+84906111852', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' }
-                ]
-            }
-        ];
+        const graph = [...this.buildOrgAndBranchGraph(domain)];
 
         const breadcrumbItems = [
             { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${domain}/` }
@@ -1134,27 +1124,59 @@ ${relatedHtml}
         schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
     },
 
-    injectHomeSeoGeoMetadata(posts = []) {
-        const domain = 'https://hoacaiaodaibieu.vn';
-        const graph = [
+    buildOrgAndBranchGraph(domain = 'https://hoacaiaodaibieu.vn') {
+        return [
             {
-                '@type': ['Organization', 'LocalBusiness'],
+                '@type': 'Organization',
                 '@id': `${domain}/#organization`,
                 name: 'Cờ Hoa Việt',
-                url: domain,
+                url: `${domain}/`,
                 logo: `${domain}/assets/uploads/icon-512.png`,
                 email: 'hoacaiaodaibieu@gmail.com',
                 taxID: '0107346603',
                 telephone: '+84975121636',
-                address: [
-                    { '@type': 'PostalAddress', streetAddress: '16E, 145 Quan Nhân, Thanh Xuân', addressLocality: 'Hà Nội', addressCountry: 'VN' },
-                    { '@type': 'PostalAddress', streetAddress: '33/59 Lâm Thị Hố, Trung Mỹ Tây', addressLocality: 'TP. Hồ Chí Minh', addressCountry: 'VN' }
-                ],
                 contactPoint: [
                     { '@type': 'ContactPoint', telephone: '+84975121636', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' },
                     { '@type': 'ContactPoint', telephone: '+84906111852', contactType: 'sales', areaServed: 'VN', availableLanguage: 'Vietnamese' }
                 ]
             },
+            {
+                '@type': 'LocalBusiness',
+                '@id': `${domain}/#branch-hanoi`,
+                name: 'Cờ Hoa Việt – Cơ sở Hà Nội',
+                url: `${domain}/`,
+                image: `${domain}/assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet.webp`,
+                telephone: '+84975121636',
+                parentOrganization: { '@id': `${domain}/#organization` },
+                address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: '16E, 145 Quan Nhân, Thanh Xuân',
+                    addressLocality: 'Hà Nội',
+                    addressCountry: 'VN'
+                }
+            },
+            {
+                '@type': 'LocalBusiness',
+                '@id': `${domain}/#branch-hcm`,
+                name: 'Cờ Hoa Việt – Cơ sở TP.HCM',
+                url: `${domain}/`,
+                image: `${domain}/assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet.webp`,
+                telephone: '+84906111852',
+                parentOrganization: { '@id': `${domain}/#organization` },
+                address: {
+                    '@type': 'PostalAddress',
+                    streetAddress: '33/59 Lâm Thị Hố, Trung Mỹ Tây',
+                    addressLocality: 'TP. Hồ Chí Minh',
+                    addressCountry: 'VN'
+                }
+            }
+        ];
+    },
+
+    injectHomeSeoGeoMetadata(posts = []) {
+        const domain = 'https://hoacaiaodaibieu.vn';
+        const graph = [
+            ...this.buildOrgAndBranchGraph(domain),
             {
                 '@type': 'WebSite',
                 '@id': `${domain}/#website`,
@@ -1188,16 +1210,7 @@ ${relatedHtml}
     injectBlogIndexSeoGeoMetadata(blogs = []) {
         const domain = 'https://hoacaiaodaibieu.vn';
         const graph = [
-            {
-                '@type': ['Organization', 'LocalBusiness'],
-                '@id': `${domain}/#organization`,
-                name: 'Cờ Hoa Việt',
-                url: domain,
-                logo: `${domain}/assets/uploads/icon-512.png`,
-                email: 'hoacaiaodaibieu@gmail.com',
-                taxID: '0107346603',
-                telephone: '+84975121636'
-            },
+            ...this.buildOrgAndBranchGraph(domain),
             {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
@@ -1640,7 +1653,75 @@ const ContentStatus = {
 const AdminLinks = {
     editBlog(blog) { return 'admin.html?editBlog=' + encodeURIComponent(blog && blog.id != null ? blog.id : ''); },
     newBlog() { return 'admin.html?newBlog=1'; },
-    blogTab() { return 'admin.html?tab=blogs'; }
+    blogTab() { return 'admin.html?tab=blogs'; },
+    mountHeaderBtn(href = 'admin.html') {
+        if (window.__PRERENDER__ || !AuthSecurity.isAuthenticated()) return;
+        const actions = document.querySelector('.header-actions');
+        if (!actions || document.getElementById('adminHeaderBtn')) return;
+        const a = document.createElement('a');
+        a.id = 'adminHeaderBtn';
+        a.href = href;
+        a.className = 'btn-admin-link';
+        a.textContent = `👑 Quản trị (${currentUser.username})`;
+        const menuBtn = actions.querySelector('.mobile-menu-btn');
+        if (menuBtn) actions.insertBefore(a, menuBtn);
+        else actions.appendChild(a);
+    },
+    mountViewBadge(containerEl, views, label = 'Lượt xem (Admin)') {
+        if (window.__PRERENDER__ || !AuthSecurity.isAuthenticated() || !containerEl) return;
+        const existing = containerEl.querySelector('.admin-view-pill');
+        if (existing) existing.remove();
+        const span = document.createElement('span');
+        span.className = 'admin-view-pill';
+        span.style.cssText = 'display:inline-block; background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:20px; font-weight:700; font-size:0.82rem;';
+        const strong = document.createElement('strong');
+        strong.textContent = Number(views || 0).toLocaleString();
+        span.append(`👁️ ${label}: `, strong);
+        containerEl.appendChild(span);
+    },
+    mountBlogBar(beforeEl) {
+        if (window.__PRERENDER__ || !AuthSecurity.isAuthenticated() || !beforeEl) return;
+        if (document.getElementById('blogAdminBar')) return;
+        const bar = document.createElement('div');
+        bar.id = 'blogAdminBar';
+        bar.style.cssText = 'display:flex; background:#fffbeb; border:1px solid #fcd34d; border-radius:8px; padding:10px 14px; margin-bottom:14px; align-items:center; gap:10px; flex-wrap:wrap; font-size:0.88rem;';
+        const title = document.createElement('strong');
+        title.style.color = '#92400e';
+        title.textContent = '👑 Chế độ quản trị:';
+        const btnNew = document.createElement('a');
+        btnNew.href = this.newBlog();
+        btnNew.style.cssText = 'background:#16a34a; color:#fff; text-decoration:none; padding:6px 12px; border-radius:6px; font-weight:700;';
+        btnNew.textContent = '➕ Viết bài mới';
+        const btnAll = document.createElement('a');
+        btnAll.href = this.blogTab();
+        btnAll.style.cssText = 'background:#0284c7; color:#fff; text-decoration:none; padding:6px 12px; border-radius:6px; font-weight:700;';
+        btnAll.textContent = '📋 Quản lý tất cả bài';
+        const note = document.createElement('span');
+        note.style.color = '#78350f';
+        note.textContent = 'Bấm “✏️ Sửa” trên từng bài để mở thẳng màn chỉnh sửa trong CMS.';
+        bar.append(title, btnNew, btnAll, note);
+        beforeEl.parentNode.insertBefore(bar, beforeEl);
+    },
+    mountBlogEditControls(metaBarEl, blog) {
+        if (window.__PRERENDER__ || !AuthSecurity.isAuthenticated() || !blog) return;
+        const editUrl = this.editBlog(blog);
+        if (metaBarEl && !document.getElementById('adminBlogEditWrap')) {
+            const a = document.createElement('a');
+            a.id = 'adminBlogEditWrap';
+            a.href = editUrl;
+            a.style.cssText = 'display:inline-block; background:#f59e0b; color:#fff; text-decoration:none; padding:3px 12px; border-radius:20px; font-weight:700;';
+            a.textContent = '✏️ Sửa bài này trong CMS';
+            metaBarEl.appendChild(a);
+        }
+        if (!document.getElementById('adminEditBlogPill')) {
+            const pill = document.createElement('a');
+            pill.id = 'adminEditBlogPill';
+            pill.href = editUrl;
+            pill.style.cssText = 'display:inline-block; position:fixed; left:12px; bottom:72px; z-index:950; background:#f59e0b; color:#fff; text-decoration:none; padding:10px 16px; border-radius:30px; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.3);';
+            pill.textContent = '✏️ Sửa bài này';
+            document.body.appendChild(pill);
+        }
+    }
 };
 
 const PostManager = {
@@ -2390,7 +2471,7 @@ async function ensureDefaultCMSData() {
                 slug: 'hoa-cai-ao-dai-bieu',
                 promoBadge: '⭐ XƯỞNG SẢN XUẤT TRỰC TIẾP - CHIẾT KHẤU CAO CHO ĐẠI HỘI & SỰ KIỆN',
                 metaDesc: 'Báo giá gốc tận xưởng hoa cài áo đại biểu nơ 8 cánh, hoa sự kiện, huy hiệu tròn in logo, bảng tên nhân viên & thẻ tên. Thiết kế miễn phí, giao nhanh HN & HCM.',
-                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet-1.webp',
+                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet.webp',
                 views: 156,
                 content: `
                     <h2>1. Báo Giá Hoa Cài Áo Đại Biểu & Hoa Sự Kiện Sản Xuất Tại Xưởng</h2>
@@ -2442,9 +2523,9 @@ async function ensureDefaultCMSData() {
                 geoQuestion: 'Hoa cài áo đại biểu là gì và thường dùng trong những sự kiện nào?',
                 directAnswer: 'Hoa cài áo đại biểu là phụ kiện nhận diện trang trọng gắn trên ngực áo đại biểu, khách mời và ban tổ chức trong đại hội, hội nghị, hội thảo và lễ kỷ niệm. Tại Cờ Hoa Việt, sản phẩm được sản xuất từ ruy băng lụa satin cắt nhiệt sắc nét kết hợp mặt huy hiệu in logo hoặc đuôi nheo theo yêu cầu.',
                 metaDesc: 'Giải đáp hoa cài áo đại biểu là gì, các mẫu hoa hồng đỏ, nơ 8 cánh, nơ xếp ly phổ biến và cách chọn mẫu phù hợp đại hội, hội nghị tại Cờ Hoa Việt.',
-                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp',
-                thumbSeoName: 'hoa-cai-ao-dai-bieu-cohoaviet-1.webp',
-                thumbUploadPath: 'assets/uploads/hoa-cai-ao-dai-bieu-cohoaviet-1.webp',
+                thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp',
+                thumbSeoName: 'hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp',
+                thumbUploadPath: 'assets/uploads/hoa-cai-ao-dai-bieu-co-nhung-mau-nao-cohoaviet-1.webp',
                 thumbAlt: 'Hoa cài áo đại biểu mẫu đẹp - Cờ Hoa Việt sản xuất trực tiếp',
                 thumbCaption: 'Các mẫu hoa cài áo đại biểu ruy băng lụa cắt nhiệt do Cờ Hoa Việt trực tiếp sản xuất cho đại hội và hội nghị.',
                 relatedProductSlugs: ['hoa-cai-ao-dai-bieu-hoa-hong-do', 'hoa-cai-ao-dai-bieu-no-8-canh', 'hoa-cai-ao-dai-bieu-no-xep-ly'],
@@ -3534,12 +3615,10 @@ const SEORouter = {
         const idParam = params.get('id');
 
         if (slugParam) {
-            const foundBySlug = posts.find(p => p.slug === slugParam);
-            if (foundBySlug) return foundBySlug;
+            return posts.find(p => p.slug === slugParam) || null;
         }
         if (idParam) {
-            const foundById = posts.find(p => String(p.id) === String(idParam) || p.slug === idParam);
-            if (foundById) return foundById;
+            return posts.find(p => String(p.id) === String(idParam) || p.slug === idParam) || null;
         }
 
         const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -3547,6 +3626,7 @@ const SEORouter = {
         if (lastSegment && !lastSegment.endsWith('.html')) {
             const foundInPath = posts.find(p => p.slug === lastSegment);
             if (foundInPath) return foundInPath;
+            return null;
         }
 
         return posts[0];
@@ -3563,12 +3643,10 @@ const SEORouter = {
         const idParam = params.get('id');
 
         if (slugParam) {
-            const found = pages.find(pg => pg.slug === slugParam);
-            if (found) return found;
+            return pages.find(pg => pg.slug === slugParam) || null;
         }
         if (idParam) {
-            const found = pages.find(pg => String(pg.id) === String(idParam) || pg.slug === idParam);
-            if (found) return found;
+            return pages.find(pg => String(pg.id) === String(idParam) || pg.slug === idParam) || null;
         }
 
         const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -3576,6 +3654,7 @@ const SEORouter = {
         if (lastSegment && !lastSegment.endsWith('.html')) {
             const foundInPath = pages.find(pg => pg.slug === lastSegment);
             if (foundInPath) return foundInPath;
+            return null;
         }
 
         return pages[0];
