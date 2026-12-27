@@ -1041,19 +1041,71 @@ ${relatedHtml}
             const catName = (typeof CATEGORY_NAMES !== 'undefined' && CATEGORY_NAMES[record.category]) || 'Sản phẩm';
             breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: catName, item: `${domain}/?cat=${encodeURIComponent(record.category || 'all')}` });
             breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: record.title, item: fullUrl });
-            graph.push({
-                '@type': 'Product',
-                name: record.title,
-                sku: record.slug || String(record.id || ''),
-                category: catName,
-                description: descText,
-                url: fullUrl,
-                image: images,
-                brand: { '@type': 'Brand', name: 'Cờ Hoa Việt' },
-                manufacturer: { '@id': `${domain}/#organization` },
-                material: record.material || undefined,
-                color: record.colors || undefined
-            });
+
+            // Chỉ khai báo @type: Product (Rich Results) khi có dữ liệu thật hợp lệ:
+            // offers (giá thực > 0 + priceCurrency) HOẶC review HOẶC aggregateRating hiển thị công khai.
+            // Các sản phẩm báo giá theo yêu cầu không có giá/đánh giá thật sẽ dùng WebPage để tuân thủ chính sách Google.
+            const priceCurrency = String(record.priceCurrency || 'VND').trim().toUpperCase();
+            const priceStr = record.price !== undefined && record.price !== null ? String(record.price).trim().replace(/\s+/g, '') : '';
+            const normalizedPrice = priceCurrency === 'VND' && /^\d{1,3}(\.\d{3})+$/.test(priceStr)
+                ? priceStr.replace(/\./g, '')
+                : priceStr.replace(/,/g, '');
+            const rawPrice = normalizedPrice !== '' ? Number(normalizedPrice) : NaN;
+            const hasValidOffer = Number.isFinite(rawPrice) && rawPrice > 0 && /^[A-Z]{3}$/.test(priceCurrency);
+            const hasValidReview = Array.isArray(record.reviews) && record.reviews.length > 0 && record.reviews.every(r => r && r['@type'] === 'Review' && r.reviewRating && Number(r.reviewRating.ratingValue) > 0 && r.author);
+            const hasValidAggRating = Boolean(
+                record.aggregateRating &&
+                Number(record.aggregateRating.ratingValue) > 0 &&
+                Number(record.aggregateRating.reviewCount) > 0
+            );
+
+            if (hasValidOffer || hasValidReview || hasValidAggRating) {
+                const productNode = {
+                    '@type': 'Product',
+                    name: record.title,
+                    sku: record.slug || String(record.id || ''),
+                    category: catName,
+                    description: descText,
+                    url: fullUrl,
+                    image: images,
+                    brand: { '@type': 'Brand', name: 'Cờ Hoa Việt' },
+                    manufacturer: { '@id': `${domain}/#organization` },
+                    material: record.material || undefined,
+                    color: record.colors || undefined
+                };
+                if (hasValidOffer) {
+                    const offer = {
+                        '@type': 'Offer',
+                        url: fullUrl,
+                        priceCurrency: priceCurrency,
+                        price: rawPrice
+                    };
+                    if (record.availability) {
+                        offer.availability = /^https?:\/\//i.test(record.availability)
+                            ? record.availability
+                            : `https://schema.org/${record.availability}`;
+                    }
+                    productNode.offers = offer;
+                }
+                if (hasValidReview) productNode.review = record.reviews;
+                if (hasValidAggRating) {
+                    productNode.aggregateRating = {
+                        '@type': 'AggregateRating',
+                        ratingValue: Number(record.aggregateRating.ratingValue),
+                        reviewCount: Number(record.aggregateRating.reviewCount)
+                    };
+                }
+                graph.push(productNode);
+            } else {
+                graph.push({
+                    '@type': 'WebPage',
+                    name: record.title,
+                    description: descText,
+                    url: fullUrl,
+                    primaryImageOfPage: images[0] || undefined,
+                    publisher: { '@id': `${domain}/#organization` }
+                });
+            }
         } else if (type === 'blog') {
             breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Blog Kiến Thức', item: `${domain}/blog/` });
             breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: record.title, item: fullUrl });
