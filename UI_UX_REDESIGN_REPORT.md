@@ -13,7 +13,7 @@
 - **Trang sản phẩm (`/sanpham/{slug}/`):** Above-the-fold 2 cột (Gallery ảnh lớn + thumbnail strip + Lightbox có phím mũi tên & Escape bên trái; Breadcrumb + H1 + Mô tả + Bảng quy cách + CTA Zalo/HN/HCM bên phải) → Nội dung chi tiết đầy đủ từ `data.json` + sidebar cố định → FAQ accordion `<details><summary>` → 4 sản phẩm liên quan.
 - **Trang Landing Page (`/{slug}/`):** Hero nền đỏ đô trang trọng + Trust strip + Nội dung chi tiết giữ nguyên + FAQ `<details>` + 4 sản phẩm liên quan.
 - **Trang Blog (`/blog/` & `/blog/{slug}/`):** Bộ lọc chủ đề + tìm kiếm + Geo Direct Answer Box + nội dung đầy đủ + FAQ `<details>` + sản phẩm gợi ý & bài viết khác.
-- **Trang Liên hệ mới (`/lien-he/`):** 2 cơ sở HN & TP.HCM, liên kết Google Maps, MST `0107346603`, email chuẩn `hoacaiaodaibieu@gmail.com`, form soạn yêu cầu báo giá rõ ràng (không giả lập gửi backend).
+- **Trang Liên hệ mới (`/lien-he/`):** 2 cơ sở HN & TP.HCM, liên kết Google Maps, MST `0107346603`, email chuẩn `hoacaidaibieu@gmail.com`, form soạn yêu cầu báo giá rõ ràng (không giả lập gửi backend).
 
 ## 3. Khả năng truy cập (Accessibility)
 - Có `.skip-link` bỏ qua điều hướng, `:focus-visible` màu vàng đồng rõ ràng, `aria-label` đầy đủ cho nút icon/nav/gallery/lightbox, bảng bọc `.table-scroll` cuộn ngang trên mobile, FAQ `<details>` hoạt động không cần JS, 100% ảnh có `alt` mô tả và `width`/`height`.

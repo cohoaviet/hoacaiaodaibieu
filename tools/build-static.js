@@ -20,7 +20,7 @@ const MARKER = 'cohoaviet';
 const BRAND = {
   name: 'Cờ Hoa Việt',
   domain: SITE,
-  email: 'hoacaiaodaibieu@gmail.com',
+  email: 'hoacaidaibieu@gmail.com',
   taxID: '0107346603',
   hnPhone: '0975 121 636',
   hnTel: '+84975121636',
@@ -182,8 +182,8 @@ function orgGraph() {
 // Convert relative URLs inside HTML content to root-relative clean paths
 function normalizeContentHtml(html) {
   let out = String(html || '');
-  // Fix legacy typo email if ever present
-  out = out.replace(/hoacaidaibieu@gmail\.com/g, BRAND.email);
+  // Preserve verified business email hoacaidaibieu@gmail.com
+  out = out.replace(/hoacaiaodaibieu@gmail\.com/g, BRAND.email);
   // Ensure assets/uploads/... images use root-relative /assets/uploads/... for zero <base> dependency
   out = out.replace(/src="assets\/uploads\//g, 'src="/assets/uploads/');
   out = out.replace(/data-upload-path="assets\/uploads\//g, 'data-upload-path="/assets/uploads/');
@@ -1308,7 +1308,7 @@ function buildContactPage() {
 
   return renderShell({
     title: 'Liên Hệ & Báo Giá Xưởng Cờ Hoa Việt | HN & TP.HCM',
-    description: 'Liên hệ xưởng sản xuất Cờ Hoa Việt tại Hà Nội (0975 121 636) và TP.HCM (0906 111 852). Email: hoacaiaodaibieu@gmail.com, MST: 0107346603.',
+    description: `Liên hệ xưởng sản xuất Cờ Hoa Việt tại Hà Nội (0975 121 636) và TP.HCM (0906 111 852). Email: ${BRAND.email}, MST: 0107346603.`,
     canonical,
     schemaGraph,
     activeNav: 'lien-he',

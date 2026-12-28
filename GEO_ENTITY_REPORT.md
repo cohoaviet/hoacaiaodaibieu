@@ -6,7 +6,7 @@
 - **Thương hiệu:** Cờ Hoa Việt
 - **Tên miền chính thức:** `https://hoacaiaodaibieu.vn/`
 - **Mã số thuế:** `0107346603`
-- **Email chính thức:** `hoacaiaodaibieu@gmail.com` *(đã sửa toàn bộ lỗi sai `hoacaidaibieu@gmail.com`)*
+- **Email chính thức:** `hoacaidaibieu@gmail.com` *(đã xác nhận và đồng bộ trên toàn bộ website)*
 - **Cơ sở 1 – Hà Nội:** `16E, 145 Quan Nhân, Thanh Xuân, Hà Nội` — Ms.Thuỷ `0975 121 636` (Hỗ trợ: Mr.Tiện `0377 548 632`)
 - **Cơ sở 2 – TP.HCM:** `33/59 Lâm Thị Hố, Trung Mỹ Tây, TP. Hồ Chí Minh` — Ms.Ngọc `0906 111 852`
 - **Zalo:** `https://zalo.me/0975121636`
