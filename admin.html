@@ -4490,18 +4490,19 @@
                 const maxOf = arr => arr.length ? Math.max(...arr.map(ts)) : 0;
                 const latestAll = maxOf([...posts, ...blogs, ...pages]) || Date.now();
                 const rows = [], seen = new Set();
-                const add = (path, time, freq, prio) => {
+                const add = (path, time) => {
                     const loc = this.SITE + path;
                     if (seen.has(loc)) return;
                     seen.add(loc);
-                    rows.push({ loc, date: this._isoDate(time || latestAll), freq, prio });
+                    rows.push({ loc, date: this._isoDate(time || latestAll) });
                 };
-                add('/', latestAll, 'daily', '1.0');
-                if (blogs.length) add('/blog/', maxOf(blogs), 'weekly', '0.7');
-                pages.forEach(x => add(SEORouter.getPagePrettyPath(x), ts(x), 'weekly', '0.9'));
-                posts.forEach(x => add(SEORouter.getPostPrettyPath(x), ts(x), 'weekly', '0.8'));
-                blogs.forEach(x => add(SEORouter.getBlogPrettyPath(x), ts(x), 'weekly', '0.7'));
-                const body = rows.map(r => `   <url>\n      <loc>${this._xml(r.loc)}</loc>\n      <lastmod>${r.date}</lastmod>\n      <changefreq>${r.freq}</changefreq>\n      <priority>${r.prio}</priority>\n   </url>`).join('\n');
+                add('/', latestAll);
+                pages.forEach(x => add(SEORouter.getPagePrettyPath(x), ts(x)));
+                posts.forEach(x => add(SEORouter.getPostPrettyPath(x), ts(x)));
+                if (blogs.length) add('/blog/', maxOf(blogs));
+                blogs.forEach(x => add(SEORouter.getBlogPrettyPath(x), ts(x)));
+                add('/lien-he/', latestAll);
+                const body = rows.map(r => `  <url>\n    <loc>${this._xml(r.loc)}</loc>\n    <lastmod>${r.date}</lastmod>\n  </url>`).join('\n');
                 return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
             },
 

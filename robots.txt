@@ -1,9 +1,25 @@
+# robots.txt — hoacaiaodaibieu.vn (Cờ Hoa Việt)
+# Phân biệt rõ Search/Retrieval Bots và Admin/Private tools.
+# Lưu ý: Không Disallow các template (post-detail.html, blog-detail.html, page.html, blog.html)
+# để crawler có thể đọc thẻ <meta name="robots" content="noindex, follow"> trên các file đó.
+
+# 1. Trình thu thập tìm kiếm truyền thống
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /ads-tracker.html
 
-# AI Search & GEO Optimization
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+Disallow: /ads-tracker.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin.html
+Disallow: /ads-tracker.html
+
+# 2. Bot tìm kiếm & truy xuất theo yêu cầu người dùng (AI Search / Retrieval)
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin.html
@@ -19,12 +35,33 @@ Allow: /
 Disallow: /admin.html
 Disallow: /ads-tracker.html
 
-User-agent: ClaudeBot
+User-agent: Claude-Web
 Allow: /
 Disallow: /admin.html
 Disallow: /ads-tracker.html
 
-User-agent: Claude-Web
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin.html
+Disallow: /ads-tracker.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /admin.html
+Disallow: /ads-tracker.html
+
+User-agent: PhindBot
+Allow: /
+Disallow: /admin.html
+Disallow: /ads-tracker.html
+
+# 3. Bot thu thập dữ liệu phục vụ AI / huấn luyện mô hình (đang mở công khai cho nội dung giới thiệu sản phẩm)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin.html
+Disallow: /ads-tracker.html
+
+User-agent: ClaudeBot
 Allow: /
 Disallow: /admin.html
 Disallow: /ads-tracker.html
@@ -44,25 +81,9 @@ Allow: /
 Disallow: /admin.html
 Disallow: /ads-tracker.html
 
-User-agent: DuckAssistBot
-Allow: /
-Disallow: /admin.html
-Disallow: /ads-tracker.html
-
-User-agent: YouBot
-Allow: /
-Disallow: /admin.html
-Disallow: /ads-tracker.html
-
 User-agent: Amazonbot
 Allow: /
 Disallow: /admin.html
 Disallow: /ads-tracker.html
 
-User-agent: PhindBot
-Allow: /
-Disallow: /admin.html
-Disallow: /ads-tracker.html
-
 Sitemap: https://hoacaiaodaibieu.vn/sitemap.xml
-

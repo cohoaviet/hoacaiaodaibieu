@@ -172,11 +172,12 @@ function buildSitemap(posts, blogs, pages) {
     const rows = [], seen = new Set();
     const add = (p, t) => { const loc = SITE + p; if (!seen.has(loc)) { seen.add(loc); rows.push({ loc, d: iso(t || latestAll) }); } };
     add('/', latestAll);
-    if (blogs.length) add('/blog/', maxOf(blogs));
     pages.forEach(x => add(`/${slugOf(x)}/`, ts(x)));
     posts.forEach(x => add(`/sanpham/${slugOf(x)}/`, ts(x)));
+    if (blogs.length) add('/blog/', maxOf(blogs));
     blogs.forEach(x => add(`/blog/${slugOf(x)}/`, ts(x)));
-    const body = rows.map(r => `   <url>\n      <loc>${xml(r.loc)}</loc>\n      <lastmod>${r.d}</lastmod>\n   </url>`).join('\n');
+    if (fs.existsSync(path.join(ROOT, 'lien-he', 'index.html'))) add('/lien-he/', latestAll);
+    const body = rows.map(r => `  <url>\n    <loc>${xml(r.loc)}</loc>\n    <lastmod>${r.d}</lastmod>\n  </url>`).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 

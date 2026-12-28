@@ -1,0 +1,67 @@
+/* Cờ Hoa Việt — Design Tokens (hoacaiaodaibieu.vn) */
+:root {
+  /* Brand Palette */
+  --color-brand: #8B1E24;
+  --color-brand-dark: #5F1317;
+  --color-brand-hover: #73181D;
+  --color-brand-soft: #FAF3F3;
+  --color-brand-border: #E8CFCF;
+
+  /* Accent */
+  --color-gold: #C59A3D;
+  --color-gold-dark: #9D7625;
+  --color-gold-soft: #FDF8EC;
+  --color-gold-border: #EAD8AC;
+
+  /* Action */
+  --color-zalo: #0068FF;
+  --color-zalo-dark: #0052CC;
+  --color-success: #166534;
+  --color-success-soft: #F0FDF4;
+
+  /* Neutrals */
+  --color-bg: #FAF9F7;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F4F1EC;
+  --color-ink: #1C1917;
+  --color-ink-soft: #3F3A36;
+  --color-muted: #57534E;
+  --color-border: #E7E2DC;
+  --color-border-strong: #D6CFC7;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-3xl: clamp(1.75rem, 3.2vw, 2.5rem);
+
+  /* Spacing (4/8px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Shape & Elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08);
+  --shadow-lg: 0 16px 40px rgba(28, 25, 23, 0.14);
+
+  /* Layout */
+  --container: 1240px;
+  --header-h: 70px;
+  --mobile-bar-h: 62px;
+}
