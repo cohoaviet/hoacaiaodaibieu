@@ -36,7 +36,7 @@
       if (previewEl) previewEl.textContent = msg;
       if (mailLink) {
         const subject = encodeURIComponent('Yêu cầu báo giá – hoacaiaodaibieu.vn');
-        mailLink.setAttribute('href', 'mailto:hoacaiaodaibieu@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(msg));
+        mailLink.setAttribute('href', 'mailto:hoacaidaibieu@gmail.com?subject=' + subject + '&body=' + encodeURIComponent(msg));
       }
       if (zaloLink) {
         zaloLink.setAttribute('href', 'https://zalo.me/0975121636');

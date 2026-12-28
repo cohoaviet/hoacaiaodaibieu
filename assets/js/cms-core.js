@@ -1184,7 +1184,7 @@ ${relatedHtml}
                 name: 'Cờ Hoa Việt',
                 url: `${domain}/`,
                 logo: `${domain}/assets/uploads/icon-512.png`,
-                email: 'hoacaiaodaibieu@gmail.com',
+                email: 'hoacaidaibieu@gmail.com',
                 taxID: '0107346603',
                 telephone: '+84975121636',
                 contactPoint: [
