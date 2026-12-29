@@ -316,14 +316,14 @@ function renderQuoteForm(prefix = 'quote') {
         <textarea class="form-control" id="${prefix}-note" name="note" placeholder="Ghi chú nội dung in chữ, màu ruy băng, loại ghim cài hoặc nam châm..."></textarea>
       </div>
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary btn-lg">Tạo nội dung báo giá</button>
+        <button type="submit" class="btn btn-dark btn-lg">Tạo nội dung báo giá</button>
         <a href="${BRAND.zaloUrl}" target="_blank" rel="noopener" class="btn btn-zalo btn-lg">${SVG.chat} Mở Zalo trực tiếp</a>
       </div>
       <div class="form-result" role="status" aria-live="polite">
         <strong>Đã soạn xong nội dung yêu cầu (chưa gửi đi).</strong> Vui lòng bấm sao chép và gửi qua Zalo hoặc Email bên dưới:
         <pre data-quote-preview></pre>
         <div class="form-actions">
-          <button type="button" class="btn btn-sm btn-primary" data-quote-copy>Sao chép nội dung</button>
+          <button type="button" class="btn btn-sm btn-dark" data-quote-copy>Sao chép nội dung</button>
           <a href="${BRAND.zaloUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-zalo" data-quote-zalo>Mở Zalo gửi ngay</a>
           <a href="mailto:${BRAND.email}" class="btn btn-sm btn-outline" data-quote-mailto>Mở ứng dụng Email</a>
         </div>
@@ -365,7 +365,7 @@ function renderShell({ title, description, canonical, ogType = 'website', ogImag
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
   <meta name="x-prerendered" content="${MARKER}">
-  <meta name="theme-color" content="#8B1E24">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/uploads/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/uploads/icon-192.png">
@@ -584,7 +584,7 @@ function buildHomepage(posts, blogs, pages) {
         <h1 class="hero-title">Hoa Cài Áo Đại Biểu, Huy Hiệu &amp; Bảng Tên Sản Xuất Theo Yêu Cầu</h1>
         <p class="hero-lead">Cờ Hoa Việt cung cấp hoa cài áo đại biểu, hoa cài áo sự kiện, huy hiệu tròn in logo, huy hiệu lá cờ và bảng tên nhân viên cho đại hội, hội nghị, trường học và doanh nghiệp trên toàn quốc.</p>
         <div class="hero-actions">
-          <a href="#san-pham-noi-bat" class="btn btn-primary btn-lg">Xem mẫu sản phẩm</a>
+          <a href="#san-pham-noi-bat" class="btn btn-dark btn-lg">Xem mẫu sản phẩm</a>
           <a href="${BRAND.zaloUrl}" target="_blank" rel="noopener" class="btn btn-zalo btn-lg">${SVG.chat} Báo giá qua Zalo</a>
           <a href="/lien-he/" class="btn btn-outline btn-lg">Liên hệ xưởng</a>
         </div>
@@ -956,7 +956,7 @@ function buildLandingPage(page, allPosts, allPages) {
         <p>${esc(page.metaDesc || '')}</p>
         <div class="hero-actions">
           <a href="${BRAND.zaloUrl}" target="_blank" rel="noopener" class="btn btn-zalo btn-lg">${SVG.chat} Chat Zalo nhận mẫu</a>
-          <a href="tel:${BRAND.hnTelPlain}" class="btn btn-outline btn-lg">${SVG.phone} HN: ${BRAND.hnPhone}</a>
+          <a href="tel:${BRAND.hnTelPlain}" class="btn btn-primary btn-lg">${SVG.phone} HN: ${BRAND.hnPhone}</a>
         </div>
       </div>
       <div class="landing-hero-img">
@@ -986,7 +986,7 @@ function buildLandingPage(page, allPosts, allPages) {
           <p style="font-size:.9rem;margin-bottom:8px;"><strong>HN:</strong> <a href="tel:${BRAND.hnTelPlain}">${BRAND.hnContact} ${BRAND.hnPhone}</a></p>
           <p style="font-size:.9rem;margin-bottom:8px;"><strong>HCM:</strong> <a href="tel:${BRAND.hcmTelPlain}">${BRAND.hcmContact} ${BRAND.hcmPhone}</a></p>
           <p style="font-size:.86rem;color:var(--color-muted);margin-bottom:12px;">Email: <a href="mailto:${BRAND.email}">${BRAND.email}</a></p>
-          <a href="/lien-he/" class="btn btn-primary" style="width:100%;">Soạn yêu cầu báo giá</a>
+          <a href="/lien-he/" class="btn btn-dark" style="width:100%;">Soạn yêu cầu báo giá</a>
         </div>
         <div class="widget">
           <h3>Trang danh mục khác</h3>

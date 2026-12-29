@@ -103,5 +103,5 @@
 
 ## 7. Đề xuất URL mới bổ sung (không làm thay đổi 18 URL cũ)
 
-- **`/lien-he/`** — Trang Liên hệ, bản đồ 2 xưởng (HN & TP.HCM), thông tin MST, email chuẩn `hoacaiaodaibieu@gmail.com` và form yêu cầu báo giá nhanh.
+- **`/lien-he/`** — Trang Liên hệ, bản đồ 2 xưởng (HN & TP.HCM), thông tin MST, email chuẩn `hoacaidaibieu@gmail.com` và form yêu cầu báo giá nhanh.
 - **Giữ nguyên 100%** toàn bộ 18 URL live hiện có — chi tiết tại [SEO_PRESERVATION_PLAN.md](SEO_PRESERVATION_PLAN.md).

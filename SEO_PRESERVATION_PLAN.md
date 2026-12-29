@@ -28,7 +28,7 @@
 | Open Graph & Twitter Card | Có đủ trên các trang live | Kiểm tra `og:image` tuyệt đối HTTPS và kích thước đẹp |
 | Structured Data (JSON-LD) | Có `Organization`, 2× `LocalBusiness`, `WebSite`/`WebPage`/`BlogPosting`/`Blog`, `BreadcrumbList`, `FAQPage` (16 trang) | **Bổ sung `Product` schema** cho 8 trang `/sanpham/*` |
 | Prerender HTML tĩnh | 18/18 có `<meta name="x-prerendered" content="cohoaviet">` | Bắt buộc duy trì prerender HTML tĩnh sau redesign |
-| Email trong Schema vs Footer | Schema đúng (`hoacaiaodaibieu@gmail.com`), **Footer sai** (`hoacaidaibieu@gmail.com`) ở 21 file HTML | **Sửa đồng bộ** để nhất quán NAP/entity SEO |
+| Email trong Schema vs Footer | Schema đúng (`hoacaidaibieu@gmail.com`), **Footer sai** (`hoacaidaibieu@gmail.com`) ở 21 file HTML | **Sửa đồng bộ** để nhất quán NAP/entity SEO |
 | Template `blog.html` | **Thiếu `noindex`** (dựa vào JS redirect về `/blog/`) | Bổ sung `<meta name="robots" content="noindex, follow">` |
 
 ---

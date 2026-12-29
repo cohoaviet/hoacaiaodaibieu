@@ -32,4 +32,4 @@
 - **25 tag trong `assets/data.json`:** Không tạo 25 trang HTML tĩnh trùng lặp; tiếp tục hỗ trợ lọc `/?tag={slug}` và fallback `404.html`.
 - **`sitemap.xml`:** Thống nhất 1 định dạng sạch (`<loc>` + `<lastmod>`) trên cả `tools/build-static.js`, `tools/prerender.js` và `admin.html` (`SitePublisher.buildSitemapXml()`), hiện có 19 URL live, không chứa URL noindex/redirect/legacy/404.
 - **Google Tag Manager (`GTM-WMSC3TD7`):** Bảo toàn trên 100% 19 trang live và cả 4 template.
-- **Email doanh nghiệp:** Đã sửa triệt để `hoacaidaibieu@gmail.com` → `hoacaiaodaibieu@gmail.com` trên toàn bộ trang live và template.
+- **Email doanh nghiệp:** Đã sửa triệt để `hoacaidaibieu@gmail.com` → `hoacaidaibieu@gmail.com` trên toàn bộ trang live và template.

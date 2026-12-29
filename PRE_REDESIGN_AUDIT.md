@@ -34,7 +34,7 @@
 ### Critical (Nghiêm trọng)
 | Lỗi | File liên quan | Vị trí | Nguyên nhân | Tác động | Phương án sửa |
 |---|---|---|---|---|---|
-| Email doanh nghiệp sai chính tả (`hoacaidaibieu@gmail.com`) | 21 file HTML (trang chủ, template, sản phẩm, blog, landing page) | Footer & link `mailto:` | Thiếu chữ `o` khi copy template | Mất liên hệ khách hàng B2B, không nhất quán NAP/Entity | **Nhóm A — Tự sửa:** Đổi đồng bộ thành `hoacaiaodaibieu@gmail.com` |
+| Email doanh nghiệp sai chính tả (`hoacaidaibieu@gmail.com`) | 21 file HTML (trang chủ, template, sản phẩm, blog, landing page) | Footer & link `mailto:` | Thiếu chữ `o` khi copy template | Mất liên hệ khách hàng B2B, không nhất quán NAP/Entity | **Nhóm A — Tự sửa:** Đổi đồng bộ thành `hoacaidaibieu@gmail.com` |
 | Không có trang `/lien-he/` độc lập | Toàn website | Cấu trúc URL | Chưa từng tạo | Thiếu trang trust/NAP/ContactPoint cho SEO, GEO & chuyển đổi | **Nhóm A — Tự triển khai:** Bổ sung `/lien-he/index.html` kèm form soạn tin nhắn Zalo minh bạch |
 
 ### High (Cao)

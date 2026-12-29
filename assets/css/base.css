@@ -1,4 +1,4 @@
-/* Cờ Hoa Việt — Base Styles & Reset */
+/* Cờ Hoa Việt — Base Styles V4.0 (Clean White Canvas) */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -32,12 +32,12 @@ img {
 }
 
 a {
-  color: var(--color-brand);
+  color: var(--color-ink);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--color-brand-dark);
+  color: var(--color-brand);
 }
 
 button, input, select, textarea {
@@ -47,7 +47,7 @@ button, input, select, textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
@@ -67,7 +67,7 @@ button, input, select, textarea {
   position: fixed;
   top: -100%;
   left: var(--space-4);
-  background: var(--color-brand);
+  background: var(--color-heading);
   color: #fff;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
@@ -88,10 +88,11 @@ button, input, select, textarea {
 
 main {
   flex: 1;
+  background: var(--color-bg);
 }
 
 h1, h2, h3, h4 {
-  color: var(--color-ink);
+  color: var(--color-heading);
   line-height: 1.28;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -104,18 +105,14 @@ h3 { font-size: var(--text-lg); }
 
 .section {
   padding: var(--space-12) 0;
+  background: var(--color-bg);
 }
 
-.section-alt {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
+.section-alt,
 .section-warm {
-  background: var(--color-surface-alt);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
 }
 
 .section-head {
@@ -133,7 +130,7 @@ h3 { font-size: var(--text-lg); }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--color-brand);
+  color: var(--color-muted);
   margin-bottom: var(--space-2);
 }
 
@@ -149,10 +146,11 @@ h3 { font-size: var(--text-lg); }
   gap: 6px;
   font-weight: 600;
   font-size: var(--text-sm);
-  color: var(--color-brand);
+  color: var(--color-ink);
   white-space: nowrap;
 }
 .link-arrow:hover {
+  color: var(--color-brand);
   text-decoration: underline;
 }
 

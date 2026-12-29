@@ -1,33 +1,43 @@
-/* Cờ Hoa Việt — Design Tokens (hoacaiaodaibieu.vn) */
+/* Cờ Hoa Việt — Design Tokens V4.0 (Light, Clean, Minimal-Red B2B Palette) */
 :root {
-  /* Brand Palette */
+  /* Core Light Palette (V4.0) */
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-bg-soft: #F7F8FA;
+  --color-surface-alt: #F7F8FA;
+  --color-ink: #222222;
+  --color-heading: #1C1917;
+  --color-ink-soft: #374151;
+  --color-muted: #666666;
+  --color-border: #E5E7EB;
+  --color-border-light: #F0F1F3;
+  --color-border-strong: #D1D5DB;
+
+  /* Muted Brand Accent (used sparingly for logo, active borders, tiny accents) */
   --color-brand: #8B1E24;
-  --color-brand-dark: #5F1317;
+  --color-brand-dark: #6F191E;
   --color-brand-hover: #73181D;
-  --color-brand-soft: #FAF3F3;
+  --color-brand-soft: #FAF5F5;
   --color-brand-border: #E8CFCF;
 
-  /* Accent */
-  --color-gold: #C59A3D;
-  --color-gold-dark: #9D7625;
-  --color-gold-soft: #FDF8EC;
-  --color-gold-border: #EAD8AC;
-
-  /* Action */
+  /* Preserved Call & Zalo Button Tokens (DO NOT CHANGE) */
+  --color-call-hn-bg: #8B1E24;
+  --color-call-hn-hover: #73181D;
+  --color-call-hcm-mobile-bg: #FAF3F3;
+  --color-call-hcm-mobile-border: #E8CFCF;
+  --color-call-hcm-desktop-border: #D6CFC7;
   --color-zalo: #0068FF;
   --color-zalo-dark: #0052CC;
+
+  /* Subtle Neutral Accent */
+  --color-gold: #B88B32;
+  --color-gold-dark: #8E6A20;
+  --color-gold-soft: #FAF8F3;
+  --color-gold-border: #E6DCC6;
+
+  /* Semantic */
   --color-success: #166534;
   --color-success-soft: #F0FDF4;
-
-  /* Neutrals */
-  --color-bg: #FAF9F7;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F4F1EC;
-  --color-ink: #1C1917;
-  --color-ink-soft: #3F3A36;
-  --color-muted: #57534E;
-  --color-border: #E7E2DC;
-  --color-border-strong: #D6CFC7;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -37,7 +47,7 @@
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
   --text-2xl: clamp(1.375rem, 2.2vw, 1.75rem);
-  --text-3xl: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-3xl: clamp(1.75rem, 3.2vw, 2.45rem);
 
   /* Spacing (4/8px scale) */
   --space-1: 4px;
@@ -56,9 +66,9 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
-  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.08);
-  --shadow-lg: 0 16px 40px rgba(28, 25, 23, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.12);
 
   /* Layout */
   --container: 1240px;

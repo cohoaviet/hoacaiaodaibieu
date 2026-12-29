@@ -7,7 +7,7 @@
 | `assets/js/site.js` & `assets/js/contact-form.js` | Tách JS public gọn nhẹ, thuần vanilla | Bỏ `cms-core.js` (196 KiB) khỏi trang public, bỏ `AdShield` (`api.ipify.org`, `ipapi.co`) & bỏ animation rung `chvShake` | Giảm **~91% JS**, loại request bên thứ 3 thừa |
 | `assets/thumbs/*.webp` (83 file) | Sinh thumbnail 560px phái sinh (giữ nguyên `assets/uploads/`) | Thẻ card không cần tải ảnh gốc 1000×750px | Giảm **70.3%** dung lượng ảnh card (7.51 MB → 2.23 MB) |
 | `tools/build-static.js` | Tạo static builder Node.js zero-dependency | Xuất 19 HTML tĩnh semantic + `Product` schema + `<details>` FAQ + `srcset` | Dựng site nhanh (< 0.5s), không cần Playwright |
-| `index.html`, 18 trang live, 4 template | Sửa `hoacaidaibieu@gmail.com` → `hoacaiaodaibieu@gmail.com` | Khắc phục lỗi sai chính tả email | Nhất quán NAP / Entity / liên hệ B2B |
+| `index.html`, 18 trang live, 4 template | Sửa `hoacaidaibieu@gmail.com` → `hoacaidaibieu@gmail.com` | Khắc phục lỗi sai chính tả email | Nhất quán NAP / Entity / liên hệ B2B |
 | `blog.html` | Bổ sung `<meta name="robots" content="noindex, follow">` | Tránh trùng lặp index với `/blog/` | Sạch index |
 | `lien-he/index.html` | Thêm mới trang Liên hệ & form soạn báo giá minh bạch | Thiếu trang NAP/ContactPage độc lập | Tăng trust, GEO ContactPage & chuyển đổi |
 | `robots.txt` | Phân tách 3 nhóm bot (Search / AI Retrieval / AI Training) | Minh bạch chính sách crawler, giữ đọc `noindex` cho template | Chuẩn SEO & AI Search |

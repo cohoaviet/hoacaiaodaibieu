@@ -21,7 +21,7 @@ Website **hoacaiaodaibieu.vn** (thương hiệu **Cờ Hoa Việt**) là một w
 | CSS chính | `site.css` (34.5 KB, 1.700 dòng) | Có thêm `admin.css` (12.5 KB) |
 | JS chính | `cms-core.js` (200.7 KB, 3.954 dòng) | Bị nhúng nguyên khối trên **mọi** trang public dù phần lớn là code Admin/CMS |
 | Công cụ build/tự động hóa | `tools/prerender.js`, `tools/publish-scheduled.js` | Dùng Playwright + Node.js |
-| Email sai chính tả trong footer | **21 file HTML** | Ghi `hoacaidaibieu@gmail.com` (thiếu chữ `o`) trong khi JSON-LD đúng là `hoacaiaodaibieu@gmail.com` |
+| Email sai chính tả trong footer | **21 file HTML** | Ghi `hoacaidaibieu@gmail.com` (thiếu chữ `o`) trong khi JSON-LD đúng là `hoacaidaibieu@gmail.com` |
 | Schema `Product` trên trang sản phẩm | **0 / 8 trang** | Đang thiếu schema `Product` (mới có `WebPage`, `BreadcrumbList`, `FAQPage`) |
 
 ### Điểm mạnh hiện có (cần giữ vững)
@@ -133,7 +133,7 @@ hoacaiaodaibieu-main_20261228/
   - Dữ liệu hiện có:
     - **Cơ sở 1 Hà Nội:** 16E, 145 Quan Nhân, Thanh Xuân, Hà Nội — `Ms.Thuỷ 0975 121 636` (Hỗ trợ: `Mr.Tiện 0377 548 632`)
     - **Cơ sở 2 TP.HCM:** 33/59 Lâm Thị Hố, Trung Mỹ Tây, TP. Hồ Chí Minh — `Ms.Ngọc 0906 111 852`
-    - **Email đúng:** `hoacaiaodaibieu@gmail.com` (đang bị gõ nhầm thành `hoacaidaibieu@gmail.com` ở 21 file HTML)
+    - **Email đúng:** `hoacaidaibieu@gmail.com` (đang bị gõ nhầm thành `hoacaidaibieu@gmail.com` ở 21 file HTML)
     - **MST:** `0107346603`
 - Chưa có form liên hệ / gửi yêu cầu báo giá trực tuyến (chỉ dùng `tel:`, `mailto:` và `https://zalo.me/0975121636`).
 
