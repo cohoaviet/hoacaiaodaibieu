@@ -1,10 +1,10 @@
 # EMAIL STANDARDIZATION REPORT — hoacaiaodaibieu.vn (V4.0)
 
 > **Email doanh nghiệp chính thức duy nhất:** `hoacaidaibieu@gmail.com`  
-> **Email cũ không được sử dụng:** `hoacaiaodaibieu@gmail.com`
+> **Email cũ không được sử dụng:** `hoacaidaibieu@gmail.com`
 
 ## 1. Kết quả rà soát & chuẩn hóa toàn bộ source code
-| Phạm vi kiểm tra | `hoacaidaibieu@gmail.com` | `hoacaiaodaibieu@gmail.com` | Email khác | Trạng thái |
+| Phạm vi kiểm tra | `hoacaidaibieu@gmail.com` | `hoacaidaibieu@gmail.com` | Email khác | Trạng thái |
 |---|---:|---:|---:|---|
 | 19 trang HTML live (gồm `/lien-he/`) | Đầy đủ trên Header/Footer/Nội dung/JSON-LD | **0** | **0** | Đã kiểm tra và đạt |
 | 4 template (`post-detail`, `blog-detail`, `page`, `blog`) | Đầy đủ | **0** | **0** | Đã kiểm tra và đạt |

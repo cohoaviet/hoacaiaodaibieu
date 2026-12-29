@@ -1,4 +1,4 @@
-/* Cờ Hoa Việt — Lightweight Public Site JS (Vanilla ES6, zero dependencies) */
+/* Cờ Hoa Việt — Lightweight Public Site JS V5.0 (ARIA + AI Agent Accessible, Zero Deps) */
 (function () {
   'use strict';
 
@@ -7,14 +7,39 @@
     try { dl.push(Object.assign({ event }, params || {})); } catch (e) {}
   };
 
-  /* ===== Mobile Drawer ===== */
-  const openDrawer = () => document.body.classList.add('drawer-open');
-  const closeDrawer = () => document.body.classList.remove('drawer-open');
+  /* ===== Mobile Drawer (inert + aria-hidden + focus management) ===== */
+  const drawer = document.querySelector('.mobile-drawer');
+  const drawerOpener = document.querySelector('[data-drawer-open]');
+  const drawerCloser = drawer ? drawer.querySelector('[data-drawer-close]') : null;
+
+  const openDrawer = () => {
+    if (drawer) {
+      drawer.removeAttribute('inert');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+    if (drawerOpener) drawerOpener.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('drawer-open');
+    if (drawerCloser) drawerCloser.focus();
+  };
+
+  const closeDrawer = (restoreFocus) => {
+    const wasOpen = document.body.classList.contains('drawer-open');
+    document.body.classList.remove('drawer-open');
+    if (drawer) {
+      drawer.setAttribute('inert', '');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    if (drawerOpener) {
+      drawerOpener.setAttribute('aria-expanded', 'false');
+      if (wasOpen && restoreFocus) drawerOpener.focus();
+    }
+  };
+
   document.querySelectorAll('[data-drawer-open]').forEach(el => el.addEventListener('click', openDrawer));
-  document.querySelectorAll('[data-drawer-close]').forEach(el => el.addEventListener('click', closeDrawer));
+  document.querySelectorAll('[data-drawer-close]').forEach(el => el.addEventListener('click', () => closeDrawer(true)));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      closeDrawer();
+      closeDrawer(true);
       closeLightbox();
     }
   });
@@ -40,11 +65,12 @@
         localInput.dispatchEvent(new Event('input', { bubbles: true }));
         localInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
         searchPanel.classList.remove('open');
+        if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  /* ===== GTM Conversion Click Tracking (preserves existing tel:/zalo.me triggers) ===== */
+  /* ===== GTM Conversion Click Tracking (preserves tel:/zalo.me triggers) ===== */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a) return;
@@ -58,15 +84,22 @@
     }
   });
 
-  /* ===== Homepage Product Catalog Filter & Search ===== */
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+
+  function escapeText(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  /* ===== Homepage Product Catalog Filter & Search (role="group" + aria-pressed + live status) ===== */
   const catalogGrid = document.getElementById('productGrid');
   const catalogSearch = document.getElementById('catalogSearch');
   const filterTabs = document.querySelectorAll('[data-filter-cat]');
   const filterNote = document.getElementById('activeFilterNote');
+  const filterStatus = document.getElementById('filter-results-status');
   let activeCat = 'all';
   let activeTag = '';
-
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 
   function applyCatalogFilter() {
     if (!catalogGrid) return;
@@ -86,6 +119,12 @@
       card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
+
+    if (filterStatus) {
+      filterStatus.textContent = visible === 0
+        ? 'Không tìm thấy sản phẩm phù hợp'
+        : 'Hiển thị ' + visible + ' sản phẩm';
+    }
 
     let emptyEl = document.getElementById('catalogEmpty');
     if (visible === 0) {
@@ -113,12 +152,6 @@
     }
   }
 
-  function escapeText(s) {
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
-  }
-
   if (catalogGrid) {
     const params = new URLSearchParams(window.location.search);
     const pCat = params.get('cat');
@@ -130,12 +163,19 @@
 
     filterTabs.forEach(btn => {
       const cat = btn.getAttribute('data-filter-cat');
-      btn.classList.toggle('active', cat === activeCat);
+      const isAct = cat === activeCat;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       btn.addEventListener('click', () => {
         activeCat = cat;
         activeTag = '';
-        filterTabs.forEach(b => b.classList.toggle('active', b === btn));
+        filterTabs.forEach(b => {
+          const sel = b === btn;
+          b.classList.toggle('active', sel);
+          b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+        });
         applyCatalogFilter();
+        track('filter_catalog', { category: cat });
       });
     });
     if (catalogSearch) catalogSearch.addEventListener('input', applyCatalogFilter);
@@ -146,10 +186,11 @@
     }
   }
 
-  /* ===== Blog Topic Filter ===== */
+  /* ===== Blog Topic Filter (role="group" + aria-pressed + live status) ===== */
   const blogGrid = document.getElementById('blogGrid');
   const blogSearch = document.getElementById('blogSearchInput');
   const blogTabs = document.querySelectorAll('[data-blog-topic]');
+  const blogStatus = document.getElementById('blog-results-status');
   let activeTopic = 'all';
 
   function applyBlogFilter() {
@@ -163,6 +204,9 @@
       card.style.display = show ? '' : 'none';
       if (show) visible++;
     });
+    if (blogStatus) {
+      blogStatus.textContent = visible === 0 ? 'Không có bài viết phù hợp' : 'Hiển thị ' + visible + ' bài viết';
+    }
     let empty = document.getElementById('blogEmpty');
     if (visible === 0) {
       if (!empty) {
@@ -182,17 +226,22 @@
     blogTabs.forEach(btn => {
       btn.addEventListener('click', () => {
         activeTopic = btn.getAttribute('data-blog-topic') || 'all';
-        blogTabs.forEach(b => b.classList.toggle('active', b === btn));
+        blogTabs.forEach(b => {
+          const sel = b === btn;
+          b.classList.toggle('active', sel);
+          b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+        });
         applyBlogFilter();
       });
     });
     if (blogSearch) blogSearch.addEventListener('input', applyBlogFilter);
   }
 
-  /* ===== Product Gallery + Lightbox ===== */
+  /* ===== Product Gallery + Accessible Lightbox ===== */
   let lbImages = [];
   let lbIndex = 0;
   let lbEl = null;
+  let lbTrigger = null;
 
   function ensureLightbox() {
     if (lbEl) return lbEl;
@@ -228,19 +277,23 @@
     lbEl.querySelector('.lightbox-next').style.display = multi ? 'flex' : 'none';
   }
 
-  function openLightbox(images, index) {
+  function openLightbox(images, index, trigger) {
     lbImages = images;
     lbIndex = index || 0;
+    lbTrigger = trigger || document.activeElement;
     ensureLightbox();
     renderLightbox();
     lbEl.classList.add('active');
     document.body.style.overflow = 'hidden';
+    const closeBtn = lbEl.querySelector('.lightbox-close');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeLightbox() {
     if (!lbEl || !lbEl.classList.contains('active')) return;
     lbEl.classList.remove('active');
     document.body.style.overflow = '';
+    if (lbTrigger && typeof lbTrigger.focus === 'function') lbTrigger.focus();
   }
 
   function stepLightbox(dir) {
@@ -255,7 +308,6 @@
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
 
-  // Wire Product Gallery thumbnails
   const mainImg = document.getElementById('galleryMainImg');
   const mainCap = document.getElementById('galleryMainCap');
   const thumbs = Array.from(document.querySelectorAll('.gallery-thumb'));
@@ -272,7 +324,11 @@
         mainImg.alt = alt;
         if (mainCap) mainCap.textContent = alt;
       }
-      thumbs.forEach(t => t.classList.toggle('active', t === btn));
+      thumbs.forEach(t => {
+        const sel = t === btn;
+        t.classList.toggle('active', sel);
+        t.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      });
       if (mainImg) mainImg.setAttribute('data-index', String(idx));
       track('view_product_image', { index: idx, alt });
     });
@@ -282,16 +338,15 @@
   if (mainWrap && mainImg) {
     mainWrap.addEventListener('click', () => {
       const idx = parseInt(mainImg.getAttribute('data-index') || '0', 10) || 0;
-      openLightbox(galleryItems, idx);
+      openLightbox(galleryItems, idx, mainWrap);
     });
   }
 
-  // Wire zoom on article images
   const articleImgs = Array.from(document.querySelectorAll('.prose img:not(.yt-thumb), .landing-hero-img img, .blog-hero-img img'));
   if (articleImgs.length) {
     const aItems = articleImgs.map(i => ({ src: i.getAttribute('data-full') || i.src, alt: i.alt || '' }));
     articleImgs.forEach((img, idx) => {
-      img.addEventListener('click', () => openLightbox(aItems, idx));
+      img.addEventListener('click', () => openLightbox(aItems, idx, img));
     });
   }
 

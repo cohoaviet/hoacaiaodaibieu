@@ -215,6 +215,7 @@
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
 }
+.branch-card h2,
 .branch-card h3 {
   font-size: 1rem;
   margin-bottom: 6px;
@@ -233,6 +234,7 @@
   padding: var(--space-6);
   box-shadow: var(--shadow-sm);
 }
+.quote-card h2,
 .quote-card h3 {
   font-size: 1.2rem;
   margin-bottom: var(--space-2);
@@ -321,12 +323,21 @@ textarea.form-control {
 }
 .gallery-main {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--color-border);
   background: var(--color-surface-alt);
   aspect-ratio: 4 / 3;
   cursor: zoom-in;
+}
+.filter-results-status {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
 }
 .gallery-main img {
   width: 100%;

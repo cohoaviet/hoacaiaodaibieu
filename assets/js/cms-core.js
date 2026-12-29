@@ -2352,7 +2352,7 @@ const TagManager = {
 
         const combinedText = `${postTitle} ${rawFileName}`.toLowerCase();
         const keywordDictionary = [
-            { match: ['hoa cài áo', 'hoa đại biểu', 'hoa cai ao'], tag: 'Hoa cài áo đại biểu' },
+            { match: ['hoa cài áo', 'Hoa cài áo đại biểu', 'hoa cai ao'], tag: 'Hoa cài áo đại biểu' },
             { match: ['hội nghị', 'hoi nghi', 'hội thảo', 'hoi thao'], tag: 'Hoa cài áo hội nghị' },
             { match: ['đại hội', 'dai hoi', 'quốc hội', 'đảng'], tag: 'Hoa cài áo đại hội' },
             { match: ['hoa hồng đỏ', 'hoa hong do', 'màu đỏ', 'đỏ đô', 'đỏ tươi'], tag: 'Hoa cài áo đại biểu hoa hồng đỏ' },
@@ -2522,11 +2522,11 @@ async function ensureDefaultCMSData() {
                 title: 'Hoa Cài Áo Đại Biểu & Huy Hiệu Tròn In Logo - Bảng Giá Xưởng',
                 slug: 'hoa-cai-ao-dai-bieu',
                 promoBadge: '⭐ XƯỞNG SẢN XUẤT TRỰC TIẾP - CHIẾT KHẤU CAO CHO ĐẠI HỘI & SỰ KIỆN',
-                metaDesc: 'Báo giá gốc tận xưởng hoa cài áo đại biểu nơ 8 cánh, hoa sự kiện, huy hiệu tròn in logo, bảng tên nhân viên & thẻ tên. Thiết kế miễn phí, giao nhanh HN & HCM.',
+                metaDesc: 'Báo giá gốc tận xưởng hoa cài áo đại biểu nơ 8 cánh, Hoa cài áo sự kiện, huy hiệu tròn in logo, bảng tên nhân viên & thẻ tên. Thiết kế miễn phí, giao nhanh HN & HCM.',
                 thumb: 'assets/uploads/hoa-cai-ao-dai-bieu-banner-cohoaviet.webp',
                 views: 156,
                 content: `
-                    <h2>1. Báo Giá Hoa Cài Áo Đại Biểu & Hoa Sự Kiện Sản Xuất Tại Xưởng</h2>
+                    <h2>1. Báo Giá Hoa Cài Áo Đại Biểu & Hoa cài áo sự kiện Sản Xuất Tại Xưởng</h2>
                     <p><strong>Cờ Hoa Việt</strong> trực tiếp dập cánh nhiệt, xếp ly ruy băng lụa satin cao cấp và in ấn mặt huy hiệu tròn sắc nét tại 2 cơ sở Hà Nội và TP.HCM, cam kết mức giá gốc cạnh tranh nhất thị trường:</p>
                     <table>
                         <thead>
